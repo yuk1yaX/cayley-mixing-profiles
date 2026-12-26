@@ -1,6 +1,6 @@
 # Verification guide
 
-Run the following commands from the repository root. All five programs use Python's standard library and no network access. They exit with an error if a test fails. [results.txt](results.txt) records a run with Python 3.9.12. The final floating-point digit of a diagnostic may vary by platform.
+Run the following commands from the repository root. All six programs use Python's standard library and no network access. They exit with an error if a test fails. [results.txt](results.txt) records a run with Python 3.9.12. The final floating-point digit of a diagnostic may vary by platform.
 
 ~~~sh
 python -B checks/profiles.py
@@ -8,6 +8,7 @@ python -B checks/spectra.py
 python -B checks/pattern.py
 python -B checks/continuity.py
 python -B checks/universality.py
+python -B checks/cubic.py
 ~~~
 
 ## The reset walk
@@ -46,6 +47,8 @@ Small primes are tests of identities. They are far below the graph sizes used in
 - On the dihedral group of order eight, the script uses a symmetric probability whose restrictions to the two sign classes do not commute under convolution. It checks the saturation identity for six powers of the three-step law and tests the order-sensitive convolution bound, the squared density estimates and the final inequality. This is a discrete algebra test. It does not assume a continuous-time embedding of the example.
 - For three small blocks it compares the complete law obtained from the earliest reset index with an inverse Walsh transform. It also checks all generator eigenvalues with the rates in §4. The block dimensions are reduced to 1, 2 and 3 for enumeration.
 
+The same script tests the rare-mass argument in [the combined corollary](../SPECTRUM.md). For four mixture weights, nine finite sizes and two slow laws it compares the exact product distance with the overlap after discarding a mass concentrated at one point. The error is bounded by that point's uniform probability.
+
 ## Cospectrality and cutoff
 
 [universality.py](universality.py) tests the two transformations and the shared-mark calculation in [the universality paper](../universality.pdf).
@@ -54,6 +57,22 @@ Small primes are tests of identities. They are far below the graph sizes used in
 - In the lift, $R=4$, $N=32$, $M=24$. The script uses all permutations on four letters and represents the field of order 32 modulo $X^5+X^2+1$. The projection keeps the two low coefficients. For each of two base groups, the script explicitly constructs two differently ordered lifts. It checks the complete adjacency spectrum against a count based only on the base eigenvalues. For a list with $u$ plus signs, a balanced test with $i$ of its plus signs among them has correlation sum $4i-2u$. There are $\binom{u}{i}\binom{R-u}{R/2-i}((R/2)!)^2$ permutations giving that overlap.
 - The first four powers count ordered paths exactly. The test checks diameter three, projection, and both distance estimates on their specified ranges. These small lifts test the formulas. They are not the asymptotic family, and distinct orderings need not yield nonisomorphic graphs.
 - A four-coordinate model checks the law computed from the maximum of the shared marks against the character formula through step six.
+
+## Degree three
+
+[cubic.py](cubic.py) checks parts of [the cubic proof](../cubic.pdf). It imports the Walsh tests' assertion helper and the rational enclosures in [pattern.py](pattern.py).
+
+- **Pure translations.** In a smaller instance with three pattern offsets, unit spacing, 203 layers, $p=13$ and $L=2$, it performs the affine group operations over the integers. It checks the 30 ordered commutators, all 900 second commutators, cancellation by the four-element group, and isolation of all six translation roles and twelve root directions. Unit spacing is used here only for the algebra.
+- **Covariance.** A reduced system has a five-position cursor, one layer and a stationary uniform signed permutation of four letters. It need not generate the whole phase space. For ten lags, the program compares the full phase calculation with the vector operator $I-G/3$ of §5. For each word length through 11 it compares the second moment from a direct recursion with the formula from the ordered pairs of switches. At each possible step the switch has probability $1/3$. For $k$ steps and $C_j$ the lag-$j$ drift correlations, the prediction is
+
+$
+\frac{k}{3} C_0-\frac{2}{9}\sum_{j=0}^{k-2}(k-1-j)C_j.
+$
+
+- **Analytic constants.** Rational arithmetic bounds the resolvent tail with the actual spacing of 1,000. It also checks the spatial modulus estimates, the grid margins, and the numerical separation on page 23. The full auxiliary parameter $C=10^{120}$ is used only in scalar bounds.
+- **Interactions.** With $p=131$, three pattern offsets, unit spacing, and all displacements up to 5,000 in absolute value, the code enumerates 179,046 allowed index configurations. It checks the absence of unintended self-interactions. For every distinct combination of offsets and carry it compares the predicted coincident columns and a noncoincident pair by direct dot products.
+
+The small examples do not test the limiting probabilistic statements, exhaust the full phase group, or instantiate the asymptotic graph family.
 
 ## Optional figures
 

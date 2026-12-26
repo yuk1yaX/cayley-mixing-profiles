@@ -114,7 +114,32 @@ def nested_resets():
     print("Nested resets: mixture, Walsh inversion and all 64 generator rates agree.")
 
 
+def rare_mass():
+    # A finite analogue of Steps 2 and 3 in SPECTRUM.md.
+    # s is the separation distance, d is the TV distance. Both converge
+    # to q as the mass of the exceptional set under uniformity vanishes.
+    r = F(4, 9)
+    q_values = (F(0), F(1, 5), F(3, 4), F(24, 25))
+    count = 0
+    for power in range(1, 10):
+        size = 1 << power
+        for q in q_values:
+            fast = [1-q+q*size]+[1-q]*(size-1)
+            d = tv(fast)
+            s = 1-min(fast)
+            check(s == q and d == q*(1-F(1, size)), "rare fast law")
+            for slow in ([1+r, 1-r],
+                         [(1+t*r)*(1+u*r**7) for t, u in product((1, -1), repeat=2)]):
+                actual = tv([x*y for x in fast for y in slow])
+                predicted = 1-sum(min(1, (1-q)*y) for y in slow)/len(slow)
+                check(0 <= predicted-actual <= F(1, size), "product overlap estimate")
+                count += 1
+    check(6*r**6 < F(1, 2) and (1+r)/(1-6*r**6) < 4, "slow density cap")
+    print(f"Rare mass: product overlap bounds for {count} exact finite laws.")
+
+
 if __name__ == "__main__":
     constants()
     parity_example()
     nested_resets()
+    rare_mass()

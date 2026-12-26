@@ -20,7 +20,13 @@ Rational bounds verified: critical > 4e-6, postcritical < 1e-6.
 Rational bounds: 2h < 5/6 < 1 < 3h and D(2h) > 19/20 > 8/9.
 Dihedral example: noncommuting even and odd measures, six saturated powers.
 Nested resets: mixture, Walsh inversion and all 64 generator rates agree.
+Rare mass: product overlap bounds for 72 exact finite laws.
 Fast replacement on 256 states: TV = 35/512 vs 7/128.
 Lift on 8192 states: degree 3072, diameter 3, full spectrum and four powers verified.
 Lift on 16384 states: degree 3072, diameter 3, full spectrum and four powers verified.
 Shared marks: full 64-state laws and a common minimum through step six.
+Cubic switches: 30 commutators, 900 double commutators, all 12 directions and six roles checked.
+Cubic variance: ten correlations and second moments through 11 steps agree.
+Cubic constants: resolvent, spatial modulus and grid margins verified.
+Cubic profile: critical > 5.09e-6, postcritical < 9.80e-8.
+Cubic resonance: 179046 index configurations, 225 distinct carries with offsets.
