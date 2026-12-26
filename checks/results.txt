@@ -17,3 +17,10 @@ Checked the rank and both Gram identities for ten odd primes through 31.
 p=3: 27 frequencies, 9 images, support >= 3
 p=5: 3125 frequencies, 125 images, support >= 4
 Rational bounds verified: critical > 4e-6, postcritical < 1e-6.
+Rational bounds: 2h < 5/6 < 1 < 3h and D(2h) > 19/20 > 8/9.
+Dihedral example: noncommuting even and odd measures, six saturated powers.
+Nested resets: mixture, Walsh inversion and all 64 generator rates agree.
+Fast replacement on 256 states: TV = 35/512 vs 7/128.
+Lift on 8192 states: degree 3072, diameter 3, full spectrum and four powers verified.
+Lift on 16384 states: degree 3072, diameter 3, full spectrum and four powers verified.
+Shared marks: full 64-state laws and a common minimum through step six.
