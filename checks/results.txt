@@ -1,0 +1,19 @@
+Direct cube enumeration and binomial formula agree on 40 cases.
+m     d(0.75)       d(1)          d(1.5)
+4     0.3947363927  0.3053231249  0.1818901771
+16    0.4281193776  0.3126913678  0.1674485081
+64    0.4529488238  0.3285642299  0.1612482083
+256   0.4678282853  0.3418948336  0.1532984820
+1024  0.4719359629  0.3520721115  0.1449827265
+limit 0.4723665527  0.3678794412  0.1115650801
+Right limit at t=1: 0.1839397206
+At log(m)>=400 the three analytic error bounds are below 1e-7.
+32 states, generators [1, 2, 4, 8, 16, 3, 12, 21]: TV = 860/4096
+32 states, generators [1, 2, 4, 8, 16, 3, 5, 30]: TV = 870/4096
+4096 states, type A: spectrum 0^1 4^28 5^4067, TV = 59/1024
+4096 states, type B: spectrum 0^1 4^28 5^4067, TV = 12005/131072
+Four lifts checked, including a cospectral pair on 8192 vertices.
+Checked the rank and both Gram identities for ten odd primes through 31.
+p=3: 27 frequencies, 9 images, support >= 3
+p=5: 3125 frequencies, 125 images, support >= 4
+Rational bounds verified: critical > 4e-6, postcritical < 1e-6.
