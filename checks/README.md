@@ -17,10 +17,10 @@ python -B checks/cubic.py
 
 For small dimensions the code also enumerates individual states. The large-dimension diagnostic uses the theoretical upper bounds on the absolute error
 
-$$
-e^{-t}\min\left(\tfrac12,\frac8{mu^2}\right)\quad(0<t\le1),\qquad
-\frac{e^{-t}}2\min\left(1,\sqrt{\exp(mu^2)-1}\right)\quad(t>1).
-$$
+```math
+e^{-t}\min\left(\tfrac12,\frac8{mu^2}\right)\quad(0\lt t\le1),\qquad
+\frac{e^{-t}}2\min\left(1,\sqrt{\exp(mu^2)-1}\right)\quad(t\gt 1).
+```
 
 The first uses two Chebyshev tails and the fixed-bit projection. The second uses the chi-squared bound. Working with the logarithm of the dimension in this diagnostic avoids materializing a huge state space. These decimal diagnostics are not interval certificates.
 
@@ -65,9 +65,9 @@ The same script tests the rare-mass argument in [the combined corollary](../SPEC
 - **Pure translations.** In a smaller instance with three pattern offsets, unit spacing, 203 layers, $p=13$ and $L=2$, it performs the affine group operations over the integers. It checks the 30 ordered commutators, all 900 second commutators, cancellation by the four-element group, and isolation of all six translation roles and twelve root directions. Unit spacing is used here only for the algebra.
 - **Covariance.** A reduced system has a five-position cursor, one layer and a stationary uniform signed permutation of four letters. It need not generate the whole phase space. For ten lags, the program compares the full phase calculation with the vector operator $I-G/3$ of §5. For each word length through 11 it compares the second moment from a direct recursion with the formula from the ordered pairs of switches. At each possible step the switch has probability $1/3$. For $k$ steps and $C_j$ the lag-$j$ drift correlations, the prediction is
 
-$
+```math
 \frac{k}{3} C_0-\frac{2}{9}\sum_{j=0}^{k-2}(k-1-j)C_j.
-$
+```
 
 - **Analytic constants.** Rational arithmetic bounds the resolvent tail with the actual spacing of 1,000. It also checks the spatial modulus estimates, the grid margins, and the numerical separation on page 23. The full auxiliary parameter $C=10^{120}$ is used only in scalar bounds.
 - **Interactions.** With $p=131$, three pattern offsets, unit spacing, and all displacements up to 5,000 in absolute value, the code enumerates 179,046 allowed index configurations. It checks the absence of unintended self-interactions. For every distinct combination of offsets and carry it compares the predicted coincident columns and a noncoincident pair by direct dot products.
@@ -82,8 +82,8 @@ The small examples do not test the limiting probabilistic statements, exhaust th
 
 For the left panel put $r=e^{-t}$ and use $q$ from [the smooth proof](../continuity.pdf#page=4). Averaging out $F_t$ in equation (5) gives the lower bound $L=\max(q,(q+(1-q)r)/2)$ by concavity of the minimum. The overlap change is at most $(1-q)$ times the variation distance of the law with density $F_t$ from uniform. The product formula for the second moment gives
 
-$$
+```math
 0\le D(t)-L\le\frac{1-q}2\sqrt{\exp\left(r^{12}\frac{r^2(1+r^2)}{(1-r^2)^3}\right)-1}.
-$$
+```
 
 At and after time one the exact value is $r/2$. The two bounds differ by less than 0.001 at the plotted sample points. The rendering uses ordinary floating-point arithmetic. The proof of the strict inequalities is independent of this graphic.
