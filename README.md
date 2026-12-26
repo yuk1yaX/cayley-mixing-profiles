@@ -1,14 +1,47 @@
-# Cospectral Cayley walks and the Aldous–Fill compactness conjecture
+# Cayley walks and the Aldous–Fill compactness conjecture
 
-[Main paper · 12 pages](paper.pdf) · [Fixed-degree companion · 11 pages](fixed-degree.pdf) · [Proof history and scope](PRIOR_ART.md) · [Reproduce the checks](checks/README.md)
+[**Start with the smooth counterexample**](continuity.pdf) · [Cospectral families](universality.pdf) · [Fixed degree](fixed-degree.pdf) · [The short proof](paper.pdf#page=2) · [Prior work](PRIOR_ART.md) · [Checks](checks/README.md)
 
-**Research drafts, 26 December 2026.** These manuscripts were generated and cross-checked using AI. They have not undergone human peer review. The results below concern the pointwise formulation of [Aldous and Fill, Conjecture 13.10](https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch13.S2.html). We make no priority claim. In particular, a [December 2026 preprint](https://hexagonmath.org/pdf/2612.06990#page=5) gives another route to the basic counterexample after adding a slow two-state factor.
+**Research drafts, 26 December 2026.** These manuscripts were generated and cross-checked using AI. They have not undergone human peer review or formal proof verification. The authors of the conjecture are David Aldous and James Allen Fill. We make no claim of priority. In particular, a [December 2026 preprint](https://hexagonmath.org/pdf/2612.06990#page=5) already gives another route to the basic pointwise counterexample after a product with a slow bit.
 
-## Why the conjecture fails
+## The question and the answer proposed here
 
-Consider a random walk on a finite group. Its mixing profile records how far it is from uniform at time $t$, measured in units of the relaxation time. Aldous and Fill asked whether a bounded ratio of mixing time to relaxation time guarantees a subsequence with the following behavior. Up to a threshold the limiting distance is one. After that threshold it is the profile of a reversible Lévy process on a compact group.
+A random walk on a finite group gradually loses information about its starting point. Measure the distance to uniform at time $t$ in units of the relaxation time, the reciprocal spectral gap. The resulting curve is its mixing profile.
 
-The example on **page 2 of the main paper** needs only a bit, a hypercube and a Poisson clock that resets the entire system to uniform. The mixing-to-relaxation ratio is one, and the full sequence converges pointwise to
+[Aldous and Fill, Conjecture 13.10](https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch13.S2.html) asks whether a bounded ratio of mixing time to relaxation time guarantees a subsequence with the following behavior. Up to an initial threshold the limiting distance is one. After the threshold it is the profile of a reversible Lévy process on a compact group. A [1996 precursor](https://www.stat.berkeley.edu/~aldous/RWG/Chap15.pdf#page=22) predates the [2001 threshold formulation](https://www.stat.berkeley.edu/~aldous/RWG/Chap13.pdf#page=32).
+
+The [smooth counterexample](continuity.pdf) gives a negative answer even if agreement is required only at continuity points. The finite walks are simple walks on connected Cayley graphs. Their mixing-to-relaxation ratio tends to **one**. Their profiles converge **uniformly** to a function $D$ that is smooth for all positive times. Even their low eigenvalues converge to those of a compact process.
+
+The contradiction uses two times. Set $h=\log(3/2)$.
+
+- The limit is below one at every positive time, forcing the threshold to be zero. For $t\ge1$ it equals $e^{-t}/2$.
+- [Lemma 2 and Proposition 3](continuity.pdf#page=2) show that any symmetric compact-group process matching those values at $3h,6h,9h,\ldots$ must have distance **at most $8/9$** at $2h$.
+- The constructed limit at $2h$ is **greater than $19/20$**. No subsequence can remove the discrepancy.
+
+![The limiting distance exceeds 0.95 at a time when the compact bound is 8/9. The second panel compares the Poisson targets for a pair with identical spectra.](comparison.png)
+
+The left panel shows lower and upper bounds that coincide visually. The right panel shows the target curves for a separate construction. The [verification guide](checks/README.md) gives the formulas and errors.
+
+## Four manuscripts
+
+| Paper | Main result | Source |
+| --- | --- | --- |
+| [A smooth counterexample](continuity.pdf) · 8 pages | No compact profile fits the uniform limit, even if its spectrum may differ. | [LaTeX](continuity.tex) |
+| [Universal cutoff profiles on cospectral Cayley graphs](universality.pdf) · 11 pages | The same group, degree, and full spectrum allow mixing times in a diverging ratio and all four combinations of total variation and separation cutoff. | [LaTeX](universality.tex) |
+| [A fixed-degree counterexample](fixed-degree.pdf) · 11 pages | The pointwise conjecture fails on finite metabelian groups with a single fixed, potentially very large degree. | [LaTeX](fixed-degree.tex) |
+| [Cospectral Cayley walks and the Aldous–Fill compactness conjecture](paper.pdf) · 12 pages | A short proof, arbitrary countable sets of jumps, smooth profiles at one spectrum, and a positive criterion under uniform integrability for abelian walks. | [LaTeX](paper.tex) |
+
+The last two papers form the [initial release](https://github.com/yuk1yaX/cayley-mixing-profiles/tree/046c6baa8e259dd85ac714eb8e9254e088f69ee3). Their scope notes concern those constructions. The smooth proof addresses the continuity-point question left open there. The constructions are separate. We do not claim fixed degree for the smooth or cospectral examples.
+
+## What the spectrum misses
+
+Two graphs are cospectral if every eigenvalue agrees, counting multiplicity. In [Theorem 1 of the universality paper](universality.pdf), both graphs have diameter three and the same probabilities of return at every step. One needs only two steps to get close to uniform in total variation. The other needs a number of steps tending to infinity. In continuous time the latter has a sharp drop in a Gaussian window. The former has a smooth limiting curve and bounded mixing times.
+
+The paper also constructs a finite collection at each stage with one common spectrum. A choice from each collection can realize any two continuous cutoff profiles $p\le q$ for total variation and separation in a window wider than the square root of the time scale and narrower than the time scale itself. [Section 7](universality.pdf#page=10) gives a separate construction of much smaller degree after rescaling time.
+
+## The shortest counterexample
+
+[Page 2 of the original paper](paper.pdf#page=2) uses one bit, a hypercube and a clock that resets the whole system to uniform. It gives the pointwise limit
 
 $$
 D(t)=
@@ -18,21 +51,9 @@ e^{-t}/2, & t>1.
 \end{cases}
 $$
 
-Because $D(t)<1$ at every positive time, the allowed threshold must be zero. At time one the value is twice the right limit. Every reversible compact-group profile is right-continuous at positive times. No subsequence can satisfy the proposed conclusion.
+The value at time one is twice the right limit. Every reversible compact-group profile is right-continuous at positive times.
 
-![Left, the counterexample has value 0.3679 at time one and right limit 0.1839. Right, another family of cospectral graphs has distinct smooth limiting distances.](profiles.png)
-
-## What the two papers prove
-
-| Question | Answer | Location |
-| --- | --- | --- |
-| Can the failure occur on simple graphs with one fixed degree? | Yes, on Cayley graphs of finite metabelian groups. The fixed degree can be very large. | [Companion, Theorem 1](fixed-degree.pdf) |
-| Can one choose more than one jump time? | Any nonempty countable subset of positive times, including all positive rationals. | [Main, Theorem 3](paper.pdf) |
-| Does matching every finite eigenvalue and multiplicity fix the jump values? | No. One can choose a limiting value independently at each jump, anywhere between the two sides. | Main, §§3–6 |
-| Can cospectral walks have different smooth limits? | Yes. Two examples give $e^{-t}$ and $(1+t)e^{-t}$, which differ at every $t>0$. | Main, Theorem 4 |
-| Is there a sufficient condition for compactness? | For abelian walks, uniform integrability of transition densities at each positive rescaled time suffices. | Main, Theorem 5 |
-
-The fixed-degree construction and the cospectral construction are separate. The examples disprove the demand for convergence at **every** time past the threshold. The variant requiring convergence only at continuity points of the proposed limit is not settled here.
+![A discontinuous pointwise limit and two distinct smooth limits of cospectral graphs.](profiles.png)
 
 ## Try a finite example
 
@@ -45,23 +66,25 @@ B = {1, 2, 4, 8, 16, 3,  5, 30}
 
 They have identical spectra. At $2\log 2$ relaxation times the total variation distances are $860/4096$ and $870/4096$, respectively. Run [spectra.py](checks/spectra.py) to check the numbers using rational arithmetic.
 
-## Source and verification
+## Reproduce the work
 
-[Main LaTeX](paper.tex) · [Companion LaTeX](fixed-degree.tex) · [Recorded output](checks/results.txt)
-
-From the repository root, with Python 3.9 or newer, run
+With Python 3.9 or newer, run the following from the repository root. The checks use only the standard library. Their [recorded output](checks/results.txt) includes exact rational and integer tests. The optional plotting scripts use Matplotlib.
 
 ~~~sh
 python -B checks/profiles.py
 python -B checks/spectra.py
 python -B checks/pattern.py
+python -B checks/continuity.py
+python -B checks/universality.py
 ~~~
 
-The checks use only the standard library. The optional figure script uses Matplotlib. To rebuild the manuscripts use Tectonic or two passes of XeLaTeX.
+Rebuild the manuscripts with Tectonic or two passes of XeLaTeX.
 
 ~~~sh
-tectonic paper.tex
+tectonic continuity.tex
+tectonic universality.tex
 tectonic fixed-degree.tex
+tectonic paper.tex
 ~~~
 
-The analytic proofs cover the limiting statements. The programs check finite identities and constants. Corrections and references to prior work are welcome, especially with a page or equation number.
+The proofs are analytic and combinatorial. The programs check finite cases and constants. Corrections and references to earlier work are welcome, especially with a page or equation number.

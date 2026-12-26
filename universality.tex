@@ -1,0 +1,688 @@
+% Compile with tectonic universality.tex or two passes of XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183645}
+\definecolor{accent}{HTML}{64387B}
+\definecolor{muted}{HTML}{4F6275}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Universal cutoff profiles on cospectral Cayley graphs},
+ pdfsubject={Simultaneous total variation and separation profiles with identical finite spectra}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}COSPECTRAL CUTOFF PROFILES}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Research draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\sect}[2]{\section[#1]{\color{ink}#1}\markboth{#2}{}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\dist}[2]{\left\|#1-#2\right\|_{\tv}}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\linespread{1.038}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\bfseries\color{accent} PROBABILITY \enspace / \enspace RESEARCH DRAFT}
+\hfill{\sffamily\small\color{muted}26 December 2026}\par
+\vspace{4mm}
+{\noindent\LARGE\bfseries\color{ink}Universal cutoff profiles on\\[3pt]
+cospectral Cayley graphs\par}
+\vspace{3mm}
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We construct pairs of connected simple Cayley graphs on the same elementary
+abelian $2$-group with identical spectra and mixing times in a diverging ratio.
+Both have diameter three and all nonconstant transition eigenvalues tend
+uniformly to zero. In continuous time one walk has Gaussian cutoff while
+the other has bounded mixing times. More generally, a single sequence of
+finite cospectral families realizes every pair $p\le q$ of continuous cutoff
+profiles for total variation and separation. We give a transformation of
+weighted walks that preserves exact cospectrality while removing loops,
+weights and multiplicities.
+\par\endgroup
+
+\sect{Identical spectra, different mixing times}{Results}
+For a walk from the identity on a finite group let $\mu_k$ be its law after
+$k$ steps and $\pi$ uniform. Define total variation and separation by
+\[
+ d(k)=\max_E(\mu_k(E)-\pi(E)),\qquad
+ s(k)=1-\min_x\mu_k(x)/\pi(x).
+\]
+Use $d_c(t),s_c(t)$ for these distances of the law at an independent
+$\operatorname{Pois}(t)$ number of steps. Thus continuous time always has
+unit rate. Let $\rho$ be the largest absolute eigenvalue of the transition
+matrix on mean-zero functions. Cospectrality includes all multiplicities.
+Write $\Phi$ for the standard normal distribution function.
+
+\begin{theorem}\label{pair}
+For integers $n\to\infty$ there are connected simple Cayley graphs
+$A_n,B_n$ on the same finite elementary abelian $2$-group, with identical
+degree and spectrum, diameter three, and $\rho\to0$, for which
+\begin{align*}
+ (d_c^{A_n}(t),s_c^{A_n}(t))
+   &\longrightarrow\left(\e^{-t}(1+t),\ \e^{-t}(1+t+t^2/2)\right)
+                        &&(t\ge0),\\
+ (d_c^{B_n},s_c^{B_n})(n+x\sqrt n)
+   &\longrightarrow(\Phi(-x),\Phi(-x)) &&(x\in\R).
+\end{align*}
+For any fixed threshold in $(0,1)$ the continuous-time mixing times of
+$B_n$ are asymptotic to $n$ in both distances, while those of $A_n$ stay
+bounded. The corresponding discrete times are eventually $n$ for $B_n$
+and $2,3$ for $A_n$, respectively.
+\end{theorem}
+
+Their return probabilities at every step, and all their $L^2$ distances
+from uniform, agree exactly. Sections 6--8 discuss cutoff, smaller degrees
+and reconstruction of mixing times from return observations.
+
+\topic{Relation to earlier work}
+We use the weighted construction of requirebuzz \cite[Lemma 2]{rb},
+which gives individual profile realizations in response to a question
+of Teyssier \cite{T}. The extra requirement here is exact simultaneous
+cospectrality. Sections 3 and 4 supply the two transformations that
+achieve this. Degrees grow rapidly throughout.
+
+\par\medskip\noindent{\footnotesize\color{muted}AI-generated research draft.
+No historical priority or human peer review is claimed.}
+
+\newpage
+\sect{A simultaneous realization theorem}{One spectrum for many profiles}
+Let $K\ge3$ be an integer. Consider two nonincreasing sequences
+$(a_j),(b_j)$ in $[0,1]$, indexed by $j\ge1$, subject to
+\begin{equation}\label{admissible}
+ a_1=b_1=b_2=1,\qquad b_{2j}\le a_j\le b_j,\qquad
+ a_j=b_j=0\ \ (j>K).
+\end{equation}
+Write $A_0=B_0=1$, $A_j=a_j^j$ and $B_j=b_j^j$ for $j\ge1$.
+A random clock $N$ is any independent nonnegative integer-valued random
+variable. Use $d[N],s[N]$ for the distances of the averaged law
+$\sum_k\prob(N=k)\mu_k$. In general these distances can be smaller than
+the averages of the distances.
+
+\begin{theorem}\label{family}
+For each $K$ and $0<\varepsilon<1$ there is a finite family of connected
+simple Cayley graphs of diameter three on one elementary abelian $2$-group
+with the same degree, the same spectrum and $\rho\le\varepsilon$.
+For every pair satisfying \eqref{admissible}, some member of this family
+obeys, simultaneously for all random clocks $N$,
+\begin{equation}\label{mixclock}
+ |d[N]-\E A_N|\le\varepsilon,\qquad |s[N]-\E B_N|\le\varepsilon .
+\end{equation}
+\end{theorem}
+
+\topic{Proof of Theorem~\ref{pair} from Theorem~\ref{family}}
+Take $K=n\ge3$ and $\varepsilon=1/n$. For graph $A_n$ choose
+$a_j=\ind_{\{j<2\}}$ and $b_j=\ind_{\{j<3\}}$. For graph $B_n$ take both
+sequences equal to $\ind_{\{j<n\}}$. These choices satisfy
+\eqref{admissible}. Deterministic clocks give the discrete mixing times.
+For a Poisson clock the distances of $A_n$ are within $1/n$ of the
+probabilities of fewer than two and fewer than three steps. For $B_n$
+both are within $1/n$ of $\prob(\operatorname{Pois}(t)<n)$. At
+$t=n+x\sqrt n$ the Poisson central limit theorem gives the stated limit.
+Monotonicity and the two endpoint limits of $\Phi(-x)$ yield the claims
+about mixing times, defined as the first time the distance is at most the
+specified threshold. \hfill$\square$
+
+\topic{Proof strategy}
+For fixed $K$ we round the thresholds down on a common dyadic grid of
+mesh $\Delta$. This preserves all inequalities and changes each target
+power by at most $K\Delta$. It therefore suffices to handle a finite
+collection of dyadic inputs to arbitrarily small error.
+We first replace each weighted example by a cospectral walk close to
+uniform in one step. In a product, only the factor corresponding to the
+desired input will use its original law. The other factors will use their
+fast replacements. A second construction removes the weights while
+preserving the equality of spectra across the whole collection.
+The two transformations are proved before we specify the examples.
+
+\newpage
+\sect{A fast walk with the same spectrum}{Replacing a weighted walk}
+All finite groups from now on are binary vector spaces. We allow a
+weighted walk to add an increment with any probability law, possibly with
+mass at zero. A character $\chi$ has eigenvalue $\E\chi(X)$ for an
+increment $X$. Characters take values in $\{1,-1\}$ and give an orthonormal
+basis for normalized counting measure.
+
+\begin{lemma}\label{fast}
+Suppose a dyadic increment law has nonconstant eigenvalues in $[0,1)$.
+For its distinct positive nonconstant eigenvalues $\lambda$ let $M_\lambda$
+be their multiplicities. Put
+\[
+ S=\sum_{\lambda>0}\lambda\big(1+\lfloor\log_2 M_\lambda\rfloor\big),
+\]
+where the constant eigenvalue is omitted. If $S<1$, after adjoining
+independent uniform bits to each increment there is a second dyadic law
+on the enlarged group with identical spectrum and density at least $1-S$
+everywhere.
+\end{lemma}
+
+\begin{proof}
+Express $M_\lambda$ as a sum of numbers $2^d-1$ with $d\ge1$, greedily
+taking the largest possible term. Each step leaves at most half of the
+previous remainder since $m<2^{d+1}-1$ implies $m\le2(2^d-1)$.
+Thus at most $1+\lfloor\log_2 M_\lambda\rfloor$ terms are used.
+
+Enlarge the group by enough independent fair bits to assign a disjoint
+set of $d$ coordinates to every term across all $\lambda$. The enlargement
+only adds zero eigenvalues. Construct a new increment as follows. For each
+term belonging to $\lambda$, allocate probability $\lambda$ to the law
+which fixes that set of $d$ coordinates at zero and samples all the others
+uniformly and independently. Allocate the remaining probability, at least
+$1-S$, to a full uniform sample.
+
+A nonconstant character supported within one assigned set has eigenvalue
+$\lambda$ from that term alone. There are exactly $2^d-1$ such characters.
+All other nonconstant characters have eigenvalue zero. This proves exact
+cospectrality. All probabilities are dyadic since the original eigenvalues
+are averages of signs under a dyadic law.
+\end{proof}
+
+\topic{Combining choices}
+Suppose a finite collection of laws indexed by $i$ satisfies the lemma,
+with $\sum_i S_i$ small. Denote their enlarged groups by $G_i$. To select
+input $i$, on $\prod_j G_j$ use its padded original increment in factor
+$i$ and the fast alternatives in all other factors. The increments in
+different factors are independent at each discrete step. The eigenvalues
+of the joint step are all products of the corresponding factor eigenvalues
+with multiplicities. They are identical for every selection. The maximum
+absolute nonconstant eigenvalue is the maximum over the factors.
+
+At any fixed step $k\ge1$ the other factors together have density at
+least $\prod_{j\ne i}(1-S_j)\ge1-\sum_j S_j$, by preservation of a uniform
+lower bound under convolution. Consequently they add at most $\sum_j S_j$
+to either distance, using $d\le s$ and the product coupling bound for
+$d$. Projection to the selected factor preserves any lower bound obtained
+from an event there.
+
+\newpage
+\sect{Removing weights without losing cospectrality}{A simple-graph construction}
+\begin{lemma}\label{lift}
+Take finitely many cospectral dyadic increment laws of full support on
+one nontrivial binary group $B$. For any $\eta>0$ they have lifts to
+cospectral simple Cayley graphs of diameter three on a common binary
+group. The simple walks project to the specified walks. Their degrees
+are equal, and all additional eigenvalues have modulus at most $\eta$.
+Each lift increases $d(k)$ by at most $\eta$ for $k\ge2$ and $s(k)$ by at
+most $\eta$ for $k\ge3$.
+\end{lemma}
+
+\begin{proof}
+Choose a common list length $R=2^r$ and write each increment as $f(j)$
+for a uniform $j$ in $J=\FF^r$, allowing repetitions. Take a large finite
+field $Z$ of order $N=2^\ell$ with $\ell\ge r$ and a linear surjection
+$p:Z\to J$ over $\FF$. Let $S\subset Z\setminus\{0\}$ have size $M$,
+the largest multiple of $R!$ below $N$. Assign a permutation $\sigma_z$
+of $J$ to each $z\in S$, using every permutation equally often. We will
+let $N$ grow at fixed $R$, so $\delta=1-M/N\to0$.
+
+Put $H=J\times Z$. For $z\in S$ define the surjective linear map
+$L_z(v,w)=v+p(zw)$ from $H$ to $J$. Whenever $z\ne z'$, the pair
+$(L_z,L_{z'})$ is surjective onto $J^2$. Indeed solve for $w$ from
+$p((z-z')w)$ and then for $v$. In particular the two spaces of characters
+factoring through the respective maps meet only at the trivial character.
+
+On $B\times Z\times H$ use the generators
+\begin{equation}\label{gens}
+        (f(j),z,y),\qquad z\in S,\quad j\in J,\quad L_z(y)=\sigma_z(j).
+\end{equation}
+The last two components recover $j$. All generators are distinct nonzero
+involutions, and their number is $M|H|$. A uniform step picks $j,z$
+independently and uniformly, then $y$ uniformly on the indicated fiber.
+
+\topic{Full spectrum}
+For a character $(\chi,\alpha,\beta)$, if $\beta$ is trivial the eigenvalue
+is
+\[
+ \lambda_\chi\, M^{-1}\sum_{z\in S}\alpha(z),
+ \qquad\lambda_\chi=R^{-1}\sum_{j\in J}\chi(f(j)).
+\]
+For nontrivial $\alpha$ its absolute value is at most $(N-M)/M$.
+For nontrivial $\beta$ only those $z$ for which $\beta$ factors through
+$L_z$ survive averaging over $y$. There is at most one. If there is none
+the eigenvalue is zero. Otherwise $\beta=\psi\circ L_z$ for a unique
+nontrivial character $\psi$ of $J$, giving
+\begin{equation}\label{eig}
+ \frac{\alpha(z)}{MR}\sum_{j\in J}\chi(f(j))\psi(\sigma_z(j)).
+\end{equation}
+Its modulus is at most $1/M$. For fixed $z\ne0$, ranging over $\alpha$
+gives each sign $N/2$ times. For each fixed $\chi,\psi$, ranging over
+$z\in S$ then gives the multiset of correlations with all permutations,
+each equally often. This depends on the sign list $\chi(f(j))$ only through
+its number $R(1+\lambda_\chi)/2$ of plus signs. Thus the entire spectrum
+is determined by the input spectrum and the common construction parameters.
+
+\newpage
+\topic{Distances on the auxiliary group}
+Conditional on all the indices and tags $(j_i,z_i)$ at steps $1,\ldots,k$,
+the sum of the $H$-components is uniform whenever two tags differ.
+Indeed the two corresponding kernels sum to $H$, by surjectivity of
+the pair of maps. The sum of independent uniforms on their translates is
+therefore uniform. This conditional conclusion holds for every index list.
+
+For $k\ge2$ the probability that all tags agree is $M^{1-k}\le1/M$.
+The sum of the tags is within $\delta$ of uniform in total variation
+by contraction from the first step. The tags are independent of the
+base increments. Replacing the final $H$-component by uniform and then
+the tag sum by uniform thus costs at most $1/M+\delta$ in total variation.
+
+At two steps any prescribed sum of tags occurs with probability at least
+$(2M-N)/M^2$, by intersecting two translates of $S$ in $Z$.
+The same lower bound holds at all later steps by convolution. For $k\ge3$
+the probability of any prescribed sum with at least two different tags
+is consequently at least
+\begin{equation}\label{min}
+ \frac{2M-N}{M^2}-\frac1{M^2}
+ =\frac1N\left(1-\frac{(N-M)^2}{M^2}-\frac{N}{M^2}\right).
+\end{equation}
+Conditional on any index list this remains true. The joint law thus
+dominates the base law times uniform on $Z\times H$, multiplied by the
+parenthesis in \eqref{min}. This proves the separation estimate for large
+$N$. Both distances can only decrease on projecting. Choosing $N$ large
+enough gives all asserted errors and eigenvalue bounds.
+
+\topic{Diameter}
+The lower bound \eqref{min} is positive for large $N$. Full support of
+the base law thus gives positive probability everywhere in three steps.
+For $x\ne0$ the vertex $(x,0,0)$ is inaccessible in one or two steps.
+Indeed all tags are nonzero, and a pair with zero tag sum uses the same
+tag twice. A zero $H$-sum then forces identical indices by \eqref{gens}.
+Their base sum is zero. This proves the exact diameter and connectivity.
+\end{proof}
+
+\topic{Role of the permutations}
+Uniformity of the auxiliary coordinates after two distinct tags is enough
+for the distance bounds. It alone gives no reason for \eqref{eig} to have
+the same distribution for different lists. Averaging over all permutations
+makes that distribution depend only on the base eigenvalue. This is why
+the extra coordinates preserve cospectrality. The factorial divisibility
+condition can make the resulting groups exceptionally large. It is used
+only for an existence result.
+
+The construction is related to the extra coordinates used to remove weights
+in \cite[Lemma 2]{rb}. There, varying the slopes gives uniformity after
+two different slopes. Here the surjective maps serve that purpose, and
+the balanced use of permutations imposes equality of the entire finite
+spectrum.
+
+\newpage
+\sect{Weighted profiles and their simultaneous realization}{The weighted inputs}
+We give the details of the weighted part of \cite[Lemma 2]{rb} for the
+finite dyadic collection of Section 2. We then bound the spectral cost
+in Lemma~\ref{fast}. Fix $K$ and send $r=4^{-v}$ to zero through positive
+integers $v\to\infty$. For each $1\le j\le K$ take two blocks, each of
+$M_j=r^{-j-1/2}$ coordinates. The first block at level $j$ uses groups
+of order $Q=r^{-2K-2}$, each a binary vector space. The second uses bits.
+
+For one step draw $U$ uniformly in $[0,1]$. In the first block at level
+$j$ use threshold $a_j$ and in the second use $b_j$. When $U$ exceeds the
+threshold, add uniform noise to the entire block. Otherwise each coordinate
+independently adds zero with probability $r$ and an independent uniform
+element with probability $1-r$. Apart from the shared $U$ all randomness
+is independent. This full-support law is dyadic because only finitely
+many dyadic comparisons of $U$ matter.
+
+Let $W$ be the largest of the $k$ independent marks for $k\ge1$.
+Condition on the marks. In a block whose threshold is below $W$, every
+coordinate is uniform. In each remaining block every coordinate has law
+$r^k\delta_0+(1-r^k)\pi_{\rm coord}$. All coordinates are conditionally
+independent.
+
+\topic{Total variation}
+Use the event $E$ that at least one coordinate of the first kind is zero.
+Its Haar probability is at most $\sum_j M_j/Q=o(1)$.
+For $k\le K$, if $W\le a_k$, the first block at level $k$ has no zero
+with probability at most $(1-r^k)^{M_k}\le\e^{-1/\sqrt r}$.
+Hence $\mu_k(E)\ge A_k-o(1)$. This holds trivially for $k>K$ and also
+at zero. Conversely, on $W>a_k$ the first-kind blocks still using the
+mixture have $j<k$. Their joint distance to uniform is at most
+$\sum_{j<k}M_j r^k\le K\sqrt r$, summing only over existing levels.
+The second-kind blocks still using it have $j<2k$, by $b_{2k}\le a_k$.
+Their squared $L^2$ distance from uniform is bounded by
+\[
+       \prod_{j<2k,\ j\le K}(1+r^{2k})^{M_j}-1
+                         \le\exp(K\sqrt r)-1.
+\]
+Thus $d(k)\le\prob(W\le a_k)+o(1)=A_k+o(1)$.
+
+\topic{Separation}
+Fix a point $y$ with every coordinate nonzero. This point minimizes
+every conditional density, with one factor $1-r^k$ for each coordinate
+still using the mixture. When $k\le K$ and $W\le b_k$, the second block
+at level $k$ makes the density there at most $\e^{-1/\sqrt r}$. In
+all cases it is at most one. Hence $\mu_k(y)/\pi(y)\le 1-B_k+o(1)$,
+also valid at zero and beyond $K$. When $W>b_k$, all remaining mixtures
+have $j<k$. The minimum density is then at least $1-2K\sqrt r$ by the
+product bound, giving $s(k)\le B_k+o(1)$. These errors are uniform over
+all steps and thresholds. The lower bounds use the same $E$ and $y$ for
+every step.
+
+\newpage
+\subsection*{The cost of matching every eigenvalue}
+A nonconstant character involving $l$ coordinates has eigenvalue
+\[
+                   r^l\min\{\text{thresholds of its active blocks}\}.
+\]
+Indeed all those blocks must keep their mixtures, and then each active
+coordinate has character expectation $r$. There are at most $2K$ possible
+positive eigenvalues at this level. With $D_0=2\sum_{j=1}^K M_j$ there
+are at most $(D_0Q)^l$ characters at the level, since each active
+coordinate has fewer than $Q$ nonconstant choices.
+If a value $\lambda$ occurs at different levels, its multiplicities must
+be added. One may instead carry out the decomposition in Lemma~\ref{fast}
+separately at each level, using for each distinct value at that level
+at most $1+l\log_2(D_0Q)$ pieces. The total probability allocated to
+the pieces for one input is therefore at most
+\begin{equation}\label{cost}
+  2K\sum_{l\ge1}r^l(1+l\log_2(D_0 Q))
+     =O_K(r\log(1/r))=o(1).
+\end{equation}
+This uses $\log(D_0 Q)=O_K(\log(1/r))$. In particular the new laws have
+full support, and the maximum nonconstant eigenvalue is at most $r$.
+
+\topic{Proof of Theorem~\ref{family}}
+Choose the finite grid so that $K\Delta<\varepsilon/3$.
+The number of grid inputs now depends on $K,\varepsilon$ alone.
+For each one use the walk of Section 5 and its alternative from
+Lemma~\ref{fast} with the level-by-level accounting in \eqref{cost}.
+Take the products of Section 3. The sum of the errors in \eqref{cost}
+over this finite collection tends to zero. Select $r$ small enough that
+$r\le\varepsilon$ and all weighted errors, including the cost of the
+other factors, are less than $\varepsilon/3$ for either distance.
+Each product projects to its original selected walk.
+
+Apply Lemma~\ref{lift} to the products with $\eta<\varepsilon/3$.
+All spectra match exactly. For the upper bounds on distances the missing
+steps in the lemma cause no loss since $A_0=A_1=B_0=B_1=B_2=1$.
+For any clock, convexity of both distances gives the upper estimates
+in \eqref{mixclock} by averaging the fixed-step bounds. For the lower
+estimates, project to the selected original walk. The event $E$ gives
+the total variation lower bound after averaging. The singleton $\{y\}$
+gives the separation lower bound since the minimum density does not
+exceed the average density on its preimage. Include the grid error to
+obtain \eqref{mixclock}. \hfill$\square$
+
+\topic{Order of choices}
+The family is fixed before the requested real thresholds or the clock
+are given. One graph in it works for all clocks for the chosen pair of
+threshold sequences. The argument does not take a product over an
+uncountable set. It takes one finite product for each prescribed accuracy,
+and its dimension can grow without restriction.
+
+\newpage
+\sect{Consequences of one common spectrum}{Cutoff windows}
+A profile on $\R$ is a nonincreasing function into $[0,1]$ with limits
+one and zero at the left and right ends. The next result allows the
+sequence of spectra to be fixed even before the profiles and window widths
+are given.
+
+\begin{corollary}\label{universal}
+There are finite families $\mathcal F_n$ as in Theorem~\ref{family},
+with $\rho\to0$, having the following property. For every pair of profiles
+$p\le q$ and every sequence $0<w_n=o(n)$, there is a choice
+$G_n\in\mathcal F_n$ with
+\[
+ \sup_{k\in\mathbb Z_{\ge0}}
+ \left(\left|d(k)-p((k-n)/w_n)\right|
+       +\left|s(k)-q((k-n)/w_n)\right|\right)\to0.
+\]
+If $p,q$ are continuous and $w_n/\sqrt n\to\infty$, then for every real
+$x$, $(d_c,s_c)(n+xw_n)\to(p(x),q(x))$ for the same choice.
+\end{corollary}
+
+\begin{proof}
+Use $K=n^2$, $\varepsilon=1/n$, $n\ge3$. Choose $h_n\to\infty$ with
+$h_nw_n=o(n)$. At integer indices $j$ within $h_nw_n$ of $n$ use
+\[
+     a_j=p((j-n)/w_n)^{1/n},\qquad
+     b_j=q((j-n)/w_n)^{1/n}.
+\]
+Use one before that interval and zero afterwards. For all sufficiently
+large $n$ these satisfy \eqref{admissible}, since twice its left endpoint
+exceeds its right endpoint. Inside the interval $j/n\to1$ uniformly and
+$\sup_{0\le v\le1}|v^{j/n}-v|\to0$ by uniform continuity on a compact
+set of exponents bounded away from zero. Outside, the endpoint limits
+give uniform errors tending to zero. This proves the discrete assertion
+by Theorem~\ref{family}. At time $t=n+xw_n$ the centered and scaled
+Poisson clock $(N_t-n)/w_n$ tends to $x$ in probability under the
+additional width assumption. Apply \eqref{mixclock} and continuity.
+\end{proof}
+
+\topic{The square-root window}
+When $w_n=\sqrt n$ the same argument gives limits
+$\E p(x+Z),\E q(x+Z)$ with $Z$ standard normal. The functions have only
+countably many discontinuities, a null set for the limiting variable.
+For example the indicator of the negative half-line gives the Gaussian
+curve in Theorem~\ref{pair}. For individual realizations see
+\cite[Theorem 1 and (1)]{rb}. Theorem 3 there classifies the possible
+total variation profiles in the square-root window under a uniform
+absolute spectral gap.
+
+\topic{Macroscopic profiles}
+The very same families also accommodate continuous nonincreasing
+$P,Q$ on $(0,\infty)$ with endpoint limits one and zero, provided
+$P\le Q$, $Q(2t)\le P(t)^2$, and both $P(t)^{1/t},Q(t)^{1/t}$ are
+nonincreasing. For $3\le j\le n^2$ take $a_j=P(j/n)^{1/j}$ and
+$b_j=Q(j/n)^{1/j}$, using one before and zero after. These meet
+\eqref{admissible}, including the inequality across doubled indices.
+At times $tn$ both the integer part and the Poisson clock, divided by
+$n$, tend to $t$ in probability. Thus the two distances converge to
+$P(t),Q(t)$ for either clock. This is a sufficient condition for joint
+realization. For the single total variation criterion in the central
+case see \cite[Theorem 4]{rb}. We make no necessity claim for pairs.
+
+\newpage
+\subsection*{Four cutoff behaviors at one spectrum}
+We say a distance has cutoff at $T_n\to\infty$ if for every fixed
+$0<\delta<1$ it tends to one at $(1-\delta)T_n$ and zero at
+$(1+\delta)T_n$, rounding outwards in discrete time.
+From the families in Corollary~\ref{universal} select four graphs at each
+$n$ with all four combinations of cutoff behavior. Every mixing time at a
+fixed threshold for these four sequences is comparable to $n$.
+
+Put $L=\lfloor3n/2\rfloor$ and fix $0<c<1$. Consider the sequences
+\[
+ u_j=\ind_{\{j<n\}},\qquad v_j=\ind_{\{j<L\}},\qquad
+ w_j=\begin{cases}
+  1 & j<n,\\
+  c^{1/n} & n\le j<L,\\
+  0 & j\ge L.
+ \end{cases}
+\]
+Each pair in the table satisfies \eqref{admissible} for $K=n^2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{lll}
+\hline
+Input $(a,b)$ & Total variation & Separation\\ \hline
+$(u,u)$ & cutoff at $n$ & cutoff at $n$\\
+$(u,w)$ & cutoff at $n$ & no cutoff\\
+$(w,v)$ & no cutoff & cutoff at $L$\\
+$(w,w)$ & no cutoff & no cutoff\\ \hline
+\end{tabular}
+\end{center}
+Indeed for $1<x<3/2$, $w_j^j$ at $j=\lfloor xn\rfloor$ tends to $c^x$.
+The same limit holds after Poisson averaging at mean $xn$, by concentration
+of the rescaled clock. Two distinct values of $x$ in this interval preclude
+cutoff at any center. For example, if cutoff held, choosing thresholds
+strictly above both limits and strictly below both would give two mixing
+times whose ratio must tend to one, whereas monotonicity separates them
+by at least the ratio of the chosen $x$'s in the limit. The roles of $u,v$
+follow directly from \eqref{mixclock}. The two mixed pairs $(u,w),(w,v)$
+are the examples in \cite[\S6]{rb}. We include the two diagonal choices
+and achieve equality of the full spectrum among all four at every stage.
+For earlier nonimplication examples see Hermon, Lacoin and Peres \cite{HLP}.
+
+\subsection*{Unbounded additive comparison delays}
+Miclo \cite[Proposition 4 and Lemma 6]{Miclo} gives additive-time
+comparisons for finite irreducible reversible isospectral generators,
+including total variation. The delay may depend on the particular pair.
+There is no uniform bound even if both relaxation times and both
+mixing times at each fixed threshold are bounded.
+
+In the same families choose the fast member of Theorem~\ref{pair} and
+a member with $a_j=b_j=\ind_{\{j<3\}}$. Denote their continuous total
+variation distances by $f_n,g_n$, respectively. Uniformly in $t$, by
+\eqref{mixclock}, $f_n$ lies within $1/n$ of $\e^{-t}(1+t)$ and $g_n$
+within $1/n$ of $\e^{-t}(1+t+t^2/2)$. Suppose $g_n(t+T_n)\le f_n(t)$
+for all $t\ge0$, with
+$T_n\ge0$. Substituting $t=\log n$ and multiplying by $n$ yields
+$\e^{-T_n}(1+t+t^2/2)\le3+t$. Hence
+\[
+   T_n\ge\log\frac{1+t+t^2/2}{3+t}
+      =\log\log n-\log 2+o(1).
+\]
+Both mixing times at each fixed threshold stay bounded by convergence
+of the profiles, and both relaxation times tend to one.
+
+\newpage
+\sect{Degrees just above the logarithmic scale}{Reducing the degree}
+The same comparison has a sparse version for continuous time. It uses the
+extra factor of \cite[Proposition 5]{rb}. The construction below gives up
+diameter three and $\rho\to0$, keeping equal spectra and the mixing
+phenomena.
+
+\begin{corollary}\label{sparse}
+Let $c_m\to\infty$ with $\log c_m=o(m)$. On $\FF^m$ there are finite
+families of connected simple cospectral Cayley graphs of common degree
+asymptotic to $c_m\log|\FF^m|$, with the continuous-time conclusions of
+Theorem~\ref{pair} and the four cutoff behaviors of Section 6 after a common
+rescaling of time and an index $n=n(m)\to\infty$. In particular the ratio
+of total variation mixing times within each family can diverge. Among the
+four selected members, all satisfy the product condition that the spectral
+gap times the mixing time tends to infinity.
+\end{corollary}
+
+\begin{proof}
+Use the families $\mathcal F_n$ of Corollary~\ref{universal}, which
+include the two inputs of Theorem~\ref{pair} as well. Write $h_n$ for
+the binary dimension and $d_n$ for the degree. Choose $n=n(m)$ tending
+to infinity sufficiently slowly that $h_n=o(m)$ and $d_n=o(c_m)$.
+This is possible by choosing successively larger starting indices $m$
+for each fixed $n$. On the remaining $m-h_n$ bits take a common generating
+set of size $D=\lfloor c_m m\log 2\rfloor$ with absolute nonconstant
+eigenvalues at most $1/2$. Indeed, take $D$ independent uniform points.
+The probability of zero or a repetition is $O(D^2 2^{-(m-h_n)})=o(1)$.
+For each nonconstant character the average of the independent signs has
+modulus above $1/2$ with probability at most $2\e^{-D/8}$ by Hoeffding's
+inequality. The union bound therefore suffices. The spectral bound implies
+connectivity.
+
+Use the union of the two generating sets acting on separate coordinates.
+The transition operator is
+\[
+ \theta P\otimes I+(1-\theta)I\otimes Q,\qquad
+ \theta=d_n/(d_n+D),
+\]
+where $Q$ is common to the entire family. Thus the degree has the required
+asymptotic and the spectra, including multiplicities, still agree.
+Poisson splitting gives independent components. At time $t/\theta$ the
+first has run for time $t$. The second has run for $tD/d_n$, so its
+density differs from one in supremum norm by at most
+\[
+                   2^{m-h_n}\exp[-tD/(2d_n)]=o(1)
+\]
+uniformly for $t$ bounded below by any fixed positive constant, by character
+expansion. Projection and the product estimates of Section 3 therefore
+transfer all the stated continuous-time conclusions, with time divided by
+$\theta$. The gap is asymptotic to $\theta$, since the original gaps
+tend to one. The four mixing scales are comparable to $n/\theta$.
+\end{proof}
+
+For total variation this range of degrees is significant. At degree
+$O(\log|G|)$ on abelian groups, Blachar, Hermon and Salez
+\cite[Corollary 2]{BHS} prove cutoff under the product condition.
+Thus the four simultaneous behaviors under that condition cannot all
+persist at logarithmic degree. This argument does not locate a sharp
+degree threshold for the divergent ratio by itself.
+
+\newpage
+\sect{Returns to one vertex}{Return observations}
+Benjamini, Kozma, Lov\'asz, Romik and Tardos \cite{bat} asked what can
+be inferred by observing successive returns to one vertex. In the present
+graphs even the exact distribution of the entire observation sequence
+does not determine either mixing time up to any fixed multiplicative
+factor. Indeed transitivity gives, on a group of order $m$ with transition
+matrix $P$,
+\[
+ r_k=P^k(x,x)=m^{-1}\operatorname{tr}(P^k).
+\]
+These numbers agree at every step for cospectral graphs. Writing $f_j$
+for the first return probability at step $j$, the identity
+$r_k=\sum_{j=1}^k f_j r_{k-j}$ for $k\ge1$ determines all $f_j$ recursively
+since $r_0=1$. Successive inter-return times are independent with this
+common law by the strong Markov property. Apply Theorem~\ref{pair}.
+Likewise, the squared $L^2(\pi)$ distance of the density from one equals
+$m r_{2k}-1$ by symmetry. The continuous analogue uses
+$r(t)=(\exp(t(P-I)))(x,x)$ and $m r(2t)-1$.
+
+\topic{Other comparisons}
+In Theorem~\ref{family}, the identity between any two graphs distorts
+distances by at most a factor of three. Their Dirichlet forms satisfy
+\[
+ (1-\rho)\operatorname{Var}_\pi f
+ \ \le\ \langle f,(I-P)f\rangle_\pi
+ \ \le\ (1+\rho)\operatorname{Var}_\pi f
+\]
+on the same state space, by the spectral theorem. These bounds give
+asymptotically equal forms even in the divergent-ratio example. Hermon
+and Kozma \cite{HK} investigate sensitivity of mixing on Cayley graphs
+under geometric and conductance comparisons. Our construction imposes
+no nested-generator or edgewise weight comparison condition.
+
+In relation to Salez \cite[Problem 2.2]{Salez}, the four choices in
+Section 6 rule out criteria for total variation cutoff on arbitrary
+vertex-transitive graphs using just the list of spectra. We do not give
+a characterization. The bounded-degree expander question in
+\cite[Problem 2.3]{Salez} is outside this construction. See also Blachar,
+Hermon and Salez \cite[Theorem 2]{BHS} for examples of failure of cutoff
+under the product condition on abelian groups at much smaller degrees.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{bat} I. Benjamini, G. Kozma, L. Lov\'asz, D. Romik and G. Tardos.
+Waiting for a bat to fly by (in polynomial time).
+\href{https://arxiv.org/abs/math/0310435}{arXiv:math/0310435}, pp.~1--2.
+\bibitem{BHS} G. Blachar, J. Hermon and J. Salez. Cutoff on abelian groups.
+\href{https://arxiv.org/abs/2611.23180}{arXiv:2611.23180} (2026).
+\bibitem{HK} J. Hermon and G. Kozma. Sensitivity of mixing times of Cayley graphs.
+\href{https://arxiv.org/abs/2008.07517}{arXiv:2008.07517}.
+\bibitem{HLP} J. Hermon, H. Lacoin and Y. Peres. Total variation and separation cutoffs
+are not equivalent and neither one implies the other.
+\href{https://arxiv.org/abs/1508.03913}{arXiv:1508.03913}.
+\bibitem{Miclo} L. Miclo. On the Markovian similarity.
+\href{https://perso.math.univ-toulouse.fr/miclo/files/2016/03/similarity.pdf\#page=4}{Author's manuscript},
+Proposition 4, Lemma 6 and \S4.
+\bibitem{rb} requirebuzz. Cutoff profiles on vertex-transitive graphs.
+\href{https://hexagonmath.org/pdf/2612.06990}{Hexagon 2612.06990}, December 2026.
+See especially Lemma 2 and \S\S3--6.
+\bibitem{Salez} J. Salez. Modern aspects of Markov chains: entropy, curvature and the cutoff phenomenon.
+\href{https://arxiv.org/pdf/2508.21055\#page=26}{arXiv:2508.21055}, p.~26.
+\bibitem{T} L. Teyssier. Every cutoff profile is possible.
+\href{https://arxiv.org/pdf/2509.23069\#page=16}{arXiv:2509.23069}, Question 5.5.
+\end{thebibliography}
+\endgroup
+\end{document}

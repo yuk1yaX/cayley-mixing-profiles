@@ -1,0 +1,532 @@
+% Compile with tectonic continuity.tex or two passes of XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183645}
+\definecolor{accent}{HTML}{29578A}
+\definecolor{muted}{HTML}{4F6275}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={A smooth counterexample to the Aldous-Fill compactness conjecture},
+ pdfsubject={Rigidity of compact-group mixing profiles under equality at late times}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}SMOOTH LIMITS}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Research draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\sect}[2]{\section[#1]{\color{ink}#1}\markboth{#2}{}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\dist}[2]{\left\|#1-#2\right\|_{\tv}}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\linespread{1.038}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\bfseries\color{accent} PROBABILITY \enspace / \enspace RESEARCH DRAFT}
+\hfill{\sffamily\small\color{muted}26 December 2026}\par
+\vspace{4mm}
+{\noindent\LARGE\bfseries\color{ink}A smooth counterexample to the\\[3pt]
+Aldous--Fill compactness conjecture\par}
+\vspace{3mm}
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We construct simple random walks on finite elementary abelian groups with
+uniformly convergent total variation profiles on the relaxation scale.
+The limit is smooth at every positive time. The low eigenvalues converge
+with multiplicity to those of a reversible process on a compact group.
+Yet no reversible compact-group process has the limiting profile, even
+if its spectrum may differ. The obstruction is an upper bound on an early
+distance forced by equality at later times. This rules out a weakening of
+Aldous and Fill's Conjecture 13.10 to convergence at continuity points.
+\par\endgroup
+
+\sect{The result}{The result}
+For a rate-one continuous-time simple random walk on a connected finite
+Cayley graph let $d(t)$ be total variation distance from Haar probability
+from the identity. We use the supremum over events. Write $\tau_2$ for the
+reciprocal spectral gap and $\tau_1$ for the first time the maximum distance
+between two point starts falls to $\e^{-1}$ or below. This maximum is at most
+$2d(t)$. Set $h=\log(3/2)$.
+
+\begin{theorem}\label{main}
+There are connected simple Cayley graphs of finite elementary abelian
+$2$-groups of growing order, with $\tau_{1,m}/\tau_{2,m}\to 1$, such that
+\[
+ \sup_{t\ge0}|d_m(t\tau_{2,m})-D(t)|\longrightarrow0
+\]
+for a continuous $D$ with $D(0)=1$, $D\in C^\infty((0,\infty))$ and
+\begin{equation}\label{profile}
+ D(t)<1\quad(t>0),\qquad D(2h)>\frac{19}{20},\qquad
+ D(t)=\tfrac12\e^{-t}\quad(t\ge1).
+\end{equation}
+Every fixed ordered eigenvalue of the negative generator, multiplied by
+$\tau_{2,m}$, converges to its counterpart for a symmetric L\'evy process
+on an infinite compact metrizable group with finite heat trace at all
+positive times. No symmetric convolution semigroup of Radon probabilities
+on any compact group has Haar distance $D$.
+\end{theorem}
+
+\topic{Consequence for Conjecture 13.10}
+Aldous and Fill \cite[\S13.2.10]{AF} allow a threshold $t_0\ge0$ before
+which the limit must equal one and after which it must agree with the
+compact profile. Here $t_0=0$ by \eqref{profile}. Every subsequence has
+the same limit. A compact profile is nonincreasing by convolution, so
+agreement at its continuity points forces agreement everywhere on
+$(0,\infty)$ by squeezing against the continuous $D$.
+
+\topic{Why an early time matters}
+At every integer multiple of $3h>1$ the profile is exactly half an
+exponential. Sections 2 and 3 show that this forces a compact profile to be
+at most $8/9$ at $2h$. Sections 4--6 construct the finite walks. The proof
+allows nonabelian candidate limits and does not assume continuity at zero.
+
+\par\medskip\noindent{\footnotesize\color{muted}AI-generated research draft.
+No historical priority or human peer review is claimed. The proof uses no
+computer-assisted estimates.}
+
+\newpage
+\sect{Equality at late times forces a sign character}{A character forced by equality}
+Let $G$ be a compact Hausdorff group with Haar probability $\pi$. Let
+$(\mu_t)_{t>0}$ be symmetric Radon probability measures with
+$\mu_s*\mu_t=\mu_{s+t}$. Write $d_G(t)=\dist{\mu_t}{\pi}$.
+
+\begin{lemma}\label{sign}
+Suppose $u>0$, $0<\alpha<1$ and
+\begin{equation}\label{tail}
+                  2d_G(nu)=\alpha^n\qquad(n=1,2,\ldots).
+\end{equation}
+There exists a continuous homomorphism $\chi:G\to\{1,-1\}$, taking both
+signs, with $\int\chi\dd\mu_{u/j}=\alpha^{1/j}$ for every integer $j\ge1$.
+On the negative coset $\{\chi=-1\}$ one has $\mu_u\le\pi$.
+\end{lemma}
+
+\begin{proof}
+Let $R_g f(x)=f(xg)$ and $R_\sigma=\int R_g\,\sigma(\dd g)$ for a finite
+signed measure. We use the real Hilbert space $L^2(\pi)$ and its mean-zero
+subspace $L^2_0$. Write $\|\sigma\|_{\rm var}$ for total mass of the variation
+measure, twice our distance for a difference of probabilities.
+The operators $T_t=R_{\mu_t}$ are self-adjoint and positive semidefinite
+since $T_t=T_{t/2}^2$. Set $\nu=\mu_u-\pi$. Then
+$\nu^{*n}=\mu_{nu}-\pi$ and $\|\nu^{*n}\|_{\rm var}=\alpha^n$.
+Each Jordan part $\nu^\pm$ has mass $\alpha/2$, with
+$\nu^-=g\pi$ for $0\le g\le1$.
+
+\topic{A top eigenvector}
+Write $\rho=\|T_u|_{L^2_0}\|=\|R_\nu\|\le\alpha$.
+Splitting the first factor of $\nu^{*n}$ into its two parts for $n\ge2$ gives
+\[
+ \alpha^n\le \frac{\alpha}2\,\alpha^{n-1}
+                     +\|g\|_2\rho^{n-1}.
+\]
+Indeed the first term uses submultiplicativity of variation and the second
+bounds the $L^1$ norm of $R_\nu^{n-1}g$ by its $L^2$ norm, using symmetry.
+Taking roots gives $\rho=\alpha$. Choose real unit vectors $f_k\in L^2_0$
+with $\langle T_u f_k,f_k\rangle\to\alpha$.
+Then $(\alpha I-T_u)f_k\to0$ in norm by expanding the square.
+The operator $R_{\nu^-}$ is compact. Indeed, approximate $g$ in $L^1$
+by continuous $g_l$. This changes the operator by at most $\|g-g_l\|_1$.
+Each kernel $g_l(x^{-1}y)$ is uniformly approximable by finite sums of
+products of continuous functions of $x$ and $y$, by Stone--Weierstrass.
+Thus we have a norm limit of finite-rank operators. The same approximation
+justifies the convolution density calculation above on nonmetrizable groups.
+Since $\|R_{\nu^+}\|\le\alpha/2$, applying
+$(\alpha I-R_{\nu^+})^{-1}$ to
+$(\alpha I-R_{\nu^+})f_k=-R_{\nu^-}f_k+o(1)$ gives a convergent subsequence.
+Its limit $f$ is a unit vector of mean zero with $T_u f=\alpha f$.
+
+\topic{The equality set}
+The function $F(g)=\langle R_g f,f\rangle$ is continuous by density of
+continuous functions in $L^2$. Since $|F|\le1$ and
+$\int F\dd\nu=\alpha$, $\nu^\pm$ are carried by $\{F=\pm1\}$, respectively.
+Hence the closed subgroup $K=\{g:R_g f=\pm f\}$ has positive Haar measure
+because $\nu^-(G)>0$ and $\nu^-\le\pi$. It has finite index and is open.
+The signed measure $\nu$ is supported on $K$ and has mass zero, so it
+vanishes on every left coset. Thus $T_u(\ind_K-\pi(K))=0$.
+
+Since $T_{u/j}$ is the positive $j$th root of $T_u$, it too annihilates
+$\ind_K-\pi(K)$ and sends $f$ to $\alpha^{1/j}f$. The first identity holds
+pointwise since $K$ is clopen and Haar has full support.
+Thus $\mu_{u/j}(K)=\pi(K)$, while $\int F\dd\mu_{u/j}=\alpha^{1/j}\to1$.
+If $K\ne G$, $F$ has maximum strictly below one on the compact complement,
+a contradiction. Hence $F$ is the required sign character, since
+$R_g f=F(g)f$ for all $g$. Both signs occur and on its negative coset
+$\nu^+$ vanishes.
+\end{proof}
+
+\newpage
+\sect{An upper bound at two thirds of the time}{The early-time bound}
+\begin{proposition}\label{ineq}
+Under \eqref{tail}, put $z=\alpha^{1/3}$. Then
+\begin{equation}\label{bound}
+             d_G(2u/3)\le 1-\tfrac12 z(1-z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the sign character in Lemma~\ref{sign}. Split $\mu_t=E_t+O_t$ into
+its restrictions to the positive and negative cosets. Both restrictions
+are invariant under inversion. Put $s=u/3$ and $b_t=O_t(G)$.
+The sign expectation at $s$ is $z$, so
+\[
+ b_s=(1-z)/2,\qquad b_{2s}=(1-z^2)/2,\qquad O_{3s}\le\pi.
+\]
+Write $\check V$ for the image under inversion of $V=E_s*O_s$.
+We have $O_{2s}=V+\check V$. Since the product of three signs with exactly
+one minus is negative, $O_s*E_s*E_s$ is a positive summand of $O_{3s}$.
+Consequently
+\begin{equation}\label{odd}
+ \check V*V=O_s*E_s*E_s*O_s
+         \ \le\ O_{3s}*O_s\ \le\ b_s\pi .
+\end{equation}
+No permutation of convolution factors is used.
+
+To see the effect of \eqref{odd}, take a nonnegative continuous function $k$
+of integral one, supported in a small neighborhood of the identity.
+Write $V*k(x)=\int k(y^{-1}x)V(\dd y)$. By the adjoint relation,
+\[
+ \|V*k\|_2^2=\langle k,(\check V*V)*k\rangle\le b_s .
+\]
+As neighborhoods shrink, the measures with densities $V*k$ converge
+weakly to $V$. Testing against any continuous function and using
+$L^2$ duality shows that $V$ has an $L^2$ density of squared norm at
+most $b_s$. The same holds for $\check V$. Thus $O_{2s}$ has a density
+$g$ with $\|g\|_2^2\le4b_s$.
+
+For two probability measures, one minus their total variation distance
+is their overlap, the integral of the smaller density against a common
+dominating measure. Discarding the positive-coset mass only decreases overlap.
+Using $(x-1)_+\le x^2/4$ for $x\ge0$ yields
+\[
+ 1-d_G(2s)\ge\int\min(g,1)\dd\pi
+         \ge b_{2s}-\tfrac14\|g\|_2^2
+         \ge b_{2s}-b_s=\tfrac12 z(1-z).
+\]
+\end{proof}
+
+\topic{Application}
+For the putative profile \eqref{profile}, choose $u=3h$ and
+$\alpha=\e^{-3h}=8/27$. Then $z=2/3$ and \eqref{bound} gives
+$d_G(2h)\le8/9$, contradicting \eqref{profile}. This proves the impossibility
+assertion without using any assumption on the spectrum of the candidate.
+
+\topic{Background}
+Anoussis and Gatzouras \cite[Theorem 2.1]{AG} give a general spectral-radius
+formula for measures on compact groups. The argument of Section 2 treats
+the special case we need using only the bounded density of the negative
+part. The order of the factors in \eqref{odd} lets us turn the resulting
+spectral equality at late times into a restriction at an earlier time.
+
+\newpage
+\sect{Nested resets on finite groups}{The construction}
+We first use rational jump rates. A reset on a set of bits adds an
+independent uniform vector to those bits. It makes them jointly uniform,
+independently of their previous values. All groups in the construction
+are products of binary groups. All walks start at zero.
+
+\topic{The slow coordinates}
+Take one bit reset at rate one. For $1\le j\le m$ take $j^2$ further
+bits, each reset at rate $6+j$. All these clocks are independent.
+Under a common product Haar law with independent fair signs $X_0,X_{jl}$,
+the slow density at time $t$ is
+\[
+ P_{m,t}=(1+X_0\e^{-t})F_{m,t},\qquad
+ F_{m,t}=\prod_{j=1}^m\prod_{l=1}^{j^2}(1+X_{jl}\e^{-(6+j)t}).
+\]
+The products converge uniformly in the signs for $t\ge\delta>0$ as
+$m\to\infty$, since $\sum_j j^2\e^{-(6+j)\delta}<\infty$. Denote the limits
+by $P_t,F_t$. They are strictly positive at every positive time.
+
+\topic{The fast coordinates}
+Set $a_i=i/(m+1)$ for $1\le i\le m$. Independently of the slow coordinates,
+take $m$ blocks of $N=2^m$ bits each. Flip each bit of block $i$ at rate
+$c_i=\lceil m\log 2\rceil/(4a_i)$ on its own clock.
+In addition put
+\[
+ b(x)=\frac{1}{100(1-x)}\quad(0\le x<1),\qquad b_i=b(a_i),\quad b_0=0.
+\]
+For clarity $b_0$ is the initial rate in this list and differs from $b(0)$.
+At rate $b_i-b_{i-1}$, reset all the bits of all blocks $i,i+1,\ldots,m$
+together. The clocks are independent. The probability that block $i$
+has had no reset by time $t$ is $\e^{-tb_i}$. If block $i$ has been reset,
+so have all later blocks. Conditional on the reset clock times, the reset
+blocks are independent uniforms, and all other bits follow their independent
+flip laws. This follows by conditioning on the last reset of each block,
+using independence of the entries in each uniform vector.
+
+\topic{An overlap formula}
+Put $q(t)=\exp[-t/(100(1-t))]$ for $0\le t<1$ and $q(t)=0$ for $t\ge1$.
+We claim that the limit of the weighted walks' distances is
+\begin{equation}\label{overlap}
+ D(t)=1-\E\min\{1,(1-q(t))P_t\}\quad(t>0),\qquad D(0)=1 .
+\end{equation}
+The proof will use two elementary comparisons for overlap with a fixed Haar
+law $\pi$. First, a change of at most $\varepsilon$ in the supremum over
+events changes overlap by at most $\varepsilon$. In fact for a
+subprobability $\sigma$ this overlap equals
+$1-\sup_A(\pi(A)-\sigma(A))$. Second, adding a positive measure $\eta$
+increases it by at most $\pi(A)+\eta(A^c)$ for any measurable $A$.
+To see the latter, integrate the smaller of the densities separately on
+$A$ and $A^c$. Thus mass concentrated on Haar-rare sets can be discarded
+when computing the limiting overlap.
+
+\newpage
+\subsection*{Proof of the overlap formula}
+Fix $0<t<1$ and $0<\varepsilon<\min(t,1-t)$. Let $i_-$ and $i_+$ be the
+first indices with $a_i\ge t-\varepsilon$ and $a_i\ge t+\varepsilon$,
+respectively. These exist for large $m$. A bit in an unreset block $i$
+has sign mean $u_i=\e^{-2c_i t}$. Divide the realizations of the reset
+clocks into three events.
+
+\topic{A reset has reached block $i_-$}
+The probability of this event is $1-\e^{-tb_{i_-}}$. Conditional on the
+clocks, the fast law is within $o(1)$ in total variation of uniform,
+uniformly over this event. Indeed all unreset indices satisfy
+$a_i<t-\varepsilon$. By independence, the squared $L^2$ distance of the
+fast density from one is bounded by
+\[
+ \prod_{i<i_-}(1+u_i^2)^N-1
+ \le \exp\left(m\,2^m\exp\left[-\frac{m(\log 2)t}{t-\varepsilon}\right]\right)-1
+ \longrightarrow0 .
+\]
+Thus the mass from this event contributes the overlap
+\[
+ \E\min\{1,(1-\e^{-tb_{i_-}})P_{m,t}\}+o(1).
+\]
+
+\topic{No reset has reached block $i_+$}
+This event has probability $\e^{-tb_{i_+}}$. Its mass contributes $o(1)$
+additional overlap. Indeed
+\[
+ N u_{i_+}^2
+ \ge 2^m\exp\left[-\frac{(m\log 2+1)t}{t+\varepsilon}\right]\longrightarrow\infty .
+\]
+The event that the sign sum in this single block exceeds $Nu_{i_+}/2$
+then has probability tending to one under the indicated conditional law
+and to zero under Haar. Both error probabilities are at most
+$4/(Nu_{i_+}^2)$ by Chebyshev's inequality. Use the second overlap
+comparison on the preceding page.
+
+\topic{The remaining realizations}
+Because the resets are nested, the two events above are disjoint and leave
+probability $\e^{-tb_{i_-}}-\e^{-tb_{i_+}}$. This bounds the increase of
+overlap from all remaining realizations. Send $m\to\infty$ with $\varepsilon$
+fixed, and then $\varepsilon\downarrow0$. The upper and lower limits agree
+by continuity of $b$ at $t$ and the convergence of $P_{m,t}$, giving
+\eqref{overlap}.
+
+At $t=1$ use just the first event with cutoff $1-\varepsilon$. The rest
+has limiting mass $\exp[-b(1-\varepsilon)]\to0$. At $t>1$ the first
+squared $L^2$ bound holds for all blocks with denominator $1$ in place of
+$t-\varepsilon$. At zero, the distance is one minus the reciprocal group
+order and tends to one. This proves the formula at every time.
+
+\topic{Elementary properties}
+Since $\E P_t=1$, \eqref{overlap} gives $D(t)\ge q(t)$. At every positive
+time the overlap is positive. As $2h<5/6$,
+$q(2h)>\e^{-1/20}>19/20$. The inequalities $2h<5/6$ and $3h>1$ follow,
+for example, by integrating the geometric series for
+$h=\log((1+1/5)/(1-1/5))$.
+
+\newpage
+\sect{Why the limiting curve is smooth}{Smoothness}
+\topic{The exact tail}
+For $t\ge1$ put $r=\e^{-t}$. We have
+\[
+ S=\sum_{j\ge1}j^2\e^{-(6+j)t}\le6\e^{-6t}
+ \quad\text{since}\quad \sum_{j\ge1} j^2 2^{-j}=6.
+\]
+Thus $|F_t-1|\le \e^S-1\le 2S<r/2$. Consequently $(1+r)F_t>1$
+and $(1-r)F_t<1$ for every realization. Since $q(t)=0$ and
+$\E F_t=1$, averaging first over $X_0$ in \eqref{overlap} gives $D(t)=r/2$.
+Together with the preceding page this establishes \eqref{profile}.
+
+\topic{A smooth density for the logarithm}
+The operation of taking a minimum in \eqref{overlap} requires some care.
+Write $Y_t=\log F_t$ and fix $0<a<b<\infty$. On $[a,b]$ the series
+for $Y_t$ and every termwise derivative converge absolutely and uniformly
+in the signs. At derivative order $k$, the level-$j$ bound is
+$O_{a,k}(j^2(6+j)^k\e^{-(6+j)a})$. Thus $Y_t$ has bounded support locally
+uniformly in $t$, and its characteristic function $\phi(t,\xi)$ has
+$t$-derivatives of order $k$ bounded by $O_{a,b,k}((1+|\xi|)^k)$.
+
+By writing each logarithm as a constant plus a fair sign times half the
+difference of the two possible values,
+\[
+ |\phi(t,\xi)|=\prod_{j\ge1}
+       \big|\cos(\xi\,\operatorname{arctanh}(\e^{-(6+j)t}))\big|^{j^2}.
+\]
+For $|\xi|$ sufficiently large take $j=\lceil\log(2|\xi|)/t\rceil-6$.
+Then $j$ is positive and comparable to $\log|\xi|$ on this time interval.
+The absolute argument at this level lies between $\e^{-b}/2$ and $1$,
+since $x\le\operatorname{arctanh}x\le2x$ for $0\le x\le1/2$.
+This one level bounds the product by $\exp[-c_b(\log|\xi|)^2]$ for some
+$c_b>0$. The bound decays faster than every inverse power of $|\xi|$.
+
+For the $k$th time derivative split the $j^2$ signs at every level as
+evenly as possible among $k+1$ independent groups. Thus $\phi$ factors
+into $k+1$ characteristic functions. Each group has at least
+$\lfloor j^2/(k+1)\rfloor$ signs at the chosen level, so it has the same
+rapid decay with a different constant. Every term of the product rule
+leaves at least one factor undifferentiated. The polynomial derivative
+bounds on the other factors show that $\partial_t^k\phi$ also decays faster
+than every inverse power, uniformly on $[a,b]$. Fourier inversion and
+differentiation under the integral therefore yield a jointly smooth density
+$g(t,y)$ for $Y_t$.
+
+\topic{The moving boundary}
+For either sign put $A(t)=(1-q(t))(1\pm\e^{-t})$. It is positive and
+smooth for $t>0$, since $q$ vanishes to every order at $1$.
+The corresponding expectation in \eqref{overlap} is
+\[
+ A(t)\int_{-\infty}^{-\log A(t)}\e^y g(t,y)\dd y
+       +\int_{-\log A(t)}^\infty g(t,y)\dd y .
+\]
+Both integrals depend smoothly on $t$ by the locally uniform support bound.
+Smoothness follows. Continuity at zero follows from $q(t)\le D(t)\le1$.
+
+\newpage
+\sect{The spectrum and the simple graphs}{Passing to simple graphs}
+\topic{Spectral convergence}
+In the weighted walk a character involving any fast bit has rate at least
+$2\min_i c_i\to\infty$, since its flip contributes twice its clock rate
+and all reset contributions are nonnegative. The rates on slow characters
+are the subset sums of one copy of $1$ and $j^2$ copies of $6+j$ for
+$1\le j\le m$, counted with multiplicity. Thus the gap is one for large
+$m$. Below any fixed bound these lists eventually agree exactly with
+those of the infinite slow product.
+
+That product on a countable product of two-element groups is a symmetric
+L\'evy process. Give the group its product topology and run the independent
+clocks of Section 4 for all $j$. The increment and path assertions follow
+coordinatewise, using a summable product metric for right continuity and
+left limits. The characters with finite support form an orthonormal basis.
+The heat trace is
+\[
+ (1+\e^{-t})\prod_{j\ge1}(1+\e^{-(6+j)t})^{j^2}<\infty\qquad(t>0).
+\]
+The spectral limit consequently exists even though its own profile
+cannot be the function in \eqref{overlap}.
+
+\topic{Removing the weights}
+On the finite binary group $B$ of the weighted walk, write the nonzero
+increments with repetitions as $g_1,\ldots,g_R$ at a common rate $1/D_0$.
+This is possible because all the flip rates, suffix rates and probabilities
+of uniform increments are rational. Use an auxiliary binary group $H$
+of order greater than $R$ with $|H|/D_0\ge m+1$. Take distinct $v_1,\ldots,v_R$
+in $H$. On $B\times H$ use the generators
+\[
+ \{(g_j,v_j):1\le j\le R\}\ \cup\
+ \{(0,v):v\in H\setminus\{0\}\}.
+\]
+They are distinct nonzero involutions and generate the group by projection
+and the second set. Give each rate $1/D_0$. The projected walk is unchanged.
+The second set acts as a reset of the auxiliary group at rate $|H|/D_0$,
+allowing a null increment. After such a reset the auxiliary component
+is uniform even given the full projected path. Thus the distance increases
+by at most $\exp(-t|H|/D_0)$, and it cannot decrease by projection.
+Characters nontrivial on $H$ have rate at least $|H|/D_0$. The gap remains
+one and every bounded part of the spectrum is preserved eventually.
+Dividing all rates by the total rate makes the simple walk rate one.
+The spectrum and distances in relaxation units are unchanged.
+
+\topic{Uniform convergence}
+The lifted profiles converge pointwise at each positive time and at zero,
+where the group order diverges. They are nonincreasing. On a compact
+interval, partition into finitely many subintervals on which $D$ varies
+by less than $\varepsilon$. Squeezing between endpoint values gives uniform
+convergence there. At infinity use $D(t)\to0$ and monotonicity once more.
+For two starts differing in the slow bit, the sign expectations at
+$t$ relaxation times are $\pm\e^{-t}$. Hence the maximum distance
+between starts is at least $\e^{-t}$, giving $\tau_{1,m}/\tau_{2,m}\ge1$.
+For any fixed $t>1$ twice the distance to stationarity tends to
+$\e^{-t}<\e^{-1}$, so the ratio is eventually at most $t$. Let $t\downarrow1$
+to complete Theorem~\ref{main}. \hfill$\square$
+
+\newpage
+\sect{Scope and related work}{Scope and related work}
+\topic{The original conjecture}
+Aldous and Fill give a discrete-time precursor in 1996 \cite{first} and
+the threshold formulation in 2001 \cite{chapter}. In the monograph the
+text says that (iv) replaces (ii), whereas (iii) is the profile clause.
+Our proof contradicts (iv) alone. We use the distance from the identity,
+as in the finite group case. If the process were instead started at
+stationarity its distance would be identically zero.
+
+\topic{What is additional here}
+The companion article \emph{Cospectral Cayley walks and the Aldous--Fill
+compactness conjecture} gives a short counterexample with a jump.
+Section 9 of that article also explains how a result of requirebuzz
+\cite[Theorem 4]{rb} already implies a negative answer to the original
+pointwise question after adjoining a slow factor. The prescribed
+macroscopic curves there concern a regime in which the gap times the
+scale diverges. Here $q(t)^{1/t}$ is nonincreasing, so the shape of the
+fast transition is consistent with that work. Our nested resets make
+the decomposition into a uniform part and mass on rare events explicit.
+The main distinction is the impossibility proof for a smooth profile,
+which uses equality on the tail and has no exceptional time to remove.
+No fixed-degree conclusion is asserted for this smooth example.
+
+\topic{A measure convention}
+Radon probabilities suffice in the familiar compact metric setting.
+Even on a nonmetrizable compact Hausdorff group the distance to regular
+Haar probability of a Borel law $\sigma$ is unchanged by passing to
+its Radon representative on continuous functions. We record the argument
+to specify the scope of the compactness obstruction.
+
+For compact $K$ of positive Haar measure let $S$ be the support of
+$\pi|_K$. It is compact, contained in $K$, with $\pi(S)=\pi(K)$ by
+regularity. Put $\rho(x,y)=\pi(x^{-1}K\triangle y^{-1}K)$, continuous
+by continuity of translations in $L^1$. Then
+$S=\{x:\min_{y\in S}\rho(x,y)=0\}$. Indeed equality for $x,y$ means
+that $xy^{-1}$ preserves $K$ modulo null sets, so preserves $S$ as a set.
+If $y\in S$, then $x\in S$. Hence $\ind_S$ is a decreasing limit of
+continuous functions into $[0,1]$, by applying $r\mapsto(1-nr)_+$ to
+this minimum. Approximating Borel sets from within in Haar measure by
+such $S$ shows that $\sup_A(\pi(A)-\sigma(A))$ equals the supremum
+against continuous tests into $[0,1]$. The latter depends only on the Radon
+representative. Convolution on continuous functions also passes to these
+representatives by uniform approximation of $f(xy)$ by finite sums of
+products of continuous functions of $x$ and $y$.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{AF} D. Aldous and J. A. Fill.
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, 2002, recompiled 2014.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch13.S2.html}{\S13.2.10, Conjecture 13.10}.
+\bibitem{first} D. Aldous and J. A. Fill. Infinite graphs.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Chap15.pdf\#page=22}{6 March 1996 draft, p.~22}.
+\bibitem{chapter} D. Aldous and J. A. Fill. Continuous state, infinite state and random environment.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Chap13.pdf\#page=32}{23 June 2001 draft, p.~32}.
+\bibitem{AG} M. Anoussis and D. Gatzouras.
+A spectral radius formula for the Fourier transform on compact groups and applications to random walks.
+\href{https://www.aua.gr/gatzouras/Adv03.pdf\#page=3}{Theorem 2.1},
+\emph{Adv. Math.} \textbf{188} (2004), 425--443.
+\bibitem{rb} requirebuzz. Cutoff profiles on vertex-transitive graphs.
+\href{https://hexagonmath.org/pdf/2612.06990\#page=5}{Hexagon 2612.06990}, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
