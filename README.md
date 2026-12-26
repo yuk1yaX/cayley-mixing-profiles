@@ -1,6 +1,6 @@
 # Cayley walks and the Aldous–Fill compactness conjecture
 
-[**Start with the smooth counterexample**](continuity.pdf) · [Cospectral families](universality.pdf) · [Fixed degree](fixed-degree.pdf) · [The short proof](paper.pdf#page=2) · [Prior work](PRIOR_ART.md) · [Checks](checks/README.md)
+[**Start with the smooth counterexample**](continuity.pdf) · [Degree three](cubic.pdf) · [Same spectrum, different limits](SPECTRUM.md) · [The short proof](paper.pdf#page=2) · [Prior work](PRIOR_ART.md) · [Checks](checks/README.md)
 
 **Research drafts, 26 December 2026.** These manuscripts were generated and cross-checked using AI. They have not undergone human peer review or formal proof verification. The authors of the conjecture are David Aldous and James Allen Fill. We make no claim of priority. In particular, a [December 2026 preprint](https://hexagonmath.org/pdf/2612.06990#page=5) already gives another route to the basic pointwise counterexample after a product with a slow bit.
 
@@ -22,16 +22,25 @@ The contradiction uses two times. Set $h=\log(3/2)$.
 
 The left panel shows lower and upper bounds that coincide visually. The right panel shows the target curves for a separate construction. The [verification guide](checks/README.md) gives the formulas and errors.
 
-## Four manuscripts
+## Five manuscripts and a corollary
 
 | Paper | Main result | Source |
 | --- | --- | --- |
 | [A smooth counterexample](continuity.pdf) · 8 pages | No compact profile fits the uniform limit, even if its spectrum may differ. | [LaTeX](continuity.tex) |
+| [Cubic Cayley walks](cubic.pdf) · 24 pages | A pointwise counterexample on finite solvable groups with exactly three neighbors per vertex, the minimum possible degree. | [LaTeX](cubic.tex) |
 | [Universal cutoff profiles on cospectral Cayley graphs](universality.pdf) · 11 pages | The same group, degree, and full spectrum allow mixing times in a diverging ratio and all four combinations of total variation and separation cutoff. | [LaTeX](universality.tex) |
 | [A fixed-degree counterexample](fixed-degree.pdf) · 11 pages | The pointwise conjecture fails on finite metabelian groups with a single fixed, potentially very large degree. | [LaTeX](fixed-degree.tex) |
 | [Cospectral Cayley walks and the Aldous–Fill compactness conjecture](paper.pdf) · 12 pages | A short proof, arbitrary countable sets of jumps, smooth profiles at one spectrum, and a positive criterion under uniform integrability for abelian walks. | [LaTeX](paper.tex) |
 
 The last two papers form the [initial release](https://github.com/yuk1yaX/cayley-mixing-profiles/tree/046c6baa8e259dd85ac714eb8e9254e088f69ee3). Their scope notes concern those constructions. The smooth proof addresses the continuity-point question left open there. The constructions are separate. We do not claim fixed degree for the smooth or cospectral examples.
+
+**[Can the full spectrum decide compactness?](SPECTRUM.md)** The corollary combines three papers. Two sequences can have the same group, degree, and spectrum at every stage, with both mixing-to-relaxation ratios tending to one. One sequence realizes the proposed compact limit. The other has a smooth limit that no compact process can match. The note gives a continuum of incompatible limits at the same spectra, and shows that the degree requirement for these examples is sharp in order on binary groups.
+
+## Why degree three matters
+
+Each graph in [the cubic example](cubic.pdf) has just three choices at every step. Two move a cursor around a cycle. The third changes lamps and updates an internal permutation. At $t_*=4\pi^2$ the limiting lower bound on the distance is greater than $4\times10^{-6}$. At every fixed time immediately to its right the limiting upper bound is smaller than $10^{-6}$. At each positive time the upper limit is strictly less than one. This combination contradicts right continuity of any proposed compact profile.
+
+Degree two cannot give such a counterexample. A connected simple graph of constant degree two is a cycle, and the rescaled cycle profiles converge to the circle heat-kernel profile. The cubic and smooth results use different sequences. The degree-three proof concerns the original pointwise conjecture.
 
 ## What the spectrum misses
 
@@ -76,12 +85,14 @@ python -B checks/spectra.py
 python -B checks/pattern.py
 python -B checks/continuity.py
 python -B checks/universality.py
+python -B checks/cubic.py
 ~~~
 
 Rebuild the manuscripts with Tectonic or two passes of XeLaTeX.
 
 ~~~sh
 tectonic continuity.tex
+tectonic cubic.tex
 tectonic universality.tex
 tectonic fixed-degree.tex
 tectonic paper.tex

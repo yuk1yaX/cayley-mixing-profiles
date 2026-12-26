@@ -1,0 +1,1761 @@
+% Compile with tectonic cubic.tex or two passes of XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183645}
+\definecolor{accent}{HTML}{176557}
+\definecolor{muted}{HTML}{4F6275}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Cubic Cayley walks and the Aldous-Fill compactness conjecture},
+ pdfsubject={A counterexample on finite solvable groups}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}CUBIC CAYLEY WALKS}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Research draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\sect}[2]{\section[#1]{\color{ink}#1}\markboth{#2}{}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FF}{\mathbb F_p}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ts}{t_*}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\dist}[2]{\left\|#1-#2\right\|_{\tv}}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\linespread{1.038}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newcommand{\UU}{\mathcal U}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\vroot}{\mathbf v}
+\newcommand{\phav}{\mathrm{av}}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rad}{\operatorname{dist}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pat}{\mathrm{pat}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\lev}{L_*}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sfkw}[1]{\textsf{\textbf{#1}}}
+\renewcommand{\qedsymbol}{\textcolor{accent}{$\square$}}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\bfseries\color{accent} PROBABILITY \enspace / \enspace RESEARCH DRAFT}
+\hfill{\sffamily\small\color{muted}26 December 2026}\par
+\vspace{4mm}
+{\noindent\LARGE\bfseries\color{ink}Cubic Cayley walks and the Aldous--Fill\\[3pt]
+compactness conjecture\par}
+\vspace{3mm}
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We construct finite solvable groups with symmetric generating sets of size
+three for which the ratio of mixing time to relaxation time stays bounded,
+yet no subsequence satisfies the threshold profile condition in Conjecture
+13.10 of Aldous and Fill. The walk has two cursor moves and one involution.
+The involution updates many lamps and changes a finite permutation state.
+We compute the covariance of these correlated updates by a resolvent on
+the cursor cycle. A conditional version of that computation gives the sharp
+decay of the lowest-frequency characters. A counting argument treats
+the sparse set of pairs whose covariance can affect the leading constant.
+\par\endgroup
+
+\sect{Statement and outline}{Statement}
+For rate-one continuous-time simple random walk, let $d(t)$ be worst-start
+total variation distance from uniformity and $\bar d(t)$ the maximum
+distance between two starts. Let $\tau_1=\inf\{t:\bar d(t)\le\e^{-1}\}$
+and let $\tau_2$ be the reciprocal of the spectral gap.
+
+\begin{theorem}\label{thm:main}
+There are connected simple cubic Cayley graphs of finite solvable groups
+of derived length at most five and growing order for which $\tau_1/\tau_2$
+is bounded. With $\ts=4\pi^2$, their distances satisfy
+\begin{align}
+ \limsup_p d_p(t\tau_{2,p})&<1 &&(t>0),\label{eq:all}\\
+ \liminf_p d_p(\ts\tau_{2,p})&>4\cdot10^{-6},\label{eq:critical}\\
+ \limsup_p d_p(t\tau_{2,p})&<10^{-6} &&(\ts<t\le 3\ts/2).\label{eq:right}
+\end{align}
+Each limit bound is at a fixed time. The index $p$ runs through all
+sufficiently large primes.
+\end{theorem}
+
+The first inequality forces the exceptional threshold in condition (iv)
+of \cite{AF} to be zero. Every proposed compact-group profile is
+right-continuous at positive times, as proved in Section~\ref{sec:compact}.
+The last two inequalities therefore exclude every such subsequence.
+
+\topic{Scope}
+The companion manuscript \cite{FD} gives a construction with a large
+constant degree on metabelian groups. Here the reduction to three
+generators uses a different group. We give all the estimates needed for
+the cubic example, including the elementary background common to both
+proofs. We do not claim a cubic example on metabelian groups.
+
+\par\smallskip\noindent{\footnotesize\color{muted}AI-generated research draft.
+Prepared for mathematical review. No peer review is claimed.}
+\newpage
+
+\topic{Mechanism}
+The cursor moves on a long cycle. At a ring of the third clock it changes
+a bounded number of nearby lamps and translates of a quadratic-character
+pattern. The pattern reaches far beyond the visited arc. The nearby
+updates make full occupation sufficient for mixing at any positive
+multiple of the relaxation time. Once the pattern has lost its bias,
+occupation of a little more than half the cycle suffices.
+
+In the cubic walk one involution must do all the switching. Two difficulties
+arise. A clock ring reverses a common sign, which changes the rate at
+which a small bias decays. Also, distinct pattern terms may be correlated.
+We address the first issue by computing the exact quadratic form for an
+additive functional of the cursor and a finite group. For the second, we
+place the different terms far apart in the residue coordinate. The
+off-diagonal part of the resulting quadratic form is very small. A fixed
+small error would still shift the critical time. We retain that error
+only for sets of frequencies with sufficiently few possible locations.
+
+\topic{Organization}
+Sections~\ref{sec:group}--\ref{sec:gap} construct the graph and identify
+the relaxation scale. Section~\ref{sec:variance} calculates the variance
+and fixes the length of the cycle. Sections~\ref{sec:occupation}--\ref{sec:sample}
+pass from estimates with uniform initial phase to conditional estimates for
+the actual walk. Sections~\ref{sec:after} and \ref{sec:sharp} bound the
+Fourier sum after the transition. Section~\ref{sec:signal} constructs a
+test at the critical time. Section~\ref{sec:finish} estimates the three
+cursor events. Section~\ref{sec:compact} checks the compactness obstruction.
+
+\topic{Conventions}
+We write $\ZZ_n=\ZZ/n\ZZ$ and use $0,\ldots,n-1$ as representatives when
+dividing an index. Sums and Hilbert space norms use counting measure unless
+an average is indicated. The distance on a cycle is the shorter arc
+length in edges. Haar probability on a finite group is the uniform law.
+All logarithms are natural. Constants denoted by $c$ may change from one
+inequality to the next. A subscript indicates allowed dependence. Once
+the construction is fixed, constants may also depend on a fixed
+observation time. All asymptotic error bounds involving an event are
+uniform on that event unless a probabilistic limit is specified.
+
+\topic{Order of choices}
+We use a spatial H\"older constant $K_0$ for a one-dimensional walk. Its
+choice is independent of the construction. We then choose a sufficiently
+large integer $C$ using only $K_0$ and absolute constants. The number $K$
+of layers and the phase group depend on $C$ alone. A diagonal resolvent
+coefficient on the infinite line determines a constant $A$ before the
+prime or cycle length is chosen. Throughout $p\to\infty$ with all these
+constants fixed. For instance, $K_0=10^7$ and $C=10^{120}$ suffice,
+as checked in the proof of Lemma~\ref{lem:holder}. These auxiliary sizes
+have no bearing on the vertex degree.
+
+\topic{Scales used in the proof}
+The following table collects the main quantities. Orders of magnitude
+refer to $p\to\infty$ and to fixed $t>0$.
+\par\smallskip
+\begingroup
+\renewcommand{\arraystretch}{1.19}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Order or value}\\
+\hline
+$K$ & Number of residue layers & $1000(200+C)$\\
+$W=KL$ & Number of lamp classes & $\asymp_K\log p$\\
+$N=pW$ & Number of positions of the cursor & $\asymp_K p\log p$\\
+$T=t/\lambda$ & Time with unit rate per generator & $\sim tN^2/(4\pi^2)$\\
+$B$ & Main variance for one pattern character & $\sim(t/\ts)\log p$\\
+$m$ & Period length for conditioning & $\lceil(\log p)^8\rceil$\\
+$\lev$ & Occupation threshold for the variance bound & $N/(\log p)^3$\\
+\hline
+\end{tabular*}
+\par\endgroup
+\newpage
+
+\sect{The group and its three generators}{The cubic graph}\label{sec:group}
+Fix the separation $D=1000$ and put
+\[
+ K=D(200+C),\qquad d_i=D2^i\quad(0\le i<6),\qquad
+ \rho_r=D(100+r)\quad(0\le r<C+3).
+\]
+All these positions are taken modulo $K$. The six $d_i$ will carry
+permutations. The positions $\rho_r$ will carry translations and will be
+called active. All distinct marked positions are at cyclic distance at
+least $D$. The ordered nonzero differences $d_i-d_k$ are distinct modulo
+$K$. Indeed there is no wrap among the differences after division by $D$,
+and the highest power of two dividing a positive difference determines
+its smaller exponent.
+
+Let $p>5$ be prime. For now take $L\asymp_K\log p$ a positive integer,
+and set
+\[
+ W=KL,\qquad N=pW,\qquad q=\lfloor p^{1/3}\rfloor,\qquad
+ s_\ell=\lfloor\ell p/C\rfloor\quad(0\le\ell<C).
+\]
+The exact choice of $L$ is in \eqref{eq:L}. A layer comprises the positions
+of a fixed residue modulo $K$. A class comprises the $p$ positions of a
+fixed residue modulo $W$. Every class lies in one layer.
+
+\topic{Phase and lamp spaces}
+Assign the six transpositions in $S_4$ bijectively to the six $d_i$ and
+write $\omega_j$ for the assigned permutation, with $\omega_j=I$ at all other
+positions in $\ZZ_K$. Define
+\[
+ \kappa_x=(-1,(\omega_{j-x})_{j\in\ZZ_K}),\qquad
+ \UU=\langle \kappa_x:x\in\ZZ_K\rangle\ \le\ \{1,-1\}\times S_4^K .
+\]
+An element $U=(\sigma,(P_j)_j)$ of $\UU$ will be called a phase. Each lamp
+takes values in the additive group
+\[
+ V_p=\{u\in\FF^4:\textstyle\sum_i u_i=0\}.
+\]
+At every position in layer $j$ the phase acts by $\sigma P_j$.
+Write $R_x f(n)=f(n-x)$ for the translation of lamp arrays. It acts on
+phases by rotating their layer labels, leaving the sign fixed. Thus $R_x$
+preserves $\UU$ and $R_x\kappa_0=\kappa_x$ in this notation. Use the group
+\[
+ G_p=(V_p^{\ZZ_N}\rtimes\UU)\rtimes\ZZ_N.
+\]
+Its multiplication is $(f,U,x)(g,V,y)=(f+U R_xg,\, U(R_xV),\,x+y)$.
+The group $S_4$ has derived length three. The extensions by the abelian
+lamp group and the cyclic cursor give derived length at most five.
+
+\topic{A single involution}
+Let $\vroot=e_1-e_2$ in the four-coordinate space, let $\delta_n$ denote a
+unit point mass at the lamp position $n$, and let $\chi$ be the quadratic
+character on $\FF$ with $\chi(0)=0$. Put
+\begin{equation}\label{eq:v}
+ v=\vroot\left(\sum_{r=0}^2q^r\delta_{\rho_r}
+ +\sum_{\ell=0}^{C-1}\ \sum_{i\in\FF}
+     \chi(i)\delta_{\rho_{3+\ell}+W(s_\ell+i)}\right).
+\end{equation}
+All positions are reduced modulo $N$. Use the three generators
+\[
+ a=(0,I,1),\quad a^{-1}=(0,I,-1),\quad b=(v,\kappa_0,0).
+\]
+At every active layer the permutation in $\kappa_0$ is the identity, so
+$\kappa_0v=-v$ and $b^2=1$. The three generators are distinct and nonidentity.
+
+\newpage
+\begin{lemma}[Words with no cursor displacement]\label{lem:words}
+The group generated by $a,b$ contains the following elements, each by a
+word of length bounded in terms of $K$ alone, of zero displacement even
+on the lifted cursor line.
+\begin{enumerate}
+\item Pure phase elements of $A_4$ on any one layer.
+\item Pure lamp translations by any one of the $C+3$ summands in
+\eqref{eq:v}, with $\vroot$ replaced by any $e_i-e_j$, $i\ne j$.
+Here one entire inner character sum is one summand.
+\end{enumerate}
+The three generators generate $G_p$.
+\end{lemma}
+
+\begin{proof}
+For integral $t$ write $B_t=a^tba^{-t}$. Fix a target layer $j$. In
+$W_{ik}=[B_{j-d_i},B_{j-d_k}]$ with $i\ne k$, the two sets of nonidentity
+permutations overlap only at $j$, by the distinct differences. Both
+input translations vanish on this layer. Hence $W_{ik}$ acts there as
+the pure permutation $[\omega_{d_i},\omega_{d_k}]$ and on all other layers as
+translations, with trivial common sign.
+
+Commutators of the $W_{ik}$ therefore act only at $j$, by pure
+permutations. More precisely, the subgroup generated by the $W_{ik}$
+maps onto $A_4$ at $j$, since commutators of transpositions include the
+three-cycles. Its commutator subgroup maps onto the Klein four-group
+$V_4=A_4'$ and is trivial on all other layers. Thus we have pure $V_4$
+independently at every layer. The identity $A_4'=V_4$ follows from the
+cyclic quotient by $V_4$ and the fact that the three nonidentity elements
+of $V_4$ are conjugate in the nonabelian group $A_4$.
+
+For a word $W_{ik}$ with a three-cycle at $j$, take the product of its
+four conjugates by the pure phases acting as $\xi\in V_4$ on every
+layer other than $j$. At $j$ the fourth power is the original three-cycle.
+On every other layer, at each lamp position, the four translated vectors
+sum to zero because $V_4$ is transitive on four letters and the vector
+has coordinate sum zero. This proves the first assertion.
+
+For an active layer take the commutator of such a pure permutation $P$
+with $b$. The phase at the layer in $\kappa_0$ acts as $-I$, so the result is
+a pure translation on this layer, in direction $(P-I)\vroot$. The orbit
+of $\vroot$ under $A_4$ consists of all ordered roots $e_i-e_j$ by double
+transitivity. Differences of two roots with the same first index give
+every root, proving the second assertion. All the permutations and words
+needed above can be fixed in the finite groups just described before $p$
+is chosen. The displacements inside the words $B_t$ are bounded by $K$.
+
+The first local translation, with coefficient one, and its cursor
+translates generate the entire lamp group. Removing the translation of
+$b$ gives its pure phase. Conjugating this phase by cursor shifts generates
+$\UU$, completing the proof.
+\end{proof}
+
+\topic{Clocks and time}
+Work from the identity and give each generator an independent rate-one
+Poisson clock, with right multiplication. The cursor $X$ jumps in each
+direction at rate one. A $b$-ring at cursor position $x$ changes the phase
+from $U$ to $U\kappa_x$ and adds $U R_xv$ to the lamps. Write $\lambda$ for the
+gap in this convention. Dividing all rates by three gives simple random
+walk of total rate one and relaxation time $3/\lambda$. Its law at
+$t\tau_2$ equals the law in our clock convention at
+\begin{equation}\label{eq:T}
+ T=t/\lambda.
+\end{equation}
+Translation invariance makes the identity start a worst start.
+
+\sect{Frequencies and the character pattern}{Frequencies}\label{sec:pattern}
+Represent the dual of $V_p$ by $(z_1,z_2,z_3,0)$ over $\FF$, since adding a
+constant to all four coordinates does not change a character. For a vector
+$z\in\R^3$ write $Pz$ for the orthogonal projection of $(z_1,z_2,z_3,0)$
+onto $V=\{w\in\R^4:\sum_iw_i=0\}$. Use the quadratic form
+\begin{equation}\label{eq:nu}
+ \nu(z)=\tfrac43\|Pz\|^2=\tfrac13\sum_{i<j}(z_i-z_j)^2,\qquad z_4=0.
+\end{equation}
+It lies between $\|z\|^2/3$ and $4\|z\|^2/3$. Every nonzero integer vector
+has $\nu(z)\ge1$, since at least three of the six differences then have
+absolute value at least one. For a vector over $\FF$ use $[z]$ for its
+coordinatewise centered integer representative.
+
+Let $h=(h_n)_{n\in\ZZ_N}$ be a lamp frequency, with $h_n\in\FF^3$.
+For $u\in\ZZ_W$ write $h^u_i=h_{u+Wi}$ for $i\in\FF$. Set
+\[
+ H_{si}=\chi(i-s),\qquad y_u(s)=[(Hh^u)_s]\in\ZZ^3 .
+\]
+Thus $H$ is an integer matrix acting modulo $p$ in each of three
+coordinates. Define a real array of vectors $z=z(h)$ in $V$ by the
+following rules. At cursor position $x$, each active offset $\rho_r$
+has layer $j=x+\rho_r\bmod K$. Set
+\begin{align}
+ z_{x,j}&=(2\pi/p) P[q^r h_{x+\rho_r}]
+                         &&(0\le r\le2),\label{eq:localangle}\\
+ z_{x,j}&=(2\pi/p) P y_u(s+s_\ell)
+                         &&(r=3+\ell,\ x+\rho_r=u+Ws).\label{eq:patternangle}
+\end{align}
+The last equality of positions is modulo $N$. The other entries are
+zero. Write $z=z^\loc+z^\pat$ for these two disjoint sets of coordinates.
+For $U=(\sigma,(P_j))$ put
+\begin{equation}\label{eq:rz}
+ f_z(x,U)=\sigma\sum_j\ip{P_j\vroot}{z_{x,j}} .
+\end{equation}
+The exponential $\exp(\ii f_z(x,U))$ equals the value of the lamp
+character on the increment $U R_xv$. This follows by pairing each term
+of \eqref{eq:v} with $h$ and using the fact that a root pairs trivially
+with constant vectors. The real representative in \eqref{eq:rz} will be
+used for second moments.
+
+\begin{lemma}[Character matrix]\label{lem:matrix}
+With $J$ the all-ones matrix, $H^\top H=HH^\top=pI-J$ and
+$H\one=H^\top\one=0$ over the integers. A nonzero scalar vector in the
+kernel of $H$ over $\FF$ has at least $(p+3)/2$ nonzero entries.
+For each centered image $y_u$ there is a fixed injective assignment of
+integer vectors $a_u,v_{u,i}\in\ZZ^3$ such that
+\begin{equation}\label{eq:lift}
+ y_u(s)=a_u+\sum_i\chi(i-s)v_{u,i}.
+\end{equation}
+Put
+\[
+ E=\frac1p\sum_{u,s}\nu(y_u(s)),\qquad
+ Q=\sum_u\left(\nu(a_u)+\sum_i\nu(v_{u,i})\right).
+\]
+Then
+\begin{align}
+ E&=Q-\frac1p\sum_u\nu\left(\sum_i v_{u,i}\right),\qquad
+ Q\le16E,\qquad E\ge(1-Q/p)Q,\label{eq:EQ}\\
+ \max_{u,s}\|y_u(s)\|&\le
+ \sum_u\left(\|a_u\|+\sum_i\|v_{u,i}\|\right)\le c Q.\label{eq:ellone}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The off-diagonal correlation is $-1$, since $(s-i)/(s-j)$ runs over the
+field except for one as $s$ ranges over $\FF\setminus\{j\}$. The remaining
+identities follow from the character sum over the field. By Euler's
+criterion, $Hh=0$ for a scalar vector implies that
+$\sum_i h_i(i-s)^{(p-1)/2}$ vanishes for all $s$. Its degree is less than
+$p$ and all binomial coefficients in the expansion are nonzero modulo $p$.
+Thus $\sum_i i^k h_i=0$ for $0\le k\le(p-1)/2$. A Vandermonde determinant
+gives the support assertion.
+
+For one scalar coordinate $y$ set $a=p^{-1}\sum_s y_s\in\ZZ$ and
+$w=p^{-1}H^\top y$. Then $Hw=y-a\one$, $\sum_iw_i=0$, and all $w_i$
+have the same fractional part, since $H^\top y$ is constant modulo $p$.
+Shifting all entries by the same number of modulus at most $1/2$ gives
+integers $v_i$ with $|v_i|\le2|w_i|$. Use a fixed tie rule. Thus
+\[
+ a^2+\sum_i v_i^2\le4\left(a^2+\sum_i w_i^2\right)=\frac4p\sum_s y_s^2.
+\]
+Reconstruction proves injectivity. The comparison of $\nu$ with squared
+Euclidean norm gives $Q\le16E$. Expanding \eqref{eq:lift} gives the
+identity in \eqref{eq:EQ}. There are at most $Q$ nonzero coefficient
+vectors. Cauchy--Schwarz in the norm $\sqrt{\nu}$ therefore gives
+$E\ge(1-Q/p)Q$, and norm comparison gives \eqref{eq:ellone}.
+\end{proof}
+
+\begin{lemma}[Weighted correlations]\label{lem:char}
+If $|w_s|\le c_0$ and
+$|w_s-w_{s'}|\le c_0(\rad(s,s')/p)^{1/8}$ on $\ZZ_p$, then uniformly in
+$i\ne j$,
+\begin{equation}\label{eq:char}
+ \left|\sum_s w_s\chi(i-s)\right|+
+ \left|\sum_s w_s\chi(i-s)\chi(j-s)\right|
+ \le O_{c_0}(p^{1-1/80}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\e_p(x)=\exp(2\pi\ii x/p)$. The nonconstant unnormalized Fourier
+coefficients of $\chi$ have modulus $\sqrt p$ by the correlation identity.
+For the product, at a nonzero frequency one may add one to the function.
+This counts solutions $v^2=(s-i)(s-j)$. With $c_0'=(i+j)/2$ and
+$d_0=(i-j)/2$, these are parametrized by $x=s-c_0'+v\ne0$, with
+$s=c_0'+(x+d_0^2/x)/2$. The Fourier sum is a phase times
+\[
+ K(A_1,A_2)=\sum_{x\ne0}\e_p(A_1x+A_2/x),\qquad A_1A_2\ne0 .
+\]
+Orthogonality gives $\sum_{A_1,A_2}|K(A_1,A_2)|^4\le3p^2(p-1)^2$.
+Indeed after division by $p^2$ this counts matches between ordered
+nonzero pairs with equal sums and equal reciprocal sums. A nonzero sum
+determines the product and allows at most two matches, and zero sums
+contribute $(p-1)^2$. Each nonzero parameter pair has $p-1$ equivalent
+pairs $(cA_1,A_2/c)$. The bound on each Fourier coefficient is therefore
+$O(p^{3/4})$. The constant coefficients are covered by Lemma~\ref{lem:matrix}.
+The geometric sum bound and Fourier inversion give $O(p^{3/4}\log p)$
+for each unweighted interval sum. Approximate the weights by constants
+on $\lfloor p^{1/10}\rfloor$ intervals of comparable lengths. The
+approximation error is $O_{c_0}(p^{1-1/80})$ and the interval bounds
+total $O_{c_0}(p^{1/10+3/4}\log p)$.
+\end{proof}
+
+\topic{Three local steps}
+For a nonzero scalar $\alpha\in\FF$, some $[q^r\alpha]$, $0\le r\le2$,
+has absolute value at least $p/(4q)$. Otherwise the two successive
+multiplications by $q$ involve no wrap, and the final absolute value is
+at least $q^2>p/(4q)$ for large $p$. In particular for nonzero
+$\alpha\in\FF^3$,
+\begin{equation}\label{eq:power}
+ \sum_{r=0}^2\|(2\pi/p)P[q^r\alpha]\|^2\ge c p^{-2/3}.
+\end{equation}
+
+\sect{The relaxation scale}{Spectral gap}\label{sec:gap}
+Let $Y=(X,U)$ denote the projected walk on $\ZZ_N\times\UU$. Its cursor
+edges change $X$ by $\pm1$ and its other edge sends $(x,U)$ to
+$(x,U\kappa_x)$. The projection has a spectral gap bounded below by $c_K>0$
+on functions with zero phase mean at each $x$. To see this, any phase
+can be reached at the same cursor by a bounded word in the projected
+$B_t$. Indeed from $x$ these allow all generators $\kappa_{x+t}$, $0\le t<K$.
+For each pair of phases telescope along such a path and square. After
+summing over starts every edge has multiplicity bounded in terms of $K$,
+which gives the asserted Poincar\'e inequality. This subspace is invariant
+and its orthogonal complement is the ordinary cursor walk.
+
+\begin{proposition}\label{prop:gap}
+For $C$ sufficiently large and fixed, the gap of the full walk is
+\begin{equation}\label{eq:gap}
+ \lambda=\frac{4\pi^2}{N^2}(1+O_K(p^{-1/6})).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fourier expansion in the lamps gives invariant sectors indexed by $h$.
+In sector $h$ the energy of a possibly complex function $F(x,U)$ is
+\begin{align*}
+ \calE_h(F)={}&\sum_{x,U}|F(x+1,U)-F(x,U)|^2\\
+ &+\tfrac12\sum_{x,U}|F(x,U)-\e^{\ii f_z(x,U)}F(x,U\kappa_x)|^2 .
+\end{align*}
+The sector $h=0$ was analyzed above. Its cursor eigenvalue
+$2(1-\cos(2\pi/N))$ gives the desired upper bound.
+
+For any $h$ we claim that
+\begin{equation}\label{eq:comparison}
+ \sum_{x,U}\|z_x\|^2|F(x,U)|^2\le c_K\calE_h(F),
+ \qquad\|z_x\|^2=\sum_j\|z_{x,j}\|^2 .
+\end{equation}
+For each word of Lemma~\ref{lem:words} giving a pure translation, telescope
+the changes in $F$ along the projected path, multiplying at each step by
+the product of preceding character phases. The squared modulus of the
+result is $|1-\e^{\ii\alpha}|^2 |F(x,U)|^2$, where $\alpha$ pairs $h$ with
+the translated lamp increment. Cauchy--Schwarz bounds it by the word
+length times the sum of the edge energies along the path. At a fixed
+start the transformed root directions still comprise all roots. Taking
+differences against the fourth coordinate and using
+$|1-\e^{2\pi\ii t}|^2\ge16t^2$ for $|t|\le1/2$ controls the three centered
+coordinates. Each prefix of a fixed word permutes the projected starting
+states, so summing over starts proves \eqref{eq:comparison}.
+
+Suppose now $h\ne0$, $\sum_{x,U}|F(x,U)|^2=N|\UU|$ and
+$\calE_h(F)\le4\pi^2|\UU|/N$. Set
+\[
+ g_x=\left(|\UU|^{-1}\sum_U|F(x,U)|^2\right)^{1/2}.
+\]
+Then $\sum_x g_x^2=N$ and $\sum_x|g_{x+1}-g_x|^2\le4\pi^2/N$ by the
+reverse triangle inequality. In particular $g$ is uniformly bounded
+and $|g_x-g_y|\le2\pi\sqrt{\rad(x,y)/N}$. These constants are absolute.
+For each class $u$ and $s\in\FF$ the points
+\begin{equation}\label{eq:grid}
+ x_\ell(u,s)=u+W(s-s_\ell)-\rho_{3+\ell}\pmod N
+\end{equation}
+are within $2/p$ in scaled distance of a translated grid of mesh $1/C$.
+Comparing the average of $g^2$ on this grid with its average over the
+cycle gives an error $O(C^{-1/2}+p^{-1/2})$. Hence
+$\sum_\ell g_{x_\ell(u,s)}^2\ge C/2$ for large fixed $C$.
+
+If some $y_u$ is nonzero, $E\ge1/16$ by \eqref{eq:EQ}. The left side
+of \eqref{eq:comparison} divided by $|\UU|$ is at least $c C E/p$ by
+\eqref{eq:patternangle} and the grid bound. This contradicts its upper
+bound $O_K(1/N)$ since $N/p\to\infty$.
+
+Thus all $y_u=0$. One scalar coordinate in some class is a nonzero
+kernel vector, so the cyclic gaps between successive positions of
+$\supp h$ are at most $(p+1)W/2$ by Lemma~\ref{lem:matrix}. For each
+$n\in\supp h$ some $x=n-\rho_r$, $r\le2$, satisfies $\|z_x\|^2\ge
+c p^{-2/3}$ by \eqref{eq:power}. Hence $g_x=O_K(p^{1/3}/\sqrt N)$
+by \eqref{eq:comparison}, and $g_n=O_K(p^{-1/6})$ by the modulus bound.
+Let $w$ interpolate $g$ linearly between successive support positions.
+Then $\|w\|_\infty=O_K(p^{-1/6})$, the gradient of $g-w$ is orthogonal
+to that of $w$ by telescoping, and
+$\|g-w\|^2\ge N(1-O_K(p^{-1/6}))$. On an interval of $d\ge2$ edges the
+Dirichlet eigenvalue is $2(1-\cos(\pi/d))$ by the sine basis. Intervals
+of one edge have no interior. Applying these bounds to $g-w$ gives
+\[
+ \frac{\calE_h(F)}{N|\UU|}\ge \frac1N\sum_x|g_{x+1}-g_x|^2
+ \ge\frac{4\pi^2}{N^2}(1-O_K(p^{-1/6})).
+\]
+This covers every sector.
+\end{proof}
+
+\sect{Covariance of the switches}{The variance constant}\label{sec:variance}
+Allow any real array $z_{x,j}\in V$ supported on active pairs
+$j-x=\rho_r\bmod K$. Give this space the norm
+$\|z\|^2=\sum_{x,j}\|z_{x,j}\|^2$. For a time interval $I$ put
+\[
+ S_I(z)=\sum_{\substack{s\in I\\ b\text{-ring at }s}} f_z(X_s,U_{s-}).
+\]
+When $z=z(h)$, its exponential is the lamp character on the contribution
+from $I$. The sign reversal at a $b$-ring implies
+$f_z(x,U\kappa_x)=-f_z(x,U)$. Thus successive contributions are correlated.
+
+Let $\Delta$ be the nearest-neighbor Laplacian with jump rate one in
+each direction. On $V$-valued functions on $\ZZ_N$ put
+\begin{equation}\label{eq:G}
+ (G_j w)(x)=-\Delta w(x)+(I+\omega_{j-x})w(x),\qquad
+ \Gamma_j(x,x')=\ind_{x=x'}-
+       \frac{2\ip{\vroot}{G_j^{-1}(x,x')\vroot}}{\|\vroot\|^2}.
+\end{equation}
+Here $G_j^{-1}(x,x')$ is a linear map on $V$. On arrays let $\Gamma$
+act by the scalar kernels $\Gamma_j$ separately on each $j$ and each
+vector coordinate. Quadratic forms below are restricted to active pairs.
+
+\begin{lemma}[Decay and diagonal values]\label{lem:decay}
+On the line and on the cycle, $I/2\le G_j\le6I$ and
+\[
+ \|G_j^{-1}(x,x')\|_{\op}\le2(11/12)^{\rad(x,x')}.
+\]
+Let $\beta_r$ be the diagonal of the infinite-line analogue of $\Gamma_j$
+at a position with $j-x=\rho_r\bmod K$. It depends only on $r$. Put
+$\epsilon_0=10^{-20}$. At every active position,
+\begin{align}
+ |\beta_r-(1-1/\sqrt3)|&<\epsilon_0,\qquad
+ \Gamma_j(x,x)=\beta_r+O(\e^{-cN}),\label{eq:beta}\\
+ \sum_{\substack{x'\ne x\\(x',j)\ \mathrm{active}}}
+          |\Gamma_j(x,x')|&<\epsilon_0 .\label{eq:off}
+\end{align}
+\end{lemma}
+\begin{proof}
+The potential $I+\omega$ is positive semidefinite, and equals $2I$ except
+at six residues per period. Each exceptional position has a distinct
+ordinary right neighbor. At each exceptional $x$ bound
+$\|w(x)\|^2\le2\|w(x+1)\|^2+2\|w(x+1)-w(x)\|^2$ and sum. This gives the
+lower bound on $G_j$ and the upper bound is immediate. In
+\[
+ G_j^{-1}=\tfrac16\sum_{n\ge0}(I-G_j/6)^n
+\]
+the norm of the $n$th power is at most $(11/12)^n$ and its entries
+vanish beyond distance $n$. The asserted decay follows. At an active
+position the first $D$ diagonal terms agree with those of
+$(-\Delta+2I)^{-1}$ on the line. This inverse has diagonal $1/\sqrt{12}$
+by the geometric solution of $4w(x)-w(x-1)-w(x+1)=\ind_{x=0}$.
+The error in $\beta_r$ is at most $8(11/12)^D$. Line and cycle diagonal
+terms agree for $n<N/2$ by periodicity. Distinct active positions in
+one layer are at distance at least $D$, so the off-diagonal sum is at
+most $96(11/12)^D$. Translation gives the stated independence of $j$.
+\end{proof}
+
+\begin{lemma}[Second moment]\label{lem:second}
+Uniformly in $s\ge1$ and $z$, using the uniform initial phase,
+\begin{equation}\label{eq:second}
+ \sum_x \E_{x,\phav} S_{[0,s]}(z)^2
+    =s\,\tfrac23\ip{z}{\Gamma z}+O(\|z\|^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:words} shows $A_4^K\subset\UU$ with sign $+1$.
+Conditionally on a coset of this subgroup the permutations are independent
+and uniform in their respective cosets of $A_4$. For $v,v',w,w'\in V$,
+double transitivity gives
+\[
+ \E_{\phav}\ip{\sigma P_j v}{w}\ip{\sigma P_k v'}{w'}
+  =\ind_{j=k}\,\tfrac13\ip{v}{v'}\ip{w}{w'} .
+\]
+Indeed equal coordinate indices have expected product $\ip{v}{v'}/4$
+and distinct indices have expected product $-\ip{v}{v'}/12$ for one
+permutation. Also each linear term has mean zero.
+
+Use counting measure in $x$ and uniform measure in $U$, a stationary
+measure for $Y$. Write $\calP_t$ for its semigroup. On functions
+$\sigma\ip{P_j w(x)}{u}$ the generator acts on $w$ as $-G_j$, because
+a $b$-ring replaces $\sigma P_j$ by $-\sigma P_j\omega_{j-x}$.
+Explicitly, fix an orthonormal basis $(u_a)_{a=1}^3$ of $V$ and put
+\[
+ w_{j,a}(x)=\ip{z_{x,j}}{u_a}\vroot,\qquad
+ f_z(x,U)=\sum_{j,a}\sigma\ip{P_j w_{j,a}(x)}{u_a}.
+\]
+The semigroup replaces each $w_{j,a}$ by $\e^{-tG_j}w_{j,a}$.
+Using the preceding covariance identity with $\|\vroot\|^2=2$ gives
+\[
+ \ip{f_z}{\calP_t f_z}
+  =\tfrac13\sum_{j,x,x'}\ip{z_{x,j}}{z_{x',j}}\,
+            \ip{\vroot}{\e^{-tG_j}(x,x')\vroot}.
+\]
+The single-ring contribution to the second moment is
+$s\|f_z\|^2=s(2/3)\|z\|^2$. For two prescribed ordered $b$-rings, the
+first sends $(x,U)$ to $(x,U\kappa_x)$. Changing the variable $U$ to $U\kappa_x$
+in the stationary average changes the sign of $f_z$. Hence the two-ring
+contribution is
+\[
+ -2\int_0^s(s-t)\ip{f_z}{\calP_t f_z}\dd t.
+\]
+These identities follow by integrating the rate-one ring intensities, or
+by inserting one or two specified points in the Poisson process and leaving
+the other rings unchanged. Replacing the integral of
+$(s-t)\e^{-tG_j}$ by $sG_j^{-1}$ costs bounded operator norm since
+$G_j\ge I/2$. Substitution proves \eqref{eq:second}.
+\end{proof}
+
+\topic{Choice of cycle length}
+Set $A=\sum_{\ell=0}^{C-1}\beta_{3+\ell}$. The infinite-line definition
+makes $A$ independent of $p,L,N$. In particular $0.42C<A<0.43C$. Choose
+\begin{equation}\label{eq:L}
+ L=\left\lfloor\frac{\log p-\sqrt{\log p}}{2\pi^2 A K}\right\rfloor,
+ \qquad B=\frac{2\pi^2 A T}{Np}.
+\end{equation}
+By Proposition~\ref{prop:gap}, uniformly for $\ts\le t\le3\ts/2$,
+\begin{equation}\label{eq:B}
+ B=\frac{t}{4\pi^2}(\log p-\sqrt{\log p})+O_K(1),
+ \qquad T/N^2\longrightarrow t/(4\pi^2)
+\end{equation}
+at a fixed $t$. Here $p^{-1/6}\log p=o(1)$ and rounding $L$ costs $O_K(1)$.
+The factor $2\pi^2$ in $B$ is $(2\pi)^2(2/3)(3/4)$ by
+\eqref{eq:patternangle}, \eqref{eq:second} and \eqref{eq:nu}.
+
+\sect{Cursor occupation}{Spatial estimates}\label{sec:occupation}
+Write $\ell_x=\int_0^T\ind_{\{X_s=x\}}\dd s$. Let $\Lambda$ be the
+periodic linear interpolation of $\ell_x/N$ at $x/N$, with integral
+$T/N^2$. We record the one-dimensional estimates used below. The arguments
+are also given in \cite[Section 5, pp.~5--6]{FD}.
+
+\begin{lemma}\label{lem:holder}
+There is an absolute constant $K_0$ such that at any deterministic
+$0<T\le2N^2$, with probability at least $1-10^{-8}$, the $1/8$-H\"older
+seminorm of $\Lambda$ on the unit circle is at most $K_0$. Denote this
+event by $\HH$. When $1/2\le T/N^2\le2$, on $\HH$ the following estimates
+hold for sufficiently large fixed $C$ and $\epsilon=10^{-5}$,
+\begin{align}
+ \left|\frac{\sum_\ell\beta_{3+\ell}\ell_{x_\ell(u,s)}}{A T/N}-1\right|
+    &\le\epsilon &&\text{for all }u,s,\label{eq:weight}\\
+ \frac1p\sum_s \frac{\ell_{x_\ell(u,s)}}{T/N}
+    &=1+O_{K_0}(p^{-1/8}) &&\text{for all }u,\ell .\label{eq:avgweight}
+\end{align}
+The weights $\ell_{x_\ell(u,s)}/(T/N)$ as functions of $s$ satisfy the
+hypotheses of Lemma~\ref{lem:char} with a constant depending only on $K_0$.
+\end{lemma}
+
+\begin{proof}
+The cycle eigenvalues are $4\sin^2(\pi k/N)\ge16 k^2/N^2$ for
+$1\le k\le N/2$. Thus $\sup_{x,y}\E_y\ell_x\le 3N$ by integrating the
+Fourier series. For two sites $x,y$ at cyclic distance $d>0$, solve
+$-\Delta u=\delta_x-\delta_y$ with endpoint values $d(N-d)/N,0$ by
+linear interpolation along both arcs. Edge differences have modulus
+at most one and their squared sum is at most $d$.
+
+The compensated martingale and its predictable quadratic variation are
+\[
+ Z_s=u(X_s)-u(X_0)-\int_0^s\Delta u(X_v)\dd v,\qquad
+ J_s=\int_0^s\sum_{w=X_v\pm1}(u(w)-u(X_v))^2\dd v .
+\]
+Then $\sup \E J_T\le 6Nd$ and $\sup\E J_T^2\le2(\sup \E J_T)^2$ by the
+Markov property on ordered pairs of times. Expanding fourth powers at
+jumps and compensating the linear term gives
+$\E Z_T^4\le 8\E[(1+\sup_{s\le T}|Z_s|^2)J_T]$. Indeed the remaining
+terms of a jump of size $w$ are bounded by $8(1+Z_{s-}^2)w^2$ since
+$|w|\le1$. Cauchy--Schwarz and Doob's inequality give, with
+$y_0=(\E Z_T^4)^{1/2}$,
+\[
+ y_0^2\le 48Nd+8(4/3)^2\sqrt{72}\,Nd\,y_0
+        \le48Nd+121Nd\,y_0,\qquad y_0\le122Nd .
+\]
+The oscillation of $u$ is at most $d$, hence
+$\E|\ell_x-\ell_y|^4\le 2\cdot10^5 N^2d^2$.
+
+Interpolation gives
+$\E|\Lambda(s)-\Lambda(t)|^4\le 10^7\rad(s,t)^2$.
+Within one mesh edge use $N^2|s-t|^4\le|s-t|^2$. A shorter arc joining
+two points splits into at most two partial edges and a grid arc.
+The $L^4$ triangle inequality costs a factor at most nine in the fourth
+moment since $(\sum_{i=1}^3\sqrt{h_i})^4\le9(\sum_{i=1}^3 h_i)^2$.
+At dyadic level $n$ the chance some neighboring increment exceeds
+$a2^{-n/8}$ is at most $10^7a^{-4}2^{-n/2}$. Take $a=10^5$ and sum
+over $n$. For distance $h$ choose $2^{-n}\le h<2^{-n+1}$. Round both
+points down on that grid and then use each finer grid successively.
+At most three neighboring steps at level $n$ and two per subsequent
+level give a seminorm at most $a(3+2/(2^{1/8}-1))<10^7$.
+
+The points in \eqref{eq:grid} approximate a translated $C$-grid within
+$2/p$ in scaled distance. Thus for equal weights the relative error in
+\eqref{eq:weight} is at most $2K_0(C^{-1/8}+(2/p)^{1/8})$. By
+\eqref{eq:beta} the positive weighted average differs from the equal-weight
+average by a relative factor within $10^{-18}$ of one. Thus $C=10^{120}$
+suffices for all large $p$. This choice also works in
+Proposition~\ref{prop:gap}, where $\|g\|_\infty\le1+2\pi/\sqrt2$ gives
+a grid error at most $70(C^{-1/2}+(3/p)^{1/2})$ by coupling both uniform
+grids to a uniform point on the circle. For fixed $\ell$, the $p$ points
+parametrized by $s$ constitute an exact translated $p$-grid. This proves
+\eqref{eq:avgweight}. The mean and seminorm bound the maximum, and
+translation gives the stated modulus.
+\end{proof}
+
+\begin{lemma}[Amounts of occupation]\label{lem:visit}
+Suppose $T/N^2\to u>0$.
+\begin{enumerate}
+\item For fixed $c>0$, the probability of visiting a given position by
+$T-cN^2$ and having less than $a>0$ total local time there by $T$ is at
+most $c'(c)a/N$.
+\item With probability bounded below by a positive constant depending on
+$u$, every position has local time at least $p^{5/6}$ by $T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Start at the position and stop at an independent exponential time $Z$
+of mean $N^2$. The local time at $Z$ is exponential by the strong Markov
+property at inverse local times and the memoryless killing clock. Its
+mean is $\int_0^\infty \e^{-s/N^2}\prob_0(X_s=0)\dd s\ge N$ by the
+constant Fourier term. The event of insufficient local time at $cN^2$
+intersected with $\{Z\le cN^2\}$ implies the same insufficiency at $Z$.
+Divide by $1-\e^{-c}$ and apply the strong Markov property at the first
+hit. This is a bound on the joint event in part 1.
+
+Divide $T$ into eight equal intervals and require every site to have been
+hit in the first half of each interval. This has probability bounded
+below since, uniformly over starts, the lifted displacement by the
+half-interval endpoint has positive limiting probability of being at
+least $N$. This follows from the central limit theorem for the difference
+of two independent Poisson variables. For a fixed site, the probability
+that an interval meets the coverage requirement and gives insufficient
+occupation at that site is $O_u(p^{5/6}/N)$ uniformly in the initial
+position by part 1. If the total occupation is insufficient, it is
+insufficient in every interval. Multiply the joint bounds by the Markov
+property and take a union bound over the $N$ sites. The error is
+$O_u(N(p^{5/6}/N)^8)=o(1)$.
+\end{proof}
+
+\sect{Conditioning on interval endpoints}{Conditional means}\label{sec:condition}
+We explain why one may condition on displacements and phase endpoints
+while keeping the leading variance in \eqref{eq:second}. This choice of
+conditioning also supplies pure translations with positive conditional
+probability on short intervals.
+
+\topic{Two partitions}
+Set
+\[
+ m=\lceil(\log p)^8\rceil,\qquad R=m^2,\qquad
+ r_0=\lfloor m/\sqrt{\log p}\rfloor .
+\]
+Use periods of length $m$ until time $T$, followed by a final remainder
+of length less than $m$. In the upper bound take $r=r_0$ and in the
+critical lower bound take $r=0$. Each period consists of $r$ unit intervals
+and a single long interval of length $m_{\mathrm{long}}=m-r$.
+Put $\eta=r/m$. Condition on the lifted cursor displacement and the
+initial and final phase of each unit or long interval. For the remainder
+record only its clock-ring times and generator labels. Write $\calF$ for
+this information. No lamp value is observed. In particular the remainder
+increment can be computed from its starting cursor and phase, without
+knowing the lamps at its start. The data include every starting cursor
+position and the final state of $Y$. The interior segments are independent
+conditional on $\calF$. Indeed the clock increments on disjoint
+intervals are independent, and for fixed endpoints and displacements
+their constraints are separate, once each starting state has been specified.
+
+For each interval $I$ define
+\[
+ \wt S_I(z)=S_I(z)\ind_{\{J_I\le R\}},
+\]
+where $J_I$ counts all three types of rings on $I$. Apply the same rule
+to the remainder. This corresponds to dropping the lamp contributions
+of intervals with too many rings, leaving the cursor and phase unchanged.
+Write $\wt F_T$ for the resulting lamp array. The probability of any
+change is $o(p^{-a})$ for every fixed $a>0$, since $J_I$ has mean at most
+$3m$, $R=m^2$, and there are $O_K(N^2)$ intervals at a fixed positive
+scaled time. We compare the two full laws by this coupling only once.
+In particular we never sum a truncation error over lamp frequencies.
+
+\begin{lemma}[Conditional first moments]\label{lem:mean}
+For an interval of length $s\ge1$, let $\mathcal D_s$ record the starting
+cursor and phase, the lifted displacement and the ending phase. Set
+$M_s(z)=\E[S_{[0,s]}(z)\mid\mathcal D_s]$ and
+$\|z\|_\infty=\max_x\|z_x\|$. Then
+\begin{align}
+ \sum_x \E_{x,\phav}|M_s(z)|^2&\le c_K\|z\|^2,\qquad
+ \sup_{x,U}\E_{x,U}|M_s(z)|^2\le c_K\|z\|_\infty^2,\label{eq:means}\\
+ \sup_{x,U}|(\calP_t f_z)(x,U)|&\le c_K\e^{-c_K' t}\|z\|_\infty
+ \qquad (t\ge0).\label{eq:drift}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Condition further on the lifted cursor path. The phase is now a
+time-inhomogeneous walk driven by the independent $b$-clock. Its
+transition matrices $P_{u,v}$ on $\UU$ are doubly stochastic. We first
+give a uniform contraction estimate on some unit intervals.
+
+There exists an event of positive probability $\pi_K$ depending only
+on the two cursor clocks in a unit interval on which every entry of its
+conditional phase transition matrix is at least $\alpha_K>0$. Indeed let
+$M_0$ bound the word length of every element of $\UU$ in the generators
+$\kappa_x$. Require the lifted cursor to move successively to the right through
+$M_0+1$ complete periods of residues modulo $K$, with all required
+jumps in fixed disjoint small time windows and all intervening dwell
+times bounded below by a positive constant. Require no additional jumps.
+There is room for any prescribed word of length at most $M_0$, by choosing
+one appropriate dwell interval per period of residues. Require one
+$b$-ring in each chosen dwell interval and none elsewhere. The conditional
+probability of this is bounded below uniformly over the indicated
+paths, initial states and words. This proves the assertion, including for
+any starting residue.
+
+Call such a unit interval good. On a deterministic unit grid the events
+are independent and depend only on cursor increments. Let $g(u,v)$
+count the complete good units in $[u,v]$ and let $J$ be uniform averaging
+on $\UU$. For some $0<\rho<1$ depending only on $K$,
+\begin{equation}\label{eq:phasecontract}
+ \|P_{u,v}-J\|_{\op}\le\rho^{g(u,v)} .
+\end{equation}
+Indeed a good matrix has a positive uniform component, and every
+remaining doubly stochastic matrix is a contraction. Since $f_z(x,\cdot)$
+has phase mean zero, averaging \eqref{eq:phasecontract} over the cursor
+already proves \eqref{eq:drift}.
+
+For the conditional first moment given the full cursor path and the
+phase endpoints $U,V'$, the numerator before division by $P_{0,s}(U,V')$
+is the $(U,V')$ entry of
+\begin{equation}\label{eq:bridge}
+ \int_0^s P_{0,v} B_{X_v}P_{v,s}\dd v,\qquad
+ B_x(U,V')=f_z(x,U)\ind_{\{V'=U\kappa_x\}} .
+\end{equation}
+This is the single inserted-ring identity, now conditional on the cursor.
+As $JB_xJ=0$, \eqref{eq:phasecontract} bounds this entry by
+\[
+ c_K\int_0^s\|z_{X_v}\|\,a_s(v)\dd v,\qquad
+ a_s(v)=\rho^{g(0,v)}+\rho^{g(v,s)}.
+\]
+If there is at least one good unit, the denominator is at least
+$\alpha_K$ by double stochasticity. The $L^2$ norm in the cursor
+randomness of $\int_0^s a_s(v)\dd v$ is bounded uniformly in $s$ by
+Minkowski's inequality and the geometric series with ratio
+$(1-\pi_K+\pi_K\rho^2)^{1/2}$. This proves the supremum bound on these
+paths. For the sum over starting positions use the same cursor increments
+for all starts $x$, writing $X_v=x+\widehat X_v$. The weights $a_s(v)$
+are identical for all starts. By the triangle inequality in $\ell^2$,
+\[
+ \left(\sum_x\left[\int_0^s\|z_{x+\widehat X_v}\|a_s(v)\dd v\right]^2
+       \right)^{1/2}\le\|z\|\int_0^s a_s(v)\dd v .
+\]
+
+On paths without a good unit use conditional Jensen followed by the
+raw second moment restricted to these paths. The count of $b$-rings
+is independent of the cursor and has second moment $s^2+s$. For any
+fixed ring locations the same spatial triangle inequality, or the
+supremum bound, applies to the absolute contributions. The extra factor
+$(s^2+s)(1-\pi_K)^{\lfloor s\rfloor}$ is bounded. Finally Jensen permits
+forgetting the interior cursor path, proving \eqref{eq:means}.
+\end{proof}
+
+\begin{corollary}\label{cor:phasevariance}
+For a long interval of length $m_{\mathrm{long}}$ define the positive
+semidefinite matrix $C_x$ by
+\[
+ \ip{z}{C_x z}=\E_{x,\phav}
+  \Var(\wt S_{[0,m_{\mathrm{long}}]}(z)\mid\mathcal D_{m_{\mathrm{long}}}).
+\]
+It is supported on pairs of positions within distance $R$ of $x$ and
+its entries in a fixed orthonormal coordinate basis are $O_K(R^2)$.
+On the space of active arrays,
+\begin{equation}\label{eq:Cx}
+ \left\|\sum_x C_x-m_{\mathrm{long}}\,\tfrac23\Gamma\right\|_{\op}\le c_K .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The support and entry bounds follow directly from truncation. Before
+truncation the quadratic form is the second moment minus the squared
+conditional mean, so \eqref{eq:Cx} follows from \eqref{eq:second} and
+\eqref{eq:means}. The change due to truncation has operator norm $o(1)$.
+For example, $\sum_x\E_{x,\phav}|S-\wt S|^2\le
+c_K\E[J_I^2\ind_{\{J_I>R\}}]\|z\|^2$ by the spatial triangle inequality
+for fixed ring data. The same bound holds for conditional expectations
+by Jensen. Cauchy--Schwarz with the untruncated second moment proves the
+claim. In \eqref{eq:Cx}, as throughout, the operator on active arrays is
+the compression of $\Gamma$ to these coordinates.
+\end{proof}
+
+\sect{Simultaneous conditional estimates}{Sampling estimates}\label{sec:sample}
+We pass from averaged matrices to the sum of conditional covariance
+matrices obtained on the observed intervals. We give details of the
+uniformity, including for arrays chosen after seeing the conditioning
+data.
+
+\begin{lemma}[Counts on a time grid]\label{lem:skeleton}
+For $T=O_K(N^2)$ and each of the two choices of $r$, the following
+statements hold simultaneously with probability $1-o(1)$.
+\begin{enumerate}
+\item For every $x,U$ and integer $0\le s\le r$, the number of complete
+periods with $Y_{km+s}=(x,U)$ is
+\begin{equation}\label{eq:start}
+ \ell_x/(m|\UU|)+O_K(N^{0.8}).
+\end{equation}
+\item For $r=r_0$, the number of unit intervals starting at $(x,U)$
+with zero lifted displacement and identical ending phase is at least
+\begin{equation}\label{eq:loops}
+ c_K\eta\ell_x-O_K(N^{0.81})
+\end{equation}
+for every $x,U$.
+\item For a long interval $I$ write $D_I$ for its random conditional
+covariance matrix, so $\ip{z}{D_I z}=\Var(\wt S_I(z)\mid\calF)$. For
+each $x$ the matrix
+\begin{equation}\label{eq:samplematrix}
+ \sum_{I:\,X_{\mathrm{start}(I)}=x} D_I-\frac{\ell_x}{m}C_x
+\end{equation}
+has all entries $O_K(N^{0.8}(\log p)^{c})$ for an absolute finite $c$,
+and is supported within distance $R$ of $x$ in each index.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give the moment estimates underlying all three parts. The expected
+number of visits of the chain sampled at spacing $m$ to any fixed state,
+uniformly over starts and over at most $O_K(N^2/m+1)$ samples, is
+$O_K(N)$. It suffices to bound the cursor. For $n$ samples, the Fourier
+sum is bounded by
+\[
+ \frac nN+\frac2N\sum_{k=1}^{\lfloor N/2\rfloor}
+     \frac1{1-\exp(-16mk^2/N^2)}=O_K(N),
+\]
+using $1/(1-\e^{-v})\le 1+1/v$. This also applies if the grid is
+extended by a bounded number of samples.
+
+For clarity, suppose martingale differences $\xi_i$ are bounded by
+$B_0$ and the sum $V_0$ of their conditional second moments has
+$\E V_0^2\le A_0^2$. Expanding fourth powers, using the zero conditional
+mean, and applying Cauchy--Schwarz and Doob's inequality as in
+Lemma~\ref{lem:holder} gives
+\begin{equation}\label{eq:fourth}
+ \E\left|\sum_i\xi_i\right|^4
+      \le c\big(B_0^2 A_0+A_0^2\big).
+\end{equation}
+Indeed the expansion and Cauchy--Schwarz bound the fourth moment by
+\[
+ cB_0^2\E V_0+c\left(\E\max_k\left|\sum_{i\le k}\xi_i\right|^4\right)^{1/2}A_0 .
+\]
+Now use Doob's inequality and absorb half the fourth moment into the
+left side. In our applications $V_0$ is bounded by the sum of a
+nonnegative function of the sampled state, with counting-measure
+$\ell^1$ norm at most a fixed power of $\log p$ times a constant. The
+visit bound and the Markov property on ordered pairs give
+$A_0=O_K(N(\log p)^c)$. More explicitly the second moment of the sum
+is at most twice the square of its maximum expected value over starts
+and allowed horizons.
+
+For part 1 let $P_m^X$ be the cursor transition matrix for one period and
+$g_m=m^{-1}\int_0^m P_t^X\delta_x\dd t$. The occupation fraction
+of a period minus its initial-state conditional expectation $g_m$ is a
+martingale difference bounded by one with conditional second moment at
+most $g_m$. Its counting-measure sum over cursor positions is one. The
+periods beginning at a fixed offset $s$ can be extended past $T$ by at
+most $m$ to perform this comparison. Removing the end pieces changes
+the normalized occupation by at most two.
+
+For $\delta_x-g_m$ solve the discrete Poisson equation
+$(I-P_m^X)u=\delta_x-g_m$ on mean-zero functions. The nonconstant
+spectral multiplier on $\delta_x$ is
+\[
+ (1-\e^{-m\lambda'})^{-1}-(m\lambda')^{-1}\in[0,1]
+\]
+for all positive cursor eigenvalues $\lambda'$. Thus $\|u\|_2\le1$.
+The sum of $\delta_x-g_m$ on the sampled chain equals a bounded endpoint
+term plus martingale differences $u(X_{\mathrm{next}})-
+(P_m^Xu)(X_{\mathrm{current}})$ with conditional variances at most
+$P_m^X u^2$, of $\ell^1$ norm at most one.
+For the phase adjustment use
+$\ind_{\{Y=(x,U)\}}-\ind_{\{X=x\}}/|\UU|$ instead. This is in the
+nonconstant phase subspace, on which the inverse of $I-\calP_m$
+has norm $O_K(1)$ by the phase gap in Section~\ref{sec:gap}. The same
+martingale argument applies. In all three comparisons the fourth
+moments are $O_K(N^2)$. A union bound at threshold $N^{0.8}$ over
+$O_K(Nm)$ choices proves \eqref{eq:start}.
+
+For part 2 fix an offset $s<r$ and a starting state. Subtract the
+conditional probability of a return with the prescribed displacement
+from its indicator, multiplying by the starting-state indicator.
+The result is a martingale difference over periods, with conditional
+variance at most that starting-state indicator. The return probability
+is at least $\e^{-3}$ from the empty word. Apply \eqref{eq:fourth},
+a union bound and part 1, then sum the $r$ offsets. All fixed powers of
+$\log p$ in this last error are absorbed by $N^{0.01}$.
+
+For part 3 first fix $x,U$ and a pair of coordinates within $R$ of $x$.
+The corresponding entry of $D_I$ depends only on this interval's
+starting state, displacement and ending phase by conditional
+independence. Multiply by the indicator of this start and subtract its
+conditional expectation given the start, with the same indicator. This
+is a martingale difference with the filtration at successive long
+interval starts. Its absolute value is $O_K(R^2)$ and its conditional
+second moment is at most $c_K R^4$ times the starting-state indicator.
+The fourth moment of the sum is $O_K(N^2(\log p)^c)$ by
+\eqref{eq:fourth}. There are only $O_K(NR^2)$ entries and start choices.
+The errors exceed $N^{0.8}$ with probability $O_K(N^{-0.2}(\log p)^{c'})$.
+Apply \eqref{eq:start} to the conditional expectations, whose entries
+are $O_K(R^2)$, and sum over starting phases. The result is
+\eqref{eq:samplematrix}, including the uniform average defining $C_x$.
+\end{proof}
+
+\topic{Positions with small occupation}
+Put $\lev=N/(\log p)^3$. Let $\phi$ be zero on $[0,1]$, linear on
+$[1,2]$, and one on $[2,\infty)$. We will also use $\phi\equiv1$.
+Write
+\[
+ b_x=\phi(\ell_x/\lev),\quad w_x=b_x\ell_x,\qquad
+ \mathcal J=\{x:\ell_x\ge\lev/2\}
+\]
+for the first choice, and $\mathcal J=\ZZ_N$ for the second.
+The notation $\sqrt w\,z$ means multiplication in the position variable.
+
+\begin{proposition}[Uniform conditional variance]\label{prop:sample}
+Assume $\HH$ and the estimates of Lemma~\ref{lem:skeleton}. For both
+choices of $\phi$ and every active real array $z$,
+\begin{align}
+ \sum_{I\ \mathrm{long}} b_{X_{\mathrm{start}(I)}}\,
+     \Var(\wt S_I(z)\mid\calF)
+ &=\frac{m-r}{m}\,\frac23\ip{\sqrt w\,z}{\Gamma\sqrt w\,z}
+    +\mathcal R(z),\label{eq:var}\\
+ |\mathcal R(z)|&\le
+ \frac{c_K}{m}\sum_x w_x\|z_x\|^2
+ +c_K N^{0.95}\sum_{x\in\mathcal J}\|z_x\|^2.\label{eq:varerr}
+\end{align}
+In the first choice, all terms in the left side with positive weight
+depend only on $z$ restricted to $\mathcal J$.
+\end{proposition}
+
+\begin{proof}
+On $\HH$ the oscillation of $\ell$ on every arc of length $2R$ is
+$O_{K_0}(N(R/N)^{1/8})=o(\lev)$. Thus a starting point $x_0$ with
+$b_{x_0}>0$ in the first choice can use only positions of $\mathcal J$
+in its truncated variable. We may multiply \eqref{eq:samplematrix}
+by the observed $b_{x_0}$ and sum over $x_0$, since the estimate holds
+separately at each start. For an entry at $x,x'$ there are $O(R)$
+possible starts, and each row has $O_K(R)$ entries. The maximum absolute
+row sum of the errors is $O_K(N^{0.81})$. Symmetry gives the same
+operator norm bound, restricted to $\mathcal J$. We are left with
+$m^{-1}\sum_{x_0}w_{x_0} C_{x_0}$.
+
+In its entry at $x,x'$ replace $w_{x_0}$ by $\sqrt{w_xw_{x'}}$. The
+function $s\mapsto s\phi(s/\lev)$ is Lipschitz with an absolute constant.
+The geometric mean lies between its two arguments, so the replacement
+cost per weight is $O_{K_0}(N(R/N)^{1/8})$. Entries of $C_{x_0}$ are
+$O_K(R^2)$ and have the same support as before. The maximum absolute
+row sum of the new error is $O_K(N^{0.95})$, absorbing powers of
+$\log p$. In the first choice, either a positive starting weight or
+two positive endpoint weights force both indices into $\mathcal J$.
+Finally apply \eqref{eq:Cx} with vector $\sqrt w\,z$ and divide by $m$.
+\end{proof}
+
+\topic{Use of the events}
+In general $\ell_x$ and the event $\HH$ are not measurable with respect
+to $\calF$. The variance in \eqref{eq:var} is computed given only
+$\calF$ before multiplying by $b_{X_{\mathrm{start}(I)}}$. The simultaneous
+matrix bounds give inequalities for these conditional quantities for
+each realized path in the indicated events. There is no further
+conditioning on occupation. For example, if a $[0,1]$-valued conditional
+probability is at most $\epsilon_p$ on a set of paths of probability
+$1-\delta_p$, its expectation is at most $\epsilon_p+\delta_p$, regardless
+of measurability of that set with respect to $\calF$.
+
+\sect{Fourier bounds after the transition}{Large and intermediate frequencies}\label{sec:after}
+Fix $\ts<t\le3\ts/2$ and use $r=r_0$. We work on $\HH$ and the event of
+Lemma~\ref{lem:skeleton}. Assume also that
+\begin{equation}\label{eq:many}
+ A_0=\{n:\ell_n\ge2\lev\}
+ \quad\text{has at least }0.6p\text{ positions in every class }u\bmod W.
+\end{equation}
+Our goal, proved at the end of Section~\ref{sec:sharp}, is
+\begin{equation}\label{eq:sum}
+ \sum_h|\Phi(h)|^2=1+o(1),\qquad
+ \Phi(h)=\E\!\left[\e_p(\ip{h}{\wt F_T})\mid\calF\right].
+\end{equation}
+Here the pairing is the lamp character pairing from Section~\ref{sec:pattern}.
+The error will be uniform on the stated events. Put
+$\calD(h)=-\log|\Phi(h)|^2$, allowing $+\infty$. Conditional independence
+gives a sum of nonnegative contributions to $\calD$ from the intervals.
+The remainder is a known translation and has zero contribution.
+
+\subsection*{Unit intervals and the local restrictions}
+Given a unit interval counted in \eqref{eq:loops}, the empty word and
+each of the words in part 2 of Lemma~\ref{lem:words} have conditional
+probability at least $c_K>0$. Indeed a particular word of length $n$
+has unconditional probability $\e^{-3}/n!$ and meets the prescribed
+endpoints and lifted displacement. All these words have length below $R$
+for sufficiently large $p$. Other intervals do not affect this
+conditional distribution. For independent copies $Z,Z'$ of a real
+increment,
+\[
+ -\log|\E\e^{\ii Z}|^2\ge1-|\E\e^{\ii Z}|^2
+                    =\E[1-\cos(Z-Z')].
+\]
+Pair the empty word with the pure translations, using every root
+direction. As in \eqref{eq:comparison}, this bounds the contribution of
+the interval below by $c_K\|z_x\|^2$ for its initial cursor $x$. One may
+take the maximum over this fixed finite list and bound the sum by the
+list size times the maximum.
+
+For the pattern alone, grouping by $u,s$ in \eqref{eq:weight} gives
+\begin{align}
+ (1-\epsilon)BE
+ &\le \tfrac23\sum_{x,j}\ell_x\beta_{r(x,j)}
+                   \|z^\pat_{x,j}\|^2
+ \le (1+\epsilon)BE,\label{eq:diag}\\
+ \sum_x\|z^\pat_x\|^2&=3\pi^2 C E/p .\label{eq:znorm}
+\end{align}
+The first sum here and below includes only the indicated active
+coordinates, with $r(x,j)$ determined by $j-x=\rho_{r(x,j)}\bmod K$.
+In \eqref{eq:diag} each value $\nu(y_u(s))$ is multiplied by
+$(2\pi^2/p^2)\sum_\ell\beta_{3+\ell}\ell_{x_\ell(u,s)}$.
+It follows from \eqref{eq:loops} that the total unit-interval contribution
+satisfies
+\begin{equation}\label{eq:rough}
+ \calD_{\mathrm{unit}}(h)\ \ge\
+ c_1\eta(BE+\LL(h)),\qquad
+ \LL(h)=\sum_{\ell_x\ge\lev/4}\ell_x\|z^\loc_x\|^2 ,
+\end{equation}
+for a fixed $c_1>0$ depending only on $K$. Indeed the pattern error term
+$O_K(N^{0.81})\sum_x\|z_x^\pat\|^2$ is $o(\eta BE)$ by
+\eqref{eq:znorm} and $T\asymp N^2$. Each included local count is at
+least $c_K\eta\ell_x$ since $N^{0.81}=o(\eta\lev)$.
+
+For each lamp position $n$, the three relevant local contributions occur
+at $x=n-\rho_r$, $0\le r\le2$, within distance $K$ of $n$ and each
+other. The variation of occupation over this distance is $o(\lev)$
+on $\HH$. Thus
+\begin{equation}\label{eq:loccost}
+ \LL(h)\ge c\lev p^{-2/3}k(h),\qquad
+ k(h)=|\{n\in A_0:h_n\ne0\}|,
+\end{equation}
+by \eqref{eq:power}. The coordinates $(x,j)$ in the sum for different
+positions are disjoint. Moreover, if any $z^\loc_x\ne0$ with
+$x\in\mathcal J=\{x:\ell_x\ge\lev/2\}$, then
+\begin{equation}\label{eq:rogue}
+ \LL(h)\ge c\lev p^{-2/3},
+\end{equation}
+since all three local terms for the corresponding lamp are included.
+This latter fact does not require that lamp to belong to $A_0$.
+
+By Lemma~\ref{lem:matrix}, on \eqref{eq:many} the mapping
+$h\mapsto((y_u)_u,h|_{A_0})$ is injective. Indeed the difference of
+two preimages would be in the kernel in each scalar coordinate and
+supported on at most $0.4p$ positions per class. In every estimate
+below we reserve the factor $\exp(-c_1\eta\LL/2)$. At fixed image its
+sum over the possible restrictions is at most
+\begin{equation}\label{eq:restr}
+ (1+(p^3-1)\exp(-c_K\eta\lev p^{-2/3}))^N=1+o(1).
+\end{equation}
+For the zero image, subtracting the zero restriction gives $o(1)$.
+Consequently we may restrict attention to $Q>0$ in the remaining bounds.
+
+\subsection*{Large images and large local terms}
+The assignment in \eqref{eq:lift} has $M_0=W(p+1)=O_K(p\log p)$
+vector variables. For $s\ge1$ the minimum of $\nu$ off zero and the
+Gaussian bound in \eqref{eq:nu} give
+\begin{equation}\label{eq:theta}
+ \sum_{v\in\ZZ^3\setminus\{0\}}\e^{-s\nu(v)}\le c\,\e^{-s}.
+\end{equation}
+By \eqref{eq:B}, $B\ge\log p$ eventually. If
+$Q>Q_0=p/(\log p)^{80}$, \eqref{eq:rough} and \eqref{eq:EQ}, after
+the reservation above, leave an exponent at least $c_K\sqrt{\log p}\,Q$.
+Use half of this to sum the unrestricted integer vectors by
+\eqref{eq:theta}. The logarithm of the resulting bound, including
+\eqref{eq:restr}, is at most
+\[
+ -c_K\sqrt{\log p}\,Q_0+
+ O_K(p\log p\,\e^{-c_K'\sqrt{\log p}})+o(1)\longrightarrow-\infty .
+\]
+For $0<Q\le Q_0$ and $c_1\eta\LL/2\ge2Q\log p$, the remaining exponent
+is at least $2Q\log p$. Its nonzero lattice sum is at most
+$(1+O(p^{-2}))^{M_0}-1=o(1)$.
+
+\subsection*{Long intervals at the remaining frequencies}
+We can now assume
+\begin{equation}\label{eq:remaining}
+ 0<Q\le Q_0,\qquad \LL<4Q\log p/(c_1\eta).
+\end{equation}
+On $\mathcal J$ each local angle has norm at most
+$O_K((Q\log p/(\eta\lev))^{1/2})$ by the definition of $\LL$. Every
+pattern angle has norm at most $O(Q/p)$ by \eqref{eq:ellone}. Consequently
+\begin{equation}\label{eq:smallangle}
+ R\max_{x\in\mathcal J}\|z_x\|
+ \le O_K(R)\left(\frac{Q}{p}+
+          \sqrt{\frac{Q\log p}{\eta\lev}}\right)=o(1).
+\end{equation}
+Use the first choice of $\phi$ in Proposition~\ref{prop:sample}.
+Every long interval with positive starting weight has
+$|\wt S_I(z)|=o(1)$ uniformly over all its conditional outcomes.
+Indeed every retained outcome has at most $R$ rings and can reach only
+$\mathcal J$, and a discarded outcome contributes zero. For a random
+variable bounded by $a=o(1)$ the independent-copy formula gives
+$-\log|\E\e^{\ii Z}|^2\ge(1-O(a^2))\Var Z$. Multiplying these
+nonnegative bounds by the starting weights $b_x\le1$ and applying
+\eqref{eq:var} yields
+\begin{equation}\label{eq:long}
+ \calD_{\mathrm{long}}\ge
+ (1-o(1))\frac23\ip{\sqrt w\,z}{\Gamma\sqrt w\,z}-o(BE).
+\end{equation}
+Here the lost fraction $r/m$ tends to zero. For completeness, the
+first error in \eqref{eq:varerr} is a relative $O_K(1/m)$ error by
+\eqref{eq:beta}--\eqref{eq:off}, which give coercivity on all active
+pairs. In the second error, the pattern part is $o(BE)$ by
+\eqref{eq:znorm}, and the local part is at most
+$c_K N^{0.95}\LL/\lev=o(BE)$ by \eqref{eq:remaining} and $Q\le16E$.
+Thus \eqref{eq:long} also controls local terms on the intermediate
+occupation levels that were not counted in \eqref{eq:loccost}.
+
+For $\gamma=1/200$ consider $p^\gamma<Q\le Q_0$. By
+\eqref{eq:beta}--\eqref{eq:off} the quadratic form in \eqref{eq:long}
+is bounded below by $1-10^{-18}$ times its diagonal form with entries
+$\beta_r$. We may drop the local entries there. The change from $\ell$
+to $w$ on the pattern costs $O_K(\lev E/p)=o(BE)$ by \eqref{eq:znorm}.
+Using \eqref{eq:diag} and $E\ge(1-Q/p)Q$ now gives
+\[
+ \calD(h)\ge(1-\gamma/4) BQ+c_1\eta\LL/2 .
+\]
+Indeed $\epsilon=10^{-5}<\gamma/4$ with room for the vanishing errors.
+Extracting $(\gamma/4)p^\gamma\log p$ from the first term and applying
+\eqref{eq:theta} with $s=(1-\gamma/2)\log p$ bounds the sum by
+\[
+ (1+o(1))\exp\big(-(\gamma/4)p^\gamma\log p+
+                           O_K(p^{\gamma/2}\log p)\big)=o(1).
+\]
+The remaining range will require the full leading constant.
+
+\sect{The smallest frequencies}{The leading constant}\label{sec:sharp}
+Assume \eqref{eq:remaining} and $0<Q\le p^\gamma$. Equation
+\eqref{eq:rogue} would force $\LL\ge c\lev p^{-2/3}$ if a nonzero local
+angle appeared anywhere in $\mathcal J$. This contradicts
+\eqref{eq:remaining}, since $\eta\lev p^{-2/3}/(p^\gamma\log p)\to\infty$.
+Thus only the pattern remains in the long-interval estimate.
+
+For arbitrary real coefficients $a_u,v_{u,i}$ in \eqref{eq:lift},
+write $Z$ for the real pattern array defined by \eqref{eq:patternangle}
+using that expansion, without any modular reduction. Define
+\begin{equation}\label{eq:form}
+ \calQ(Z)=\tfrac23\ip{\sqrt\ell\,Z}{\Gamma\sqrt\ell\,Z}.
+\end{equation}
+For the actual coefficients $Z=z^\pat$. Since
+$0\le\ell_x-w_x\le 2\lev$, \eqref{eq:znorm} and \eqref{eq:diag} give
+\[
+ \|(\sqrt\ell-\sqrt w)Z\|^2\le2\lev\sum_x\|Z_x\|^2=o(BE),
+ \qquad \|\sqrt\ell\,Z\|^2=O(BE).
+\]
+The operator norm bound for the active compression of $\Gamma$ and
+\eqref{eq:long} therefore give
+\begin{equation}\label{eq:tiny}
+ \calD(h)\ge\calQ(Z)-o(BQ)+c_1\eta\LL/2 .
+\end{equation}
+We must distinguish the cross terms in \eqref{eq:form} which can contribute
+a fixed fraction of $B$ from those which are $o(1)$.
+
+\subsection*{A graph on column indices}
+Call $(u,i)$ the index of an ordinary coefficient $v_{u,i}$. The
+variables $a_u$ will be called constant coefficients. Put
+$D_p=\lceil1000\log p\rceil$. The part of $\Gamma$ with separations
+larger than $D_p$ has norm $O(p^{-10})$ by Lemma~\ref{lem:decay}. For
+two pattern offsets $\rho_r,\rho_{r'}$, write $\sigma_r=s_{r-3}$,
+$\sigma_{r'}=s_{r'-3}$. Let $d$ be a signed integer with $|d|\le D_p$.
+A term from cursor positions $x,x+d$ in the same layer requires
+\begin{equation}\label{eq:div}
+ d+\rho_{r'}-\rho_r\equiv0\pmod K .
+\end{equation}
+When $x+\rho_r=u+Ws$, define $u'\in\{0,\ldots,W-1\}$ and $k\in\ZZ$
+by
+\begin{equation}\label{eq:carry}
+ u+d+\rho_{r'}-\rho_r=u'+Wk .
+\end{equation}
+Then $x+d+\rho_{r'}=u'+W(s+k)$ modulo $N$. In particular $|k|=O_K(1)$
+since $W\asymp_K\log p$. The two character columns as functions of $s$
+are
+\[
+ \chi(i-s-\sigma_r),\qquad \chi(i'-s-k-\sigma_{r'}).
+\]
+They coincide exactly when
+\begin{equation}\label{eq:res}
+ i'-i=k+\sigma_{r'}-\sigma_r\pmod p .
+\end{equation}
+Join distinct ordinary indices by an edge if
+\eqref{eq:div}--\eqref{eq:res} hold for some such $r,r',d$.
+Call this a resonance. Reversing the term makes the graph undirected.
+The maximum degree is $O_K(\log p)$, since each choice of $r,r',d$
+determines at most one neighbor.
+
+An ordinary index cannot resonate with itself away from the true
+diagonal $d=0$, $r=r'$. Indeed distinct offsets have shifts at distance
+at least $p/C-1$ modulo $p$, while $|k|=O_K(1)$. Equal offsets force
+$k=0$, and $u=u'$ then gives $d=0$. When $d=0$, condition \eqref{eq:div}
+also forces $r=r'$.
+
+\begin{lemma}[Expansion of the form]\label{lem:gram}
+On $\HH$ for $1/2\le T/N^2\le2$, take integer coefficient vectors in
+\eqref{eq:lift} with $Q\le p^\gamma$. Call a nonzero ordinary coefficient
+isolated if it has no nonzero neighbor. Let $Q_{\mathrm i}$ be the sum
+of $\nu$ over isolated coefficients, and $Q_{\mathrm b}=Q-Q_{\mathrm i}$
+include all constants and the other ordinary coefficients. Then
+\begin{equation}\label{eq:split}
+ \calQ(Z)\ge B(Q_{\mathrm i}+0.99Q_{\mathrm b})
+             -O_K(Bp^{-1/80}Q^2).
+\end{equation}
+If there are no constants and no two occupied indices are adjacent, then
+\begin{equation}\label{eq:pair}
+ \calQ(Z)=BQ+O_K(Bp^{-1/80}Q^2).
+\end{equation}
+Both conclusions hold for the real linear combination determined by
+the displayed integer coefficients irrespective of whether it is a
+centered image.
+\end{lemma}
+
+\begin{proof}
+First keep the diagonal of $\Gamma$. For each ordinary coefficient and
+each offset $r$, its column squared is one except at one position $s$.
+A constant column squared is one everywhere. Thus by
+\eqref{eq:avgweight}, \eqref{eq:nu} and the definition of $B$, the
+contribution of each coefficient paired with itself on this diagonal is
+\[
+ B(1+O_K(p^{-1/8}))\nu(v)
+\]
+with $v$ denoting that coefficient. Distinct columns on this diagonal
+have correlation $O_K(p^{-1/80})$ after division by $pT/N$, by
+Lemma~\ref{lem:char}. The same holds between a constant and an ordinary
+column.
+
+For the off-diagonal terms truncate at $D_p$ as above. For fixed $u,r,r',d$
+satisfying \eqref{eq:div}, the kernel entry $\Gamma_j(x,x+d)$ is
+independent of $s$ because varying $s$ shifts $x$ by a multiple of $K$.
+The weight $\sqrt{\ell_x\ell_{x+d}}$ in the sum over $s$ can be replaced
+by $\ell_x$ with error after division by $T/N$ of at most
+$O_{K_0}((D_p/N)^{1/8})$. Indeed the geometric mean lies between the
+two values of $\ell$. Lemma~\ref{lem:char} thus applies to every pair
+of distinct columns and to every constant--ordinary pair. For a fixed
+pair of coefficient indices the sum of the absolute kernel multipliers
+over the allowed offsets and displacements is bounded by a constant
+depending only on $K$, by exponential decay. Hence all such terms together
+are bounded in modulus by
+\[
+ O_K(Bp^{-1/80})
+      \left(\sum_u\|a_u\|+\sum_{u,i}\|v_{u,i}\|\right)^2
+   =O_K(Bp^{-1/80}Q^2).
+\]
+The truncated tail costs $O_K(p^{-10} BQ)$ since \eqref{eq:diag}
+and $E\le Q$ hold for arbitrary coefficients by expansion. This proves
+\eqref{eq:pair} and bounds all terms except the off-diagonal resonances
+and constant--constant pairs.
+
+To bound the latter terms without charging any fixed loss to the isolated
+variables, set all isolated variables to zero and denote the resulting
+array by $Z_{\mathrm b}$. All exceptional pairs just described survive
+unchanged. The full off-diagonal form on $Z_{\mathrm b}$ has absolute
+value at most $(2/3)\epsilon_0\|\sqrt\ell\,Z_{\mathrm b}\|^2$ by
+\eqref{eq:off}. By the diagonal grid bound and $E_{\mathrm b}\le Q_{\mathrm b}$
+this is at most $4\epsilon_0 B Q_{\mathrm b}$. The nonexceptional part of
+that form and its tail satisfy the preceding error bounds with
+$Q_{\mathrm b}\le Q$. Subtracting them proves \eqref{eq:split}.
+\end{proof}
+
+\subsection*{Summing sparse groups of interacting columns}
+Combining \eqref{eq:tiny}, \eqref{eq:split} and
+$Q\le p^{1/200}$ gives, for some $\delta>0$ depending on the fixed
+$t>\ts$ and all large $p$,
+\begin{equation}\label{eq:cluster}
+ \calD(h)\ge (1+\delta)(\log p) Q_{\mathrm i}
+       +0.9(\log p) Q_{\mathrm b} +c_1\eta\LL/2.
+\end{equation}
+Here $p^{-1/80}Q=o(1)$ and $B/\log p\to t/\ts>1$.
+The number of ordinary indices is $Wp=N$. By \eqref{eq:theta} the
+sum over arbitrary choices of isolated variables, ignoring exclusions,
+is at most $(1+O(p^{-1-\delta}))^N=1+o(1)$. For constants the analogous
+bound is $(1+O(p^{-0.9}))^W=1+o(1)$.
+
+The remaining occupied ordinary indices form connected components of
+size $n\ge2$. There are at most
+$N(c_K\log p)^{2n-2}$ possible connected sets of size $n$ by tracing a
+depth-first traversal of a spanning tree from a specified root. Each
+has weight at most $(c p^{-0.9})^n$ after summing its nonzero coefficient
+vectors. The sum of these bounds over all $n\ge2$ is
+$O_K(N(\log p)^2p^{-1.8})=o(1)$. The product of one plus the weight over
+all possible connected sets is therefore $1+o(1)$. Allowing overlapping
+sets in this product can only enlarge the bound. Every nonzero
+coefficient configuration in \eqref{eq:cluster} is counted by at least
+one nonempty choice in the product of the three bounds. Subtracting the
+empty choice gives $o(1)$. Multiplying by \eqref{eq:restr} and combining
+with the larger ranges proves \eqref{eq:sum}.
+
+For a probability law on the finite lamp group, Parseval and
+Cauchy--Schwarz bound its total variation distance from the uniform law
+by half the square root of the nonconstant squared Fourier sum. We have
+therefore proved the following statement.
+\begin{proposition}\label{prop:after}
+For each fixed $\ts<t\le3\ts/2$, on $\HH$, \eqref{eq:many} and the
+sampling event of Lemma~\ref{lem:skeleton}, the conditional lamp law
+of $\wt F_T$ given $\calF$ with $r=r_0$ has total variation distance
+$o(1)$ from uniform, uniformly on these paths.
+\end{proposition}
+
+\sect{A detectable bias at the critical time}{Critical time}\label{sec:signal}
+Take $t=\ts$. Use long intervals only, so $r=0$ and $m_{\mathrm{long}}=m$. In this
+section we first omit the three local terms from the lamp increments,
+leaving the actual phase and cursor unchanged. Use the same truncation
+rule as before and include the final remainder, whose contribution is
+known given $\calF$. We will test positions where these omitted terms
+cannot have contributed on a confinement event.
+
+Set $a_0=\lfloor0.45N\rfloor$. In the class $u=0$, consider the indices
+$i\in\FF$ for which $Wi$ lies outside the image in $\ZZ_N$ of the integer
+interval $[-a_0-K,a_0+K]$. There are $(0.1+o(1))p$ such indices. The
+resonance graph restricted to the fixed class has degree $O_K(1)$,
+since \eqref{eq:res} allows only $O_K(1)$ differences $i'-i$ when
+$|k|=O_K(1)$. A greedy choice gives a deterministic independent set
+$I_p$ of at least $c_K p$ of these indices.
+
+Let $Z_i$ be the pattern angle array for the character with value
+$(1,0,0)$ in frequency coordinates at $Wi$ and zero elsewhere. It has
+one ordinary coefficient $(1,0,0)$ at $(0,i)$ and no constant in
+\eqref{eq:lift}. We use this expansion directly. Its $\nu$-cost is one.
+Let
+\[
+ S_i=\sum_I\wt S_I(Z_i),\qquad
+ M_i=\E[S_i\mid\calF],\qquad A_i=\E[\e^{\ii S_i}\mid\calF],
+\]
+where the sum includes the remainder. We need to control the phases
+of $A_i$ as well as their magnitudes.
+
+\begin{lemma}[Boundary means]\label{lem:boundary}
+Uniformly over $i\in I_p$,
+\begin{equation}\label{eq:boundary}
+ \E M_i^2=O_K\left(\frac{T}{mp^2}+\frac{m^2}{p^2}\right)+o(1)=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First omit the remainder and the truncation. Since
+$\|Z_i\|_\infty=O_K(p^{-1})$, Lemma~\ref{lem:mean} bounds the expected
+square of the conditional mean of each period by $O_K(p^{-2})$
+uniformly over initial states. For two distinct periods conditional
+independence makes the expectation of the product of their conditional
+means equal to the expectation of the product of their actual additive
+variables. No independence of the conditional means is required.
+
+For periods numbered $k<l$, insert an ordered pair of rings at times
+$u$ in period $k$ and $v$ in period $l$. The first contribution is
+bounded by $c_K/p$ and the conditional expected second contribution,
+from the state just after the first ring, is bounded by
+$c_K p^{-1}\e^{-c_K'(v-u)}$ by \eqref{eq:drift}. Integration over these
+two periods gives $O_K(p^{-2}\e^{-c_K'(l-k-1)m})$. Summing over all
+period pairs, including the diagonal bound, gives $O_K(T/(mp^2))$.
+The remainder has second moment $O_K(m^2/p^2)$ by the ring count.
+The truncation changes the sum in $L^2$ by $o(1)$, since the total
+ring count has polynomially bounded fourth moment and the truncation
+event has probability smaller than every inverse power of $p$.
+Conditional expectation is an $L^2$ contraction. This proves
+\eqref{eq:boundary}.
+\end{proof}
+
+\begin{lemma}[Conditional characteristic functions]\label{lem:signal}
+On $\HH$ and the sampling event of Lemma~\ref{lem:skeleton}, uniformly
+in distinct $i,j\in I_p$,
+\begin{equation}\label{eq:signal}
+ A_i=\exp(\ii M_i-B/2+o(1)),\qquad
+ \E[\e^{\ii(S_i-S_j)}\mid\calF]=A_i\overline{A_j}(1+o(1)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:var} with $w=\ell$ for $Z_i$ and $Z_i-Z_j$. For the latter
+the two ordinary coefficients have opposite signs and no resonance.
+Thus \eqref{eq:pair} gives the two conditional variances $B+o(1)$ and
+$2B+o(1)$, respectively. The errors are absolute $o(1)$, since the
+Gram matrix error is $O_K(Bp^{-1/80})$, the first error in
+\eqref{eq:varerr} is $O_K(B/m)$, and the second is
+$O_K(N^{0.95}/p)$ by \eqref{eq:znorm}. The known remainder has variance
+zero.
+
+Each truncated interval contribution in either case has magnitude at
+most $c_K R/p$. For a variable $Y'$ of modulus at most $a=o(1)$,
+Taylor expansion at zero gives
+$\log\E\e^{\ii Y'}=\ii\E Y'-\Var(Y')/2+O(a^3)$, with the logarithm near
+one. The sum of these errors over periods is
+$O_K((T/m)(R/p)^3)=o(1)$. Multiply the characteristic functions of the
+conditionally independent periods and include the deterministic
+remainder. Linearity of the conditional mean and the two variance
+estimates give \eqref{eq:signal}.
+\end{proof}
+
+\topic{The test}
+Put $\mathcal Z=\sum_{i\in I_p}\e^{\ii S_i}$ and
+$\mu=\E[\mathcal Z\mid\calF]$. By Lemma~\ref{lem:boundary} and Markov's
+inequality, $|I_p|^{-1}\sum_i M_i^2=o(1)$ with probability tending to
+one, using a deterministic vanishing tolerance. Since
+$\cos M_i\ge1-M_i^2/2$, on this event and those in Lemma~\ref{lem:signal}
+we have
+\[
+ \Re\mu\ge(1-o(1))|I_p|\e^{-B/2},\qquad
+ \E[|\mathcal Z-\mu|^2\mid\calF]
+       \le |I_p|+o(1)|I_p|^2\e^{-B}.
+\]
+The second estimate follows by expanding the square and using the
+pair estimate in \eqref{eq:signal}. By \eqref{eq:B} the ratio of
+$|I_p|\e^{-B/2}$ to $\sqrt p\,\exp(\sqrt{\log p}/4)$ tends to infinity.
+Conditional Chebyshev followed by averaging yields
+\begin{equation}\label{eq:test}
+ \prob\{\Re\mathcal Z>\sqrt p\,\exp(\sqrt{\log p}/4)\}
+       \ge1-10^{-8}-o(1).
+\end{equation}
+The exceptional probability comes from $\HH^c$. The test itself depends
+only on the first coordinates of the chosen final lamps. Under uniform
+independent lamps its probability is $o(1)$, since their character sum
+has second moment $|I_p|$.
+
+Lift the cursor to the line starting at zero. Its probability of staying
+in $(-a_0,a_0)$ through $T$ is at least
+\[
+ \exp[-2(1-\cos(\pi/(2a_0)))T].
+\]
+Indeed the positive eigenfunction $\cos(\pi x/(2a_0))$ of the killed
+walk is at most one and equals one at zero. On this event the local
+offsets $\rho_0,\rho_1,\rho_2$ cannot reach any selected position.
+Outside the truncation event the actual test then agrees with the one
+in \eqref{eq:test}. Subtract the unconditional failure probability in
+\eqref{eq:test} from the confinement probability. Using $T/N^2\to1$
+proves
+\begin{equation}\label{eq:lower}
+ \liminf_p d_p(\ts\tau_{2,p})\ge
+       \e^{-\pi^2/0.9^2}-10^{-8}>4\cdot10^{-6}.
+\end{equation}
+This reasoning requires no independence between confinement and the
+character sum.
+
+\sect{Completion of the profile bounds}{Conclusion}\label{sec:finish}
+\topic{At each fixed time just to the right}
+Fix $\ts<t\le3\ts/2$ and let $T'=0.98T$. If the lifted range, maximum
+minus minimum, exceeds $0.65N$ by $T'$, every class modulo $W$ has at
+least $0.65p-O(1)$ distinct visited positions. Lemma~\ref{lem:visit}
+bounds the expected number of positions hit by $T'$ but with occupation
+below $2\lev$ by $O_K(\lev)=o(p)$. Indeed $T-T'\ge0.01N^2$ for large $p$.
+By Markov's inequality fewer than $0.04p$ positions fail this test with
+probability $1-o(1)$. This gives \eqref{eq:many} simultaneously in all
+classes outside the small-range event and a set of probability $o(1)$.
+
+A lifted range at most $0.65N$ confines the walk to one of at most
+$100$ intervals of length at most $0.67N+O(1)$ through $T'$. Round the
+minimum down on a grid of mesh $0.01N$, padding the endpoints to make
+the confinement strict. Only minima between $-0.65N$ and zero are
+possible. For the walk killed at the endpoints of an interval of $d$
+edges, the sine expansion bounds survival from any initial point by
+\[
+ 2\sum_{k=1}^{d-1}\exp[-2(1-\cos(\pi k/d))T'] .
+\]
+The factor two bounds each coefficient by the $2/d$ normalization of
+the sine basis. As $\liminf T'/N^2\ge0.98$, the upper limit of the
+small-range probability is at most
+\begin{equation}\label{eq:range}
+ 200\sum_{k\ge1}\exp(-0.98\pi^2 k^2/0.67^2)<10^{-7}.
+\end{equation}
+The bound $2(1-\cos(\pi k/d))\ge4k^2/d^2$ justifies passage to the sum.
+
+Proposition~\ref{prop:after} lets us replace the conditional truncated
+lamp law by uniform lamps independent of the endpoint with total
+variation error at most the failure probability of its path events
+plus $o(1)$. Indeed the endpoint is $\calF$-measurable and the
+joint distance is bounded by the expectation of the conditional lamp
+distance. Truncation costs $o(1)$. The distance of the endpoint
+$(X_T,U_T)$ from uniform is at most the cursor distance plus
+$\frac12\sqrt{N|\UU|}\e^{-c_K T}$ by the phase gap in
+Section~\ref{sec:gap} and $L^2$ contraction. The cursor Fourier series
+bounds the limiting cursor distance by
+$\sum_{k\ge1}\exp(-4\pi^2 k^2)<10^{-15}$ since $\liminf T/N^2\ge1$.
+Combining this with \eqref{eq:range} and $\prob(\HH^c)\le10^{-8}$
+gives \eqref{eq:right}. Since $\bar d\le2d$, taking $t=3\ts/2$
+proves boundedness of $\tau_1/\tau_2$.
+
+\topic{At every positive time}
+Fix any $t>0$. By \eqref{eq:gap}, $T/N^2\to u=t/(4\pi^2)>0$.
+Use the partition with $r=r_0$. With probability bounded below by a
+positive constant, every position has occupation at least $p^{5/6}$
+by Lemma~\ref{lem:visit}. Intersecting with the sampling estimates,
+\eqref{eq:loops} then gives at least $c_K\eta p^{5/6}$ unit intervals
+of the prescribed return type at each $(x,U)$, since
+$N^{0.81}=o(\eta p^{5/6})$. Use the event of these counts alone.
+It is $\calF$-measurable, has probability at least $c_{K,u}>0$ for
+large $p$, and requires no spatial H\"older bound.
+
+On that event the pure translation estimate for the unit intervals
+and \eqref{eq:power} give
+\[
+ \sum_h|\Phi(h)|^2
+ \le \left(1+(p^3-1)\exp(-c_K\eta p^{1/6})\right)^N=1+o(1).
+\]
+Accordingly we may replace the lamps on this event by independent
+uniform lamps with error $o(1)$. The cursor heat kernel at time $T$ is
+at most $c_u/N$ by the same Fourier bound, so each endpoint $(x,U)$
+has probability at most $K_u/(N|\UU|)$ for some $K_u\ge1$ depending
+also on the fixed group $\UU$. Let $r_{x,U}$ be the joint probability
+of the count event and this endpoint. The overlap of the replaced
+subprobability law with stationarity is
+\[
+ \sum_{x,U}\min\left(r_{x,U},\frac1{N|\UU|}\right)
+   \ge K_u^{-1}\sum_{x,U}r_{x,U}\ge c_{K,u}/K_u .
+\]
+Adding the remaining paths cannot decrease this overlap. This proves
+\eqref{eq:all} and completes the proof of Theorem~\ref{thm:main}.
+\hfill$\square$
+
+\topic{Quantitative margins}
+The lower bound in \eqref{eq:lower} exceeds $5.09\cdot10^{-6}$,
+giving the constant $4\cdot10^{-6}$ in \eqref{eq:critical}. The upper
+bound in \eqref{eq:range} is less than $8.79\cdot10^{-8}$. For example,
+bound the series by its first term, including the prefactor $200$,
+divided by $1-\exp(-3\cdot0.98\pi^2/0.67^2)$. Adding the $10^{-8}$ from
+Lemma~\ref{lem:holder} and the cursor error gives less than
+$9.80\cdot10^{-8}$, which yields the constant $10^{-6}$ in
+\eqref{eq:right}.
+
+The same estimates give $\limsup_p\tau_{1,p}/\tau_{2,p}\le\ts$.
+For each fixed $t$ in \eqref{eq:right}, the variation threshold has
+been reached at $t\tau_{2,p}$ for every sufficiently large $p$.
+First take the upper limit in $p$, then let $t$ decrease to $\ts$.
+No uniform error estimate as $t$ approaches $\ts$ is needed.
+
+\topic{Degree}
+Connected simple regular graphs of degree at most two and growing order
+are eventually cycles. For a cycle of size $n$ the Fourier eigenvalue
+ratios are $\sin^2(\pi k/n)/\sin^2(\pi/n)$, which tend to $k^2$ and
+are bounded below by $4k^2/\pi^2$ for $1\le k\le n/2$. At each positive
+relaxation-scaled time, dominated convergence of the Fourier series and
+a Riemann sum give the circle heat-kernel total variation profile, with
+the corresponding spectral convergence. Thus degree three is the
+smallest possible for the obstruction proved here.
+
+\newpage
+\sect{Consequence for compactness}{Compactness}\label{sec:compact}
+\topic{Time continuity} We recall the short argument for right continuity, also in
+\cite[Section 8, p.~11]{FD}. For a reversible L\'evy process on a
+compact group $G$, let $\mu_t$ be its increment law and let $\pi$ be
+Haar probability, with the usual Radon convention. The convolution
+operators $T_t f(x)=\int f(xg)\,\mu_t(\dd g)$ on $L^2(\pi)$ are
+self-adjoint contractions. They are positive semidefinite because
+$T_t=T_{t/2}^2$. They decrease in operator order since
+$T_t-T_{t+h}=T_{t/2}(I-T_h)T_{t/2}\ge0$. Uniqueness of positive roots
+gives $T_q=T_1^q$ for positive rationals $q$. Squeezing between rational
+times and using uniform continuity in the exponent of $\lambda^t$ on
+$0\le\lambda\le1$ near each $t>0$ gives $T_t=T_1^t$ and norm continuity
+there. For a continuous test function $f$, averages of $T_t f$ on small
+identity neighborhoods approximate $\int f\,\dd\mu_t$ uniformly in
+$t$. This proves weak continuity at positive times without needing a
+continuity assumption at zero. Total variation against $\pi$ is lower
+semicontinuous by continuous test functions and nonincreasing under
+convolution, hence right-continuous.
+
+Condition (iv) of Conjecture 13.10 in \cite{AF} would give convergence
+to one below some $t_0\ge0$ and to a compact profile at every fixed
+$t>t_0$ along a subsequence. Equation \eqref{eq:all} forces $t_0=0$.
+Equations \eqref{eq:critical} and \eqref{eq:right} violate right continuity
+at $\ts$. This uses pointwise convergence at $\ts$ and at a sequence
+of times decreasing to it. The separate smooth example in
+the companion paper \emph{A smooth counterexample} treats convergence only at continuity points without a degree bound.
+
+\topic{The test formula for Borel laws}
+The same argument applies on a nonmetrizable compact group even if one
+allows arbitrary Borel increment laws. Integration identities for
+continuous functions on the product group follow by uniform approximation
+by finite sums of products of continuous functions of one variable.
+Furthermore, regularity of Haar probability alone suffices for the formula
+\[
+ \|\mu-\pi\|_{\tv}
+ =\sup_{f\in C(G),\,0\le f\le1}
+   \left(\int f\,\dd\pi-\int f\,\dd\mu\right)
+\]
+for any Borel probability $\mu$ on $G$. To see this, take a Borel set
+$B$ of positive Haar measure and a compact $F\subset B$ of positive
+Haar measure arbitrarily close to $\pi(B)$. Let $S=\supp(\pi|_F)$, so
+$S\subset F$ is compact and $\pi(S)=\pi(F)$. The pseudometric
+$d_F(x,y)=\pi(x^{-1}F\mathbin{\triangle}y^{-1}F)$ is continuous by
+continuity of translations in $L^1(\pi)$, which follows by approximation
+by continuous functions. If $s\in S$ and $d_F(x,s)=0$, then $xs^{-1}$
+preserves $F$ modulo null sets and therefore preserves the support $S$.
+Thus $x\in S$. By compactness $S$ is exactly the zero set of the
+continuous function $\min_{s\in S}d_F(x,s)$. Approximating $\ind_S$
+from above by continuous functions decreasing to it proves that the
+displayed supremum is at least $\pi(F)-\mu(B)$. Taking the supremum over
+$F$ and $B$ gives equality.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{AF}
+D. Aldous and J. A. Fill.
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, 2002, recompiled 2014.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch4.S3.html}{Section 4.3}
+and \href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch13.S2.html}{Section 13.2.10,
+Conjecture 13.10}.
+
+\bibitem{FD}
+\emph{A fixed-degree counterexample to the Aldous--Fill compactness
+conjecture}. Companion research manuscript, 26 December 2026,
+\emph{fixed-degree.tex}. Sections 2--3, 5 and 8 give the local
+frequency, character, occupation and continuity arguments also used here.
+\end{thebibliography}
+\endgroup
+\end{document}
