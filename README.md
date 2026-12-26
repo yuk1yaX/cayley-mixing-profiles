@@ -52,13 +52,13 @@ The paper also constructs a finite collection at each stage with one common spec
 
 [Page 2 of the original paper](paper.pdf#page=2) uses one bit, a hypercube and a clock that resets the whole system to uniform. It gives the pointwise limit
 
-$$
+```math
 D(t)=
 \begin{cases}
-e^{-t}, & 0<t\le 1,\\
-e^{-t}/2, & t>1.
+e^{-t}, & 0\lt t\le 1,\\
+e^{-t}/2, & t\gt 1.
 \end{cases}
-$$
+```
 
 The value at time one is twice the right limit. Every reversible compact-group profile is right-continuous at positive times.
 

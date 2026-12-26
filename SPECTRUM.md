@@ -19,13 +19,13 @@ Each limit is below one at every positive time. This requires superlogarithmic d
 
 For $1/200\le c\le1/100$, let
 
-$$
+```math
 q_c(t)=
 \begin{cases}
-\exp(-ct/(1-t)), & 0<t<1,\\
-0, & t\ge1 .
+\exp(-ct/(1-t)), & 0\lt t\lt 1,\\
+0, & t\ge 1.
 \end{cases}
-$$
+```
 
 Also put $q_\ast(t)=0$ for $t>0$. In the common families of [Corollary 5 and §6](universality.pdf#page=8), run the selected walk at rate $n$ instead of one. For each finite $c$ the total variation and separation distances tend to $q_c(t)$ for every fixed $t>0$. Indeed $q_c(t)^{1/t}$ is nonincreasing and $q_c(2t)\le q_c(t)^2$, so use the macroscopic construction with $P=Q=q_c$. For the choice $\ast$ use the fast member with targets $\Pr(N<2)$ and $\Pr(N<3)$ for a Poisson clock $N$ of mean $nt$.
 
@@ -37,9 +37,9 @@ Here and below, one can make the fast approximation uniform in the finite parame
 
 Fix a choice, a positive time $t$, and write $q=q_c(t)$ or $q=q_\ast(t)$. Let $\rho_n$ be the fast law and $\pi_n$ its uniform probability. Write $d_n,s_n$ for its two distances. By the definition of separation,
 
-$$
+```math
 \rho_n=(1-s_n)\pi_n+s_n\nu_n
-$$
+```
 
 for a probability $\nu_n$, chosen arbitrarily if $s_n=0$. When $q>0$ we have $d_n/s_n\to1$. Since this ratio equals the total variation distance of $\nu_n$ to $\pi_n$, there is a set $E_n$ with $\pi_n(E_n)+\nu_n(E_n^c)\to0$.
 
@@ -51,15 +51,15 @@ The error is uniformly at most $\sqrt{s_n-d_n}$. Indeed, if $s_n>0$, take a maxi
 
 Take the slow bits of [§4 of the smooth paper](continuity.pdf#page=4) through level $n$. With independent fair signs as the reference measure, their density is
 
-$$
+```math
 P_{n,t}=(1+X_0e^{-t})\prod_{j=1}^n\prod_{\ell=1}^{j^2}(1+X_{j\ell}e^{-(6+j)t}).
-$$
+```
 
 It converges uniformly in the signs to a strictly positive density $P_t$ at each fixed $t>0$. By Step 2 the distance of the product tends to
 
-$$
+```math
 D_c(t)=1-\mathbb E\min\{1,(1-q_c(t))P_t\}
-$$
+```
 
 with the same formula for $\ast$. The latter is precisely the distance of the infinite slow product, which is a symmetric Lévy process. All the limits are below one at positive times, forcing any exceptional threshold to be zero. The smooth-density argument of [§5](continuity.pdf#page=6) applies to every finite $c$ and to $\ast$. It uses only the smoothness of $q$ at positive times and the positivity of $1-q$ there. In particular every limit is $e^{-t}/2$ for $t\ge1$.
 
@@ -85,9 +85,9 @@ For a connected simple Cayley graph of degree $d$ on $\mathbb F_2^m$, every nonc
 
 At any fixed $0<t<2\delta$ in relaxation units, the mean number of steps is at most $td/2$. With probability tending to one there are at most $\delta d$ steps, because $d\ge m\to\infty$. In a group of exponent two the resulting position is a sum of at most $\delta d$ distinct generators. All such subset sums together occupy at most
 
-$
+```math
 \sum_{j\le\delta d}\binom dj \le 2^{dH_2(\delta)}=o(2^m)
-$
+```
 
 points. The inequality follows by weighting the sum by $\delta^j(1-\delta)^{d-j}$ and bounding that weight below by $2^{-dH_2(\delta)}$. Hence the distance tends to one on this subsequence. This contradicts a limit below one for every $t>0$, proving the degree requirement. It is specific to this property on binary groups. The [cubic example](cubic.pdf) uses different groups.
 
@@ -95,9 +95,9 @@ points. The inequality follows by weighting the sum by $\delta^j(1-\delta)^{d-j}
 
 **Mass above a density threshold.** Fix a positive time $t$ and let $f_{n,t}$ be the full finite density with respect to uniform probability $U_n$, in relaxation units. Write $q=q_c(t)$ or $q=q_\ast(t)$. For any fixed $K$ larger than the uniform bound on the slow densities at $t$,
 
-$
-\lim_n \int (f_{n,t}-K)_+\,dU_n=q .
-$
+```math
+\lim_n \int (f_{n,t}-K)_+\,dU_n=q.
+```
 
 Before lifting, the uniform part in Step 2 has density at most $K$, and the remaining mass is $s_n$. For $q>0$, testing on the exceptional set $E_n$ times the slow group gives the lower bound $s_n\nu_n(E_n)-K\pi_n(E_n)\to q$. For $q=0$ the upper bound suffices. The integral is the supremum over events $A$ of the probability of $A$ minus $K U_n(A)$. It consequently changes by at most the total variation error when replacing auxiliary coordinates by uniform ones. Thus uniform integrability at each positive time holds on the compact branch and fails at every $0<t<1$ on the other branches. Compare [Theorem 5 of the original paper](paper.pdf#page=9).
 
