@@ -1,0 +1,771 @@
+% Compile with tectonic paper.tex or two passes of XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183645}
+\definecolor{accent}{HTML}{854210}
+\definecolor{muted}{HTML}{4F6275}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Cospectral Cayley walks and the Aldous-Fill compactness conjecture},
+ pdfsubject={Pointwise total variation profiles on the relaxation scale}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}CAYLEY MIXING PROFILES}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Research draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\sect}[2]{\section[#1]{\color{ink}#1}\markboth{#2}{}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\dist}[2]{\left\|#1-#2\right\|_{\tv}}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\linespread{1.038}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\bfseries\color{accent} PROBABILITY \enspace / \enspace RESEARCH DRAFT}
+\hfill{\sffamily\small\color{muted}26 December 2026}\par
+\vspace{4mm}
+{\noindent\LARGE\bfseries\color{ink}Cospectral Cayley walks and the\\[3pt]
+Aldous--Fill compactness conjecture\par}
+\vspace{3mm}
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We disprove the pointwise compactness assertion in Aldous and Fill's
+Conjecture 13.10. A reset and a hypercube give a short counterexample.
+More generally, a reversible process on a compact abelian group can have
+total variation jumps at precisely any prescribed countable set of positive
+times. We approximate it by simple walks on finite Cayley graphs whose
+pointwise limits can independently select any value between the two sides
+of every jump. All choices have identical spectra at each finite stage,
+and their low eigenvalues converge to those of the compact process.
+A further construction gives smooth limiting profiles that differ at every
+positive time despite exact cospectrality. We prove a positive compactness
+theorem for finite abelian walks under uniform integrability of their
+transition densities.
+\par\endgroup
+\sect{The question}{The question}
+For an irreducible reversible continuous-time convolution walk on a finite group let $P_t$ be its
+transition kernel and $\pi$ uniform probability. Set
+\[
+ d(t)=\max_x\dist{P_t(x,\cdot)}{\pi},\qquad
+ \bar d(t)=\max_{x,y}\dist{P_t(x,\cdot)}{P_t(y,\cdot)} ,
+\]
+where total variation is the supremum over events. Write $\tau_1$ for
+the first time $\bar d\le \e^{-1}$ and $\tau_2$ for the reciprocal of the
+smallest positive eigenvalue of the negative generator \cite[\S\S2.4, 4.3--4.4]{AF}.
+We have $d\le\bar d\le2d$. By translation invariance $d$ can be evaluated
+from the identity, also our convention for the compact Haar profile.
+A simple walk will always mean the continuous-time
+rate-one walk choosing a uniform neighbor.
+
+Aldous and Fill \cite[\S13.2.10, Conjecture 13.10]{AF} ask whether every
+sequence of reversible L\'evy processes on finite groups of growing order
+with $\tau_1/\tau_2$ bounded admits a subsequence, a threshold $t_0\ge0$
+and a reversible compact-group L\'evy profile $\widetilde d$ with
+\begin{equation}\label{af}
+ \lim_m d_m(t\tau_{2,m})=
+ \begin{cases}1,&0<t<t_0,\\
+ \widetilde d(t),&t>t_0.\end{cases}
+\end{equation}
+We write only the necessary profile condition, with no demand at $t_0$.
+It fails even for simple walks on elementary abelian $2$-groups.
+
+\topic{Reading guide}
+Section 2 proves the basic obstruction. Sections 3--7 build the cospectral
+examples. Section 8 gives a sufficient condition for compactness.
+Section 9 discusses the original wording, related results and limitations.
+An independent companion paper treats a single fixed degree on metabelian
+groups, without the cospectrality requirement.
+
+\par\medskip\noindent{\footnotesize\color{muted}AI-generated manuscript, not peer reviewed.
+No historical priority is claimed. The proofs are analytic and combinatorial.
+The accompanying programs check finite instances.}
+
+
+\newpage
+\sect{A counterexample with a single discontinuity}{The basic obstruction}
+\begin{lemma}\label{right}
+Let $(\mu_t)_{t>0}$ be a symmetric convolution semigroup of Radon
+probabilities on a compact group with Haar probability $\pi$.
+Then $t\mapsto\dist{\mu_t}{\pi}$ is right-continuous at every $t>0$.
+\end{lemma}
+\begin{proof}
+For a stochastically continuous process, weak continuity is immediate.
+It also holds at positive times without assuming continuity at zero.
+Indeed $T_t f(x)=\int f(xg)\,\mu_t(\dd g)$ are commuting self-adjoint
+contractions on $L^2(\pi)$. Each is positive semidefinite since
+$T_t=T_{t/2}^2$. By uniqueness of positive roots $T_q=T_1^q$ for
+positive rational $q$. Moreover
+$T_t-T_{t+h}=T_{t/2}(I-T_h)T_{t/2}\ge0$.
+Squeezing between rational times gives $T_t=T_1^t$ for $t>0$, as the
+powers $\lambda^q$ converge uniformly to $\lambda^t$ on $[0,1]$ as $q\to t$.
+This gives operator norm continuity at positive times.
+
+For $f$ continuous, averaging $T_t f$ over a sufficiently small open
+neighborhood of the identity approximates $\int f\dd\mu_t$ uniformly in
+$t$, by uniform continuity. The averages are continuous in $t$ since the
+neighborhood has positive Haar measure. Thus $\mu_t$ varies weakly
+continuously. Total variation is lower semicontinuous under weak convergence
+by its dual description using continuous functions. It is nonincreasing
+here because convolution preserves Haar probability and contracts variation.
+The two properties imply right continuity.
+\end{proof}
+
+\begin{theorem}\label{simple}
+The assertion \eqref{af} fails even with $\tau_1=\tau_2=1$.
+\end{theorem}
+\begin{proof}
+On $\FF\times\FF^m$, $m\ge3$, add an independent uniform group element
+at rate one. Independently, flip each of the last $m$ bits at rate
+$c_m=(\log m-\sqrt{\log m})/4$. Such a uniform increment is called a reset.
+The generator of the reset is $-I$ on mean-zero functions, and the first bit
+is unchanged by the flips. Hence the gap is one. The two possible first-bit
+starts give $\bar d_m(t)\ge\e^{-t}$ and coupling to the same new uniform
+position at the first reset gives equality.
+
+Conditional on no reset by $t$, the first bit is fixed at zero and the other
+bits, written as signs, are independent with mean $u=\e^{-2c_m t}$.
+Let $Q$ be their law and $U_m$ uniform. Then
+$d_m(t)=\e^{-t}\dist{\delta_0\otimes Q}{U_1\otimes U_m}$.
+For $0<t\le1$, $mu^2=\exp((1-t)\log m+t\sqrt{\log m})\to\infty$.
+By Chebyshev's inequality the sum of the signs exceeds $mu/2$ with
+probability tending to one under $Q$ and to zero under $U_m$.
+For $t>1$, $mu^2\to0$ and $\chi^2(Q\Vert U_m)=(1+u^2)^m-1\to0$
+by the product formula, so total variation tends to zero between those two laws.
+Thus
+\begin{equation}\label{basic}
+ \lim_m d_m(t)=
+ \begin{cases}\e^{-t},&0<t\le1,\\ \e^{-t}/2,&t>1.\end{cases}
+\end{equation}
+Every subsequence has this limit. It is below one at all positive times,
+forcing $t_0=0$. The value at one violates Lemma~\ref{right}.
+\end{proof}
+
+
+\newpage
+\sect{Prescribing jumps on a compact group}{Prescribed jumps}
+\begin{theorem}\label{jump}
+Let $J\subset(0,\infty)$ be any nonempty finite or countably infinite set.
+There is a symmetric L\'evy process on a compact metrizable abelian group
+$G$ with gap one, compact resolvent and profile $d$ such that $0<d(t)<1$
+for $t>0$, $d(t)\to0$ at infinity, and the discontinuity set of $d$ is $J$.
+
+For every choice of $D(t)\in[d(t),d(t-)]$ at all $t>0$ there is a sequence
+of connected simple Cayley graphs on finite elementary abelian $2$-groups
+such that
+\[
+ \tau_{1,m}/\tau_{2,m}\le3,\qquad d_m(t\tau_{2,m})\longrightarrow D(t)
+ \quad\text{for every }t>0.
+\]
+At each $m$, all choices use the same group and degree and are cospectral,
+including multiplicities. Each fixed eigenvalue in increasing order of the
+negative generator, multiplied by $\tau_{2,m}$, tends to the corresponding
+eigenvalue on $G$.
+\end{theorem}
+
+Consequently one sequence realizes $d$ itself and satisfies the full spectral
+and profile conditions. Selecting a larger value even once violates
+\eqref{af} on every subsequence. Indeed $D(t)\le d(t-)\le d(t/2)<1$,
+and $d(s)\le D(s)\le d(t)$ for $s>t$, so $D(t+)=d(t)$.
+For example, take $J$ to be the positive rationals and choose all left limits.
+
+\topic{The compact process}
+Enumerate $J=\{a_i\}$ without repetitions, starting at $i=1$.
+Use a bit reset at rate one and independent blocks indexed by $i$. Each
+block has state space $G_i=\prod_{j\ge2}\FF^j$, with product Haar law $\pi_i$.
+Reset the whole block at rate $b_i=i+1$, and separately reset coordinate $j$
+at rate
+\[
+ r_{ij}=\log\!\big(j(1+\log j)^2\big)/a_i .
+\]
+All clocks and uniform increments are independent. This defines a process
+on $G=\FF\times\prod_iG_i$. Finite projections have stationary independent
+increments and right-continuous paths with left limits. These properties pass
+to the product, using a summable product metric for the path assertion.
+All increments are symmetric.
+
+Characters depending on finitely many coordinates form an orthonormal basis.
+A character has rate equal to the sum of the slow rate if active, $b_i$
+for every block on which it is nontrivial, and $r_{ij}$ for each nontrivial
+coordinate. This follows by averaging the character at a reset.
+Only finitely many characters have rate below any fixed bound.
+Thus the negative generator has compact resolvent and gap one.
+
+Put $w_i(t)=\e^{-b_i t}$. The law of block $i$ from zero at time $t$ is
+\[
+ \mu_{i,t}=(1-w_i(t))\pi_i+w_i(t)\nu_{i,t},
+\]
+where $\nu_{i,t}$ is the product law without a whole-block reset. Keeping
+the slow bit gives a lower bound, and replacing the blocks by Haar gives
+\begin{equation}\label{bound}
+ \tfrac12\e^{-t}\le d(t)\le\tfrac12\e^{-t}+\sum_i w_i(t).
+\end{equation}
+
+
+\newpage
+\topic{Overlap at a jump}
+For a subprobability $\rho$ and a probability $\pi$ let
+$\ov(\rho,\pi)=\int\min(1,h)\dd\pi$, where $h$ is the density of the
+absolutely continuous part of $\rho$ relative to $\pi$.
+For probability laws this is one minus total variation. A positive measure
+$\eta$ added to $\rho$ increases overlap by at most
+\begin{equation}\label{rare}
+                  \pi(E)+\eta(E^c)
+\end{equation}
+for any measurable $E$, by splitting the integral. We will repeatedly discard
+mass concentrated on events with vanishing Haar probability.
+
+Under $\nu_{i,t}$ the probability that coordinate $j$ has not reset is
+$p_{ij}(t)=\e^{-r_{ij}t}$. The sum over $j$ is infinite for $t<a_i$ and
+finite for $t\ge a_i$, by the integral test. In the first case infinitely
+many coordinates are zero almost surely, whereas under Haar only finitely
+many are zero, since $\sum_{j\ge2}2^{-j}<\infty$. Thus $\nu_{i,t}$ is
+singular. In the second case the set of untouched coordinates is almost
+surely finite, so the law is a countable mixture of absolutely continuous
+laws. Its density $h_{i,t}$ is bounded below by
+$\prod_{j\ge2}(1-p_{ij}(t))>0$. The law is TV-continuous on $[a_i,\infty)$
+since replacing coordinates $j>M$ by Haar costs at most
+$\sum_{j>M}p_{ij}(a_i)\to0$.
+
+The event that all blocks have reset has probability $\prod_i(1-w_i(t))>0$
+for each $t>0$. Together with the full support of the slow bit it shows that
+$d(t)<1$. For finitely many blocks the absolutely continuous density is
+the product of the individual absolutely continuous densities, so its
+overlap varies continuously except possibly at their thresholds. Dropping
+blocks $i>I$ changes the distance by at most $\sum_{i>I}w_i(t)$, locally
+uniformly on $(0,\infty)$. Thus there are no other jumps.
+
+Fix $t=a_i$, write $w=w_i(t)$ and let $\rho$ be the probability law of all
+other components at that time, including the bit. Define
+\begin{equation}\label{interpolate}
+ B_i(\theta)=1-\ov\big(\rho\otimes[(1-w)\pi_i+\theta w\nu_{i,t}],\pi\big),
+ \qquad 0\le\theta\le1 ,
+\end{equation}
+with $\pi$ the Haar law of $G$ in the same coordinate order.
+Then $B_i(1)=d(t)$ and $B_i(0)=d(t-)$.
+For the latter identity, first keep finitely many blocks including $i$.
+Immediately below $t$ the unreset law of block $i$ is singular, and every
+other block's absolutely continuous density varies continuously in $L^1$
+at $t$. Now use the locally uniform tail bound.
+
+The map in \eqref{interpolate} is continuous and nonincreasing.
+If $H$ denotes the absolutely continuous density of $\rho$, then $H>0$
+almost everywhere and $(1-w)H<1$ on a set of positive Haar measure,
+since $\int H\le1$. The strict positivity of $h_{i,t}$ therefore gives
+$B_i(1)<B_i(0)$. This proves the first part of Theorem~\ref{jump}. For a
+specified $D$ choose $\theta_i$ with $B_i(\theta_i)=D(a_i)$ independently
+at every listed time.
+
+
+\newpage
+\sect{Moving spectral mass without moving eigenvalues}{A cospectral pair}
+Fix $m\ge1$, let $L=4^m$, and let $Q$ be a power of two greater than $L$. Take $L$ copies of an elementary abelian group of order $Q$
+and write $V$ for their product. Identify the dual with $V$ by the usual
+binary dot product. Choose either of two sets $S$ of nontrivial characters:
+\begin{itemize}
+ \item Type A. Take $U\setminus W$, where $W\subset U$ are subspaces
+ of the dual of sizes $L$ and $LQ$.
+ \item Type B. Take the union of the $L$ coordinate subspaces with the
+ trivial character removed.
+\end{itemize}
+Both have size $L(Q-1)$. Assign rates $\alpha=Lc$ on $S$ and
+$\beta=(L+1)c$ on the other nontrivial characters, with $c>0$. The trivial
+character has rate zero. Write $Z_S(v)=\sum_{\chi\in S}\chi(v)$.
+By summing characters of subspaces we find
+\begin{align*}
+ Z_A(v)&=LQ\,\ind_{U^\perp}(v)-L\,\ind_{W^\perp}(v),\\
+ Z_B(v)&=Q\sum_{\ell=1}^L\ind_{\{v_\ell=0\}}-L .
+\end{align*}
+Thus $Z_S\ge-L$. Fourier inversion of the generator gives nonnegative
+jump rates
+\[
+ q_S(v)=\frac{\beta+(\beta-\alpha)Z_S(v)}{|V|}
+ \ \ge\ \frac{c}{|V|}\qquad(v\ne0).
+\]
+These walks are irreducible and have identical spectra. At time $t$ let
+$x=\e^{-\alpha t}$ and $y=\e^{-\beta t}$. The density relative to Haar is
+\begin{equation}\label{density}
+ 1-y+(x-y)Z_S(v)+y|V|\ind_{\{0\}}(v).
+\end{equation}
+
+\topic{Type A is close to uniform}
+The two terms of $Z_A$ are each probability densities before subtraction.
+The triangle inequality in \eqref{density} yields $d_A(t)\le x$.
+There is also a rare event of probability at least $x(1-1/Q)$ under A,
+namely $U^\perp$, of Haar probability $1/(LQ)$. Indeed the $Z_A$ term
+integrates there to $(x-y)(1-1/Q)$ after multiplication by $x-y$,
+and the atom contributes $y$.
+
+\topic{Type B puts more mass on rare events}
+The density in \eqref{density} has constant part
+\begin{equation}\label{C}
+ C(t)=1-Lx+(L-1)y .
+\end{equation}
+The rest is nonnegative and supported on
+$E_B=\{v:v_\ell=0\text{ for some }\ell\}$, of Haar probability at most $L/Q$.
+Here $0\le C(t)\le1$ since it is the density outside $E_B$ and $1-C(t)=x+(L-1)(x-y)\in[x,Lx]$.
+For $l$ independent B copies, the uniform component has mass $C(t)^l$.
+All remaining mass lies on a set of Haar probability at most $lL/Q$.
+
+\topic{A small unweighted illustration}
+Separate from the asymptotic construction, on $\FF^5$ identify integers
+with their five binary digits. Take the five unit vectors and $3$ as
+generators. Append $12,21$ for the first graph or $5,30$ for the second.
+For either set $S$ let $k(u)$ count $s\in S$ with $u\cdot s=1$ modulo two.
+At rate one per edge the eigenvalues are $2k(u)$. For $k=0,\ldots,6$
+both multiplicity lists are $(1,0,3,8,7,8,5)$, with no other values.
+At time $(\log 2)/2$, Walsh inversion gives
+\[
+ d=\frac1{4096}\sum_{z\in\FF^5}
+ \left|\sum_{u\ne0}(-1)^{u\cdot z}2^{6-k(u)}\right|
+ =\frac{860}{4096}\quad\text{or}\quad\frac{870}{4096},
+\]
+respectively. This is time $2\log 2$ on the relaxation scale.
+
+
+\newpage
+\sect{Finite walks with independently chosen jump values}{Finite approximations}
+For each $m\ge2$ keep the slow bit, blocks $i\le m$ from the enumeration and
+coordinates $2\le j\le m$ in those blocks. Round each retained $r_{ij}$
+up to a multiple of $L^{-2}$. To every retained block $i$ add
+\[
+            N=2^{L-m}\quad\text{copies of }V,\qquad Q=2^{2L}.
+\]
+These copies evolve independently of one another and the old coordinates,
+except that the whole-block reset of rate $b_i$ also resets all the copies.
+Use the walks of Section 4 with
+$c=c_{i,m}=L^{-2}\lceil L^2\log(2)/a_i\rceil$.
+All jump rates are rational.
+
+At $t=a_i$ for fixed $i$ we have
+\[
+ x\sim 2^{-L},\quad y/x\longrightarrow\tfrac12,\quad
+ Nx\to0,\quad N(1-C(t))\sim \tfrac12\sqrt L,\quad NL/Q\to0.
+\]
+The rounding changes $\alpha a_i$ by at most $a_i/L$.
+Since $C(a_i)\to1$ and $C(a_i)^N\to0$, we may choose an integer
+$0\le l_{i,m}\le N$ with $C(a_i)^{l_{i,m}}\to\theta_i$.
+For example, take the largest $l$ with $C(a_i)^l\ge\theta_i$.
+Use $l_{i,m}$ copies of B and the rest of A. This choice leaves the spectrum
+unchanged. For any fixed $t>a_i$, $NLx\to0$.
+
+\topic{Convergence of the profiles}
+Fix $t>0$, and first retain just a fixed finite number of blocks.
+For each of them the whole-block reset part is uniform. In the absence of
+this reset there are three cases.
+\begin{itemize}
+ \item If $t<a_i$, the retained original coordinates already concentrate on
+ sets of vanishing Haar measure. Indeed their number of zero coordinates has
+ divergent mean since $\sum_{j=2}^m p_{ij}(t)\to\infty$, with variance at
+ most the mean. Under Haar its mean is bounded. Rounding costs at most
+ $mt/L^2$ in total variation by adding clocks.
+ \item If $t>a_i$, the new coordinates are within $NLx$ of uniform by
+ Section 4. The original coordinates, extended by independent Haar tails,
+ converge in total variation to $\nu_{i,t}$ by the summable tail argument
+ of Section 3 and the same rounding bound.
+ \item If $t=a_i$, the original coordinates converge as in the previous case.
+ The A copies cost at most $Nx$ to replace by Haar. For the B copies, keep
+ the uniform component of mass $C(t)^{l_{i,m}}$. The remainder is concentrated
+ on a set of Haar probability at most $NL/Q$.
+\end{itemize}
+Expand the finite product. Terms with any discarded component together cost
+$o(1)$ in overlap by \eqref{rare}, taking the union of the finitely many rare
+events. The retained terms converge in variation after adjoining uniform
+coordinates. Their common extra Haar factors do not affect overlap.
+
+
+\newpage
+This gives the finite-block versions of $d(t)$ and \eqref{interpolate}.
+If $t=a_i$ take the cutoff beyond $i$. In both the finite walks and the
+compact model, omitting blocks after $I$ changes the comparison by at most
+$\sum_{i>I}w_i(t)$. Letting $I\to\infty$ proves the claimed pointwise limit.
+
+\topic{Spectrum}
+The slow bit gives gap one. Within each other block the rate of any nontrivial
+character is $b_i$ plus its component rates. Multiplicities are independent
+of the choices of type, and all new nonzero component rates diverge for
+fixed $i$. Below any bound, only finitely many blocks and original
+coordinates can contribute, since we rounded upwards. Thus below any fixed
+bound outside the limiting spectrum, the rate list eventually consists
+exactly of the corresponding compact rates with vanishing rounding errors.
+This proves convergence at each fixed index. On any fixed set of original
+coordinates the projected walks even converge in finite-dimensional laws,
+by coupling the additional clocks. It remains to remove the weights.
+
+\sect{An unweighted lift preserving the spectrum comparison}{Removing weights}
+Let $B$ be a nontrivial finite elementary abelian $2$-group with rational symmetric jump
+rates and a connected walk. Write its nonzero increments as a list
+$g_1,\ldots,g_R$ at a common rate $1/D$, allowing repetitions. For any
+finite cospectral family on $B$, take a common denominator $D$. The length
+$R$ is then the same for every list, since the trace of the negative generator
+is $|B|R/D$. Multiplying $R,D$ by a common integer as needed, make
+$2^R/D$ arbitrarily large.
+
+On $B\times H$, $H=\FF^R$, with standard basis $e_j$, use the generating set
+\begin{equation}\label{lift}
+ \{(0,h):h\in H\setminus\{0\}\}
+ \ \cup\ \{(g_j,e_j):1\le j\le R\}.
+\end{equation}
+All generators are distinct nonzero involutions and generate the group.
+Give each rate $1/D$. The projection is the given walk. For characters
+$\chi,\eta$ of $B,H$ the rates are
+\begin{equation}\label{rates}
+ \frac{2^R}{D}\ind_{\{\eta\ne1\}}+
+ \frac1D\sum_{j=1}^R\big(1-\chi(g_j)\eta(e_j)\big).
+\end{equation}
+For fixed $\chi$ and all $\eta$, the second term takes values $2k/D$ with
+multiplicities $\binom Rk$, since all sign patterns occur.
+Over all $\chi$ remove the multiset for $\eta=1$, exactly the given
+spectrum. Shift the remaining multiset by $2^R/D$ and put back the removed
+spectrum. Hence the lifted graphs are cospectral.
+
+The first set in \eqref{lift} resets $H$ at rate $2^R/D$, allowing a null
+increment. After a reset, $H$ is uniform even conditionally on the entire
+projected path. Thus the change in $d(t)$ is between $0$ and $\e^{-2^Rt/D}$.
+For Theorem~\ref{jump} choose $2^R/D\ge m+1$. The gap stays one by
+\eqref{rates}. By \eqref{bound},
+$\bar d_m(3)\le 2(\e^{-3}/2+\sum_{i\ge1}\e^{-3(i+1)}+\e^{-3(m+1)})<\e^{-1}$.
+Dividing the rates by the total rate makes the walk rate one and leaves
+both the normalized spectrum and the relaxation-scale profile unchanged.
+This completes Theorem~\ref{jump}. \hfill$\square$
+
+
+\newpage
+\sect{Smooth limits that differ at every positive time}{Poisson time changes}
+The distinction between cospectral graphs need not be restricted to jump
+values. The following uses a different family.
+
+\begin{theorem}\label{smooth}
+Fix a positive integer $r$. There are families of connected simple Cayley
+graphs of elementary abelian $2$-groups, indexed by $0\le\theta\le1$, with
+the same group, degree and spectrum at each stage and bounded
+$\tau_1/\tau_2$ for fixed $r$, such that, locally uniformly for $t>0$,
+\[
+ d_m^\theta(t\tau_{2,m})\longrightarrow
+ D_\theta(t)=\e^{-t}\left(\sum_{j=0}^{r-1}\frac{t^j}{j!}
+                  +(1-\theta)\frac{t^r}{r!}\right).
+\]
+In particular any two distinct choices give different limits at every $t>0$.
+\end{theorem}
+
+\begin{proof}
+Take only a product of the walks of Section 4, now with
+\[
+ L=4^m,\qquad c=\log 2,\qquad Q=2^{2rL},\qquad N=2^{rL-m}.
+\]
+Use $l$ copies of B and $N-l$ of A, with $C(r)^l\to\theta$.
+This is possible since $x(r)=2^{-rL}$, $y(r)/x(r)=2^{-r}$,
+and $N(1-C(r))\sim(1-2^{-r})\sqrt L$ while $C(r)\to1$.
+
+At integer time $r$ the product law is, up to $o(1)$ in variation, a uniform
+component of mass $C(r)^l$ plus a measure concentrated on a Haar-rare set.
+Indeed $Nx(r)\to0$ and $NL/Q\to0$.
+At every integer $j\ge r+1$ the distance costs at most $NLx(r+1)=o(1)$.
+For $1\le j<r$, take the union of the rare events of Section 4 for all copies.
+Its Haar probability is at most $NL/Q$ and the probability of missing it is at
+most $\exp(-Nx(j)(1-1/Q))\to0$, by independence. At $j=0$ the starting
+point is itself Haar-rare.
+
+Use the time-one law as an increment at each tick of a rate-one Poisson
+clock. These increments have rational weights by \eqref{density}.
+The new process at time $t$ mixes the preceding integer-time laws with
+Poisson weights. By \eqref{rare}, using the union of the rare sets for
+$j\le r$, its overlap with Haar tends to
+$\prob(\mathrm{Pois}(t)>r)+\theta\prob(\mathrm{Pois}(t)=r)$.
+The estimates are uniform in $t$ before rescaling because the upper bound
+for the entire range $j\ge r+1$ is uniform. In particular, at clock time $u$
+the distance before lifting is at most
+\[
+ \prob(\mathrm{Pois}(u)\le r)+NLx(r+1).
+\]
+
+A rate $\lambda$ becomes $1-\e^{-\lambda}$. Hence cospectrality persists
+and the new gap is $\gamma_m=1-2^{-L}\to1$. The null increment may be
+ignored. Apply Section 6 with $2^R/D\ge m+1$ and evaluate at $t/\gamma_m$
+before converting to rate one. The extra error vanishes locally uniformly
+on $t>0$. Since $D_\theta\le D_0\to0$ at infinity and the estimates are
+uniform in the number of B copies, $\bar d\le2d$ gives the asserted bound
+on the ratios, increasing it for finitely many initial stages if needed.
+\end{proof}
+
+
+\newpage
+\sect{A positive criterion for abelian walks}{Uniform integrability}
+We give a sufficient condition in terms of the walk densities at positive
+times. This also distinguishes concentration on rare sets from rapid decay
+of individual Fourier coefficients.
+
+\begin{theorem}\label{ui}
+Let irreducible symmetric continuous-time convolution walks on finite
+abelian groups $B_n$ be rescaled
+to gap one. Write $p_{n,t}$ for the time-$t$ density from zero relative to
+uniform probability $\pi_n$. Suppose that at each $t>0$,
+\begin{equation}\label{UI}
+ \lim_{K\to\infty}\sup_n\int (p_{n,t}-K)_+\dd\pi_n=0 .
+\end{equation}
+There is a subsequence and a symmetric L\'evy process on a compact metrizable
+abelian group of gap one with Haar densities at all positive times such that
+the total variation profiles converge uniformly on $[\delta,\infty)$ for
+every $\delta>0$. All bounded spectral levels converge with multiplicity:
+the ordered rates have limits in $[0,\infty]$, and the finite limits give
+the spectrum of the limiting negative generator. The limiting group may
+be finite.
+\end{theorem}
+
+\begin{proof}
+A character $\chi$ has rate $\lambda_n(\chi)$ defined by
+$\widehat p_{n,t}(\chi)=\e^{-t\lambda_n(\chi)}$.
+First, for every $R$ the number of rates at most $R$ is uniformly bounded.
+Indeed choose $K$ so the error of truncating $p_{n,1}$ at $K$ in $L^1$ is
+less than $\e^{-R}/2$. Each such mode of the truncated function has modulus
+at least $\e^{-R}/2$. Its squared $L^2$ norm is at most $K$, so Parseval
+gives the assertion.
+
+Order characters by rate with arbitrary tie breaking, starting with the
+trivial one, padding the rate lists with infinities. Pass to a subsequence
+with a limit for every rank in the compactified half-line. For each pair
+of ranks with finite limits the rank of the product stays bounded. In fact
+\[
+ \sqrt{\lambda_n(\chi\psi)}
+ \le\sqrt{\lambda_n(\chi)}+\sqrt{\lambda_n(\psi)}
+\]
+by the triangle inequality for the $L^2$ norm of $1-\chi$ against the
+jump rates, whose square is $2\lambda_n(\chi)$.
+Inverses have the same rate. A further diagonal subsequence stabilizes the
+product and inverse ranks of all these characters. The finite-limit ranks
+therefore form a countable discrete abelian group $\Gamma$, with limiting
+rates $\lambda$ and only finitely many in any bounded interval.
+
+Put $G=\widehat\Gamma$. On $G$ the multipliers $\e^{-t\lambda}$ define
+a symmetric convolution semigroup of probabilities. Indeed each finite
+positive-definiteness test passes to the limit, so use Bochner's theorem
+on $\Gamma$. The semigroup is weakly continuous, including at zero, by
+uniform density of trigonometric polynomials. It gives a L\'evy process
+by the independent-increment construction. Its character basis yields
+the claimed spectral statement. For right-continuous paths with left limits,
+regularize the martingales $\e^{t\lambda(\chi)}\chi(X_t)$ simultaneously
+for the countably many characters. They are bounded on finite intervals.
+Rational-time right limits of the character values lie in the closed
+subgroup $G\subseteq\T^\Gamma$, and stochastic continuity gives a modification.
+
+
+\newpage
+\topic{Comparing norms on different groups}
+For any list of finitely many ranks in $\Gamma$, the corresponding
+character values at a uniform point of $B_n$ converge jointly in law to
+their values at a Haar point of $G$. Indeed the integral of any Laurent
+monomial is an indicator of a relation, eventually constant by the group
+construction. Approximation on a finite torus proves the assertion.
+Thus $L^1$ norms of corresponding finite Fourier sums converge. This
+convergence is uniform for coefficient vectors ranging over a compact set,
+by a finite net and the triangle inequality.
+
+\topic{Approximating in $L^1$}
+Fix $\delta>0$ and $\varepsilon>0$. Take
+$h_n=\min(p_{n,\delta/2},K)$ with $L^1$ error below $\varepsilon/2$.
+For $t\ge\delta$ convolve $h_n$ with the time-$(t-\delta/2)$ law.
+By contraction the error stays below $\varepsilon/2$. Delete modes of
+rate greater than $R$, where $R$ avoids the limiting rates and
+$\sqrt K\e^{-R\delta/2}<\varepsilon/2$. This step costs at most
+$\sqrt K\e^{-R\delta/2}$ in $L^2$, hence also in $L^1$, by Parseval.
+The remaining polynomial $P_{n,t}$ satisfies
+\begin{equation}\label{approx}
+ \sup_{t\ge\delta}\|P_{n,t}-p_{n,t}\|_{L^1(\pi_n)}\le\varepsilon .
+\end{equation}
+
+Choose these approximations for $\delta=1/j,\varepsilon=1/l$,
+$j,l\in\N$ positive. On a single further subsequence all the finitely
+many retained coefficients of $h_n$ in each approximation converge.
+Indeed they are bounded by one, and the rank sets eventually stabilize.
+The coefficients after convolution converge uniformly on $[\delta,\infty)$,
+since each nonconstant mode has rate at least one and the constant mode
+does not change with time. Denote the corresponding polynomials on $G$
+by $P_t^{j,l}$.
+
+For fixed $j$, the preceding comparison of norms and \eqref{approx} show
+that $P_t^{j,l}$ are Cauchy in $L^1(G)$ uniformly for $t\ge1/j$ as $l\to\infty$.
+More precisely the distance for indices $l,l'$ is at most $1/l+1/l'$.
+At every rank the coefficient of the limit equals $\e^{-t\lambda}$
+because an $L^1$ error controls every Fourier coefficient, including
+the omitted ones. The limit is therefore the density of the semigroup
+already constructed, by uniqueness of Fourier transforms. The limits
+agree on overlaps. Comparing the norms of $P_{n,t}-1$ and $P_t^{j,l}-1$,
+then letting $l\to\infty$, proves uniform convergence of the profiles.
+The limiting profile is continuous at positive times and tends to zero
+at infinity by the same uniform approximation (or by uniform convergence
+from the finite profiles).
+\end{proof}
+
+In particular a uniform bound on the $L^2$ norms at each positive time
+suffices by Cauchy--Schwarz. Condition \eqref{UI} is not necessary for
+pointwise profile convergence. The right-continuous choice of
+Theorem~\ref{jump} already has jumps and hence cannot satisfy it.
+
+
+\newpage
+\sect{Scope and related work}{Scope and related work}
+\topic{Why the specified values matter}
+The right-continuous modification of \eqref{basic} is itself a compact-group
+profile. To see this, use a frozen bit and one copy of the block in Section 3
+with threshold one. Increase all its coordinate rates by the same finite
+constant so that the probabilities of being untouched at time one sum
+to at most $1/2$. Do not apply the block reset. Before time one the
+coordinate law is singular as before. At and after one it dominates half
+of Haar by the union bound. With the frozen bit, the distance is therefore
+one before time one and exactly $1/2$ thereafter, by overlap on the half
+where the bit is zero. Add whole-group resets at rate one to obtain the
+claimed modification. Thus the continuity intuition immediately preceding
+the conjecture fails too, although right continuity always holds.
+
+Theorem~\ref{jump} refutes convergence with the quantifiers in \eqref{af}.
+It does not refute a requirement of convergence only at continuity points
+of the proposed profile. In fact all choices there give the same values
+at those points. Theorem~\ref{smooth} concerns the information lost by the
+spectrum, without asserting that any particular smooth limit is impossible
+on a compact group.
+
+\topic{Original wording}
+A discrete-time precursor appears in the 1996 draft \cite{earlier}.
+The 2001 version \cite{chapter} explicitly allows a threshold, as does
+Conjecture 13.10 in \cite{AF}. In the latter the text says that (iv)
+replaces (ii), although (iii) is the profile clause. We need only (iv),
+which is necessary under either reading. We use a point start for the limit
+process, consistent with the finite definition and the motivating discussion.
+Reading the subscript in (i) as a stationary start would give the zero
+profile and would also be contradicted by \eqref{basic}. We use Radon laws
+on compact Hausdorff groups, in particular covering compact metric groups.
+
+\topic{An earlier route to the basic obstruction}
+Theorem 4 of the December 2026 preprint \cite{requirebuzz} allows prescribed
+values at jumps on a time scale $T_n$ satisfying $\gamma_n T_n\to\infty$,
+where $\gamma_n$ is the gap. Its criterion permits
+$F(t)=\e^{-t}\ind_{\{t\le1\}}$, since $F(t)^{1/t}$ is nonincreasing.
+Speed up those walks by $T_n$ and adjoin an independent bit reset at
+rate one. The product has gap one eventually. At each $t>0$ its limiting
+lower and upper bounds are $F(t)$ and $1-(1-F(t))(1-\e^{-t}/2)$
+by projection and independent couplings. In particular any pointwise
+subsequential limit is below one everywhere, is at least $\e^{-1}$ at one,
+and equals $\e^{-t}/2$ for $t>1$. The ratio bound follows at $t=3$.
+Thus that earlier theorem and a product already imply a disproof.
+Section 2 gives a direct argument without this input.
+
+
+\newpage
+\topic{What is distinguished by the constructions}
+Reset multipliers already occur in PageRank mixing \cite{CQ}.
+Work on cutoff windows \cite{Teyssier} and constructions with prescribed
+profiles \cite{requirebuzz} provide important context. Poisson averaging and the finite-step constructions
+in \cite[Lemma 2 and \S3]{requirebuzz} also yield individual curves of the form in
+Theorem~\ref{smooth}. The comparison here is simultaneous at exactly
+the same finite spectrum. For the binary character calculation see
+also \cite{CG}. The tags in \eqref{lift} preserve cospectrality when
+removing the weights. Theorem~\ref{jump} keeps the compact spectral
+limit fixed and controls all choices of values at its jumps. Theorem~\ref{smooth}
+instead exhibits a difference throughout an interval, indeed for every $t>0$.
+For a fixed-degree counterexample by a different method see the companion
+manuscript in this repository. No fixed-degree assertion is made for the
+cospectral constructions.
+
+Berg \cite[Theorem 4.3 and Remark 4.4]{Berg} constructed product heat
+laws on an infinite torus with a prescribed transition from singularity
+to absolute continuity, including endpoint choices. Section 3 uses
+countably many transitions with resets, resulting in genuine internal jumps
+in total variation. For comparison with a different notion of matching
+geometry, Hermon and Kozma \cite{HK} study sensitivity on Cayley graphs.
+Our examples have identical $L^2$ distances at each finite stage:
+the squared distance of the density from one equals the heat trace at twice
+the time minus one by transitivity and reversibility.
+
+The convergence in Section 8 is in the setting of abelian group walks.
+Aldous's separate question on compactifying reversible chains, and the
+measure-theoretic and topological results in \cite{Towsner,Zhang}, concern
+a different framework. We make no claim to resolve that problem.
+
+\topic{Checks}
+The repository includes exact finite checks of \eqref{density} and
+\eqref{rates} and a demonstration of the transition on the cube.
+The size of the graphs in the asymptotic constructions grows very rapidly.
+None of the proofs requires building those graphs numerically.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{AF}
+D. Aldous and J. A. Fill.
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, 2002, recompiled 2014.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/book.pdf\#page=438}{Pages 438--439},
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch13.S2.html}{\S13.2.10, Conjecture 13.10}.
+
+\bibitem{earlier}
+D. Aldous and J. A. Fill. Infinite graphs.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Chap15.pdf\#page=22}{Draft chapter 15, 6 March 1996},
+\S6.4, Conjecture 12.
+
+\bibitem{chapter}
+D. Aldous and J. A. Fill. Continuous state, infinite state and random environment.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Chap13.pdf\#page=32}{Draft chapter 13, 23 June 2001},
+Conjecture 10.
+
+\bibitem{Berg}
+C. Berg. Potential theory on the infinite dimensional torus.
+\emph{Invent. Math.} \textbf{32} (1976), 49--100.
+\href{https://doi.org/10.1007/BF01389771}{doi:10.1007/BF01389771}.
+
+\bibitem{CG}
+W.-C. Cheung and C. Godsil. Perfect state transfer in cubelike graphs.
+\href{https://arxiv.org/abs/1010.4721}{arXiv:1010.4721}, \S3.
+
+\bibitem{HK}
+J. Hermon and G. Kozma. Sensitivity of mixing times of Cayley graphs.
+\href{https://arxiv.org/abs/2008.07517}{arXiv:2008.07517}.
+
+\bibitem{CQ}
+P. Caputo and M. Quattropani.
+Mixing time of PageRank surfers on sparse random digraphs.
+\href{https://arxiv.org/abs/1905.04993}{arXiv:1905.04993}, Theorem 2.
+
+\bibitem{requirebuzz}
+requirebuzz.
+Cutoff profiles on vertex-transitive graphs.
+\href{https://hexagonmath.org/pdf/2612.06990\#page=5}{Hexagon 2612.06990},
+December 2026, Theorem 4 and Lemma 2.
+
+\bibitem{Teyssier}
+L. Teyssier. Every cutoff profile is possible.
+\href{https://arxiv.org/abs/2509.23069}{arXiv:2509.23069}.
+
+\bibitem{Towsner}
+H. Towsner. Limits of sequences of Markov chains.
+\href{https://arxiv.org/abs/1404.3815}{arXiv:1404.3815}.
+
+\bibitem{Zhang}
+J. Zhang. Topological realization, Ray-Knight compactification, and branch-point
+obstructions for pseudofinite reversible Markov chains.
+\href{https://arxiv.org/abs/2612.34790}{arXiv:2612.34790} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

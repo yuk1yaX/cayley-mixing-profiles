@@ -1,0 +1,671 @@
+% Compile with tectonic paper.tex or two passes of XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183645}
+\definecolor{accent}{HTML}{176557}
+\definecolor{muted}{HTML}{4F6275}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={A fixed-degree counterexample to the Aldous-Fill compactness conjecture},
+ pdfsubject={Lamplighter walks on finite metabelian groups}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}FIXED-DEGREE CAYLEY WALKS}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Research draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\sect}[2]{\section[#1]{\color{ink}#1}\markboth{#2}{}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FF}{\mathbb F_p}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ts}{t_*}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\dist}[2]{\left\|#1-#2\right\|_{\tv}}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\linespread{1.038}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\bfseries\color{accent} PROBABILITY \enspace / \enspace COMPANION PAPER}
+\hfill{\sffamily\small\color{muted}26 December 2026}\par
+\vspace{4mm}
+{\noindent\LARGE\bfseries\color{ink}A fixed-degree counterexample to the\\[3pt]
+Aldous--Fill compactness conjecture\par}
+\vspace{3mm}
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We construct connected unweighted Cayley graphs of finite metabelian groups,
+all of one fixed degree, contradicting Conjecture 13.10 of Aldous and Fill.
+A cursor on a cycle drives both local and simultaneous lamp updates.
+The latter use translates of the quadratic character modulo a prime.
+A bound for the conditional lamp law separates the probability of partial
+coverage from that of nearly full coverage at a deterministic relaxation-scale
+time. This yields incompatible bounds on the value and the right limit of
+any putative compact profile.
+\par\endgroup
+\sect{Statement and strategy}{Statement}
+Use rate-one continuous-time simple random walk. Let $d$ denote total variation
+from uniformity from the identity, equivalently the worst starting point.
+Write $\bar d$ for maximum total variation between two starts,
+$\tau_1=\inf\{t:\bar d(t)\le\e^{-1}\}$ and $\tau_2$ for the reciprocal gap.
+The gap is the first positive eigenvalue of the negative generator.
+
+\begin{theorem}\label{fixed}
+For some fixed integer $D$, there are connected simple $D$-regular Cayley
+graphs on finite metabelian groups of growing order such that $\tau_1/\tau_2$
+stays bounded. With $\ts=4\pi^2$ their profiles satisfy
+\begin{align}
+ \limsup_p d_p(t\tau_{2,p})&<1 &&(t>0),\tag{1a}\label{under}\\
+ \liminf_p d_p(\ts\tau_{2,p})&>4\cdot10^{-6},\tag{1b}\label{at}\\
+ \limsup_p d_p(t\tau_{2,p})&<10^{-6} &&(\ts<t\le3\ts/2).\tag{1c}\label{after}
+\end{align}
+Here $p$ runs through sufficiently large odd primes. All limits in the
+inequalities are at fixed times.
+\end{theorem}
+
+Conjecture 13.10 in \cite{AF} would give a subsequence whose profile tends to
+one before a threshold $t_0\ge0$ and agrees in the limit, at every $t>t_0$,
+with a compact-group L\'evy profile. Equation \eqref{under} forces $t_0=0$.
+Such a profile is right-continuous (Section 8), contradicting
+\eqref{at}--\eqref{after}. We need no assertion that the whole sequence
+converges pointwise.
+
+\topic{Mechanism}
+At the critical time, a small bias in lamps never visited by the cursor
+is detectable. At any fixed time just beyond it, partial coverage already
+suffices to remove the bias. We compare two distinct confinement events for
+the cursor. For the classical link between cover times and lamplighter
+mixing see Peres and Revelle \cite{PR}. Here a single switch can change
+many unvisited lamps. Their conditional Fourier coefficients depend on
+an average of the occupation times over translates of a fixed pattern.
+The construction uses a large fixed degree, with no claim of optimality.
+
+\par\smallskip\noindent{\footnotesize\color{muted}AI-generated research draft.
+Not peer reviewed. The proof is independent of numerical simulations.}
+
+\newpage
+\sect{The group and the switches}{The construction}
+Let $p$ tend to infinity through odd primes. Choose a sufficiently large \emph{fixed}
+integer $C$. The requirements on $C$ are listed in Sections 4 and 5 and use only absolute
+constants. Set
+\[
+ L=\left\lfloor\frac{\log p-\sqrt{\log p}}{8\pi^2 C}\right\rfloor,\quad
+ M=pL,\quad q=\lfloor p^{1/3}\rfloor,\quad
+ s_\ell=\lfloor \ell p/C\rfloor\quad(0\le\ell<C).
+\]
+All claims concern sufficiently large $p$, so $L\to\infty$. Write $R_b f(j)=f(j-b)$ on
+$\mathbb Z_M$. Use the group
+\[
+ \mathcal G_p=\mathbb F_p^{\mathbb Z_M}\rtimes\mathbb Z_M,\qquad
+ (f,b)(g,c)=(f+R_b g,b+c).
+\]
+It is an extension of an abelian group by an abelian group. Write $e_j$ for the vector
+supported at $j$ with value one. Let $\chi$ be the quadratic character of $\mathbb F_p$
+with $\chi(0)=0$. Define $g(Li)=\chi(i)$, and $g(j)=0$ if $L\nmid j$. Take the generators
+\[
+ (0,\pm1),\qquad (\pm q^j e_0,0)\quad(0\le j\le2),\qquad
+ (\pm R_{Ls_\ell}g,0)\quad(0\le\ell<C).
+\]
+The shifts in the last family have different zero positions within the residue class,
+so all generators are distinct and nonidentity. The cursor shifts and $e_0$ generate the
+group. This is a simple undirected Cayley graph of degree $2(C+4)$.
+
+\topic{Clocks and time scale} For calculations give every generator its own independent
+rate-one Poisson clock, with updates by right multiplication. Dividing the rates by $2(C+4)$
+at the end changes neither $d(t\tau_2)$ nor $\tau_1/\tau_2$. If $\lambda_p$ is the gap
+in the per-generator convention, then $\tau_{2,p}=2(C+4)/\lambda_p$ for the rate-one walk.
+Thus we observe the per-generator walk at $T=t/\lambda_p$. Start at the identity. By translation
+invariance this realizes the worst-start distance. Write $X$ for the cursor, which jumps
+by $\pm1$ at rate one in each direction, and
+\[
+ \ell_b(T)=\int_0^T\mathrm{1}_{\{X_v=b\}}\,dv.
+\]
+Conditional on the cursor trajectory the remaining clocks are independent.
+
+\topic{Conditional law} For a lamp frequency $h\in\mathbb F_p^{\mathbb Z_M}$, let $h^{(r)}_i=h_{r+Li}$
+for $0\le r<L$, $i\in\mathbb F_p$. Define the integer matrix $H_{si}=\chi(i-s)$, and let
+$y^{(r)}$ be the centered integer representatives of $Hh^{(r)}$ modulo $p$. Put
+\[
+ v(a)=2\sum_{j=0}^2[1-\cos(2\pi q^j a/p)],\qquad
+ W^{(r)}_s=\sum_{\ell=0}^{C-1}\ell_{r+L(s-s_\ell)}(T).
+\]
+With the convention $A(h)=\E[\exp(2\pi\ii\langle h,f\rangle/p)\mid X]$ for the lamps $f$
+at time $T$, the conditional coefficient is
+\[
+ A(h)=\exp\left(
+  -\sum_b\ell_b(T)v(h_b)
+  -2\sum_{r,s}W^{(r)}_s[1-\cos(2\pi y^{(r)}_s/p)]\right). \tag{2}
+\]
+Indeed a clock at rate one adding a fixed vector and the opposite clock produce the factor
+$\exp[-2u(1-\cos\theta)]$ over time $u$, with $\theta$ the character angle.
+
+\topic{Local suppression} For $a\ne0$ one has $v(a)\ge c p^{-2/3}$ with an absolute $c>0$.
+If the centered representatives of $a,qa,q^2a$ all had modulus below $p/(4q)$, multiplication
+by $q$ between consecutive ones would involve no wrap. The last modulus would be at least
+$q^2>p/(4q)$. The estimate now follows from $1-\cos(2\pi x)\ge8x^2$ for $|x|\le1/2$.
+\newpage
+\sect{Three properties of the switch pattern}{The pattern}
+We need a support bound, a way to count short frequency vectors, and an estimate for weighted
+off-diagonal correlations. All three follow from elementary identities.
+
+\topic{(a) Orthogonality and support} With $J$ the all-ones matrix,
+\[
+ H^{\top}H=HH^{\top}=pI-J,\qquad H\ind=H^{\top}\ind=0.
+\]
+The off-diagonal correlation is $-1$, since $(s-i)/(s-j)$ runs through all entries except
+$1$ as $s$ runs through the field except $j$. If $Hh=0$ over $\mathbb F_p$ and $h\ne0$,
+then $h$ has at least $(p+3)/2$ nonzero entries. Indeed, by Euler's criterion the polynomial
+$\sum_i h_i(i-s)^{(p-1)/2}$ vanishes at every $s$. Its degree is less than $p$, so all
+coefficients vanish. This gives $\sum_i i^k h_i=0$ for $0\le k\le(p-1)/2$. A Vandermonde
+determinant proves the assertion.
+
+\topic{(b) Integer representatives} Let $y$ be the centered representative of any $Hh$
+modulo $p$. There exist $a\in\mathbb Z$ and $u\in\mathbb Z^p$ such that
+\[
+ y=a\ind+Hu,\qquad
+ E:=\|y\|_2^2/p=a^2+\|u-\bar u\ind\|_2^2,\qquad
+ Q:=a^2+\|u\|_2^2\le4E. \tag{3}
+\]
+Here $\bar u=p^{-1}\sum_i u_i$. To see this, $a=\sum_s y_s/p$ is integral. Set $z=H^{\top}y/p$.
+By (a), $Hz=y-a\ind$, $\sum_i z_i=0$, and the $z_i$ have a common fractional part because
+$H^{\top}y$ is constant modulo $p$. Add the same number of modulus at most $1/2$ to
+every $z_i$ to make $u$ integral. Then $|u_i|\le2|z_i|$, as is immediate for $u_i=0$
+and follows from $|z_i|\ge1/2$ otherwise. This proves (3). Use a fixed rule in case of
+a tie. The resulting assignment $y\mapsto(a,u)$ is injective by the first equation.
+
+\topic{(c) Correlations against slowly varying weights} Suppose $w_s$ are uniformly bounded
+and satisfy $|w_s-w_{s'}|\le K(\operatorname{dist}(s,s')/p)^{1/8}$ on the cyclic group.
+For distinct $i,j$,
+\[
+ \left|\sum_s w_s\chi(i-s)\right|
+ +\left|\sum_s w_s\chi(i-s)\chi(j-s)\right|
+ \le O_K(p^{1-1/80}). \tag{4}
+\]
+The constant also depends on the uniform bound. A fourth moment estimate suffices.
+
+Write $e_p(x)=\exp(2\pi i x/p)$. The nonconstant Fourier coefficients of $\chi$ have modulus
+$\sqrt p$ by (a). The corresponding unnormalized Fourier coefficients of $\chi(i-s)\chi(j-s)$
+have modulus $O(p^{3/4})$. For nonzero frequency $k$ one may add $1$ to the product inside
+the sum. The result counts points on $v^2=(s-i)(s-j)$. With $b=(i+j)/2$ and $d=(i-j)/2$,
+put $x=s-b+v$. This parametrizes those points bijectively by $x\ne0$, and $s=b+(x+d^2/x)/2$.
+The Fourier coefficient is therefore a unit modulus multiple of
+\[
+ K(A,B)=\sum_{x\ne0} e_p(Ax+B/x),\qquad A B\ne0.
+\]
+By finite Fourier orthogonality, $\sum_{A,B}|K(A,B)|^4$ is $p^2$ times the number of ordered
+pairs of nonzero pairs with equal sums and equal sums of reciprocals. A nonzero sum fixes
+the product as well, giving at most two matches. Zero sums contribute $(p-1)^2$ matches
+in total. Thus the fourth moment is at most $3p^2(p-1)^2$. Each nonzero-parameter value
+is repeated at least $p-1$ times under $(A,B)\mapsto(cA,B/c)$. This proves the claimed
+bound. The zero-frequency correlations are given in (a).
+
+On an interval the corresponding unweighted sums have modulus $O(p^{3/4}\log p)$ by Fourier
+inversion, since the geometric-series bound gives $\sum_k|\sum_{s\in I}e_p(ks)|=O(p\log
+p)$. Approximate $w$ by constants on $\lfloor p^{1/10}\rfloor$ intervals of comparable
+lengths. The approximation error in each full sum is $O_K(p^{1-1/80})$, and the interval
+contributions total $O_K(p^{1/10+3/4}\log p)$. This proves (4).
+\newpage
+\sect{The relaxation scale}{The spectral gap}
+The gap of the walk in the per-generator time convention is
+\[
+ \lambda_p=\frac{4\pi^2}{M^2}\big(1+O(p^{-1/6})\big). \tag{5}
+\]
+Taking a function of the cursor alone gives the upper bound $2(1-\cos(2\pi/M))\le4\pi^2/M^2$.
+In the subspace of a fixed lamp character $h$, the negative generator on cursor functions
+is $-\Delta+V_h$, where $\Delta f(b)=f(b+1)+f(b-1)-2f(b)$ and
+\[
+ V_h(r+Ls)=v(h_{r+Ls})+
+  2\sum_{\ell}[1-\cos(2\pi y^{(r)}_{s+s_\ell}/p)] .
+\]
+The subspaces are invariant and exhaust the space by finite Fourier expansion.
+
+For $h\ne0$, suppose $f$ has $\sum_b|f_b|^2=M$ and Rayleigh quotient at most $4\pi^2/M^2$. Then
+\[
+ \sum_b |f_{b+1}-f_b|^2+\sum_b V_h(b)|f_b|^2\le4\pi^2/M.
+\]
+In particular $|f_b-f_{b'}|\le2\pi\sqrt{\operatorname{dist}(b,b')/M}$ by Cauchy--Schwarz.
+The norm condition gives a uniform supremum bound. Consequently, by taking $C$ an absolute
+constant large enough, for every $r,s$,
+\[
+ \frac1C\sum_\ell |f_{r+L(s-s_\ell)}|^2\ge\tfrac12 .
+\]
+Indeed these points are within $1/p$ in scaled coordinates of an evenly spaced grid of
+mesh $1/C$. Comparing its average to the full grid average incurs $O(C^{-1/2}+p^{-1/2})$
+by the preceding modulus of continuity.
+
+If any $y^{(r)}\ne0$, the second term of $V_h$ contributes at least $8C\|y^{(r)}\|_2^2/p^2\ge2C/p$,
+by (3) and integrality of $Q$. This exceeds $4\pi^2/M$ for large $p$. Thus all $y^{(r)}=0$.
+By Section 3(a), for some $r$ more than half its $p$ sites have nonzero $h_b$. It follows
+that the maximum cyclic distance between consecutive sites of $\operatorname{supp}(h)$
+is at most $(p+1)L/2$.
+
+On $\operatorname{supp}(h)$ we have $|f_b|^2=O(p^{2/3}/M)$ by the local potential estimate.
+Let $w$ interpolate $f$ linearly between consecutive support sites, so $\|w\|_\infty=O(p^{-1/6})$.
+The function $f-w$ vanishes at the support and has squared norm at least $M(1-O(p^{-1/6}))$.
+Its gradient is orthogonal to that of $w$ by telescoping on each interval. On an interval
+of length $d\ge2$ edges with zero boundary values the first Dirichlet eigenvalue is $2(1-\cos(\pi/d))$,
+by the sine basis. A one-edge interval has no interior and contributes zero to the squared
+norm of $f-w$. Applying this on the intervals of length at most $(p+1)L/2$ proves the
+lower bound in (5). The sector $h=0$ is just the cursor walk, completing the proof of
+(5).
+
+\topic{The critical scale}
+For later use, set $T=t/\lambda_p$ and define
+\begin{equation*}
+ B=\frac{8\pi^2CT}{Mp}
+ =\frac{T}{M^2}\,8\pi^2 C L
+ =\frac{t}{4\pi^2}(\log p-\sqrt{\log p})+O_C(1)
+ \qquad(\ts\le t\le3\ts/2).
+ \tag{6}
+\end{equation*}
+The error from (5) is $O(p^{-1/6}\log p)=o(1)$, and the rounding of $L$
+costs $O_C(1)$. At $t=\ts$ the quantity $B$ is smaller than $\log p$
+by a diverging amount. At each fixed $t>\ts$ in this interval,
+$B/\log p$ tends to a number strictly greater than one. This difference
+will determine whether the lamps keep a detectable bias.
+
+\newpage
+\sect{Occupation times of the cursor}{Local time estimates}
+We use the following estimates solely for the rate-one-in-each-direction walk on the $M$-cycle.
+First, uniformly for $0<T\le2M^2$ and all starting points,
+\[
+ \mathbb E|\ell_b(T)-\ell_{b'}(T)|^4
+       \le c_1 M^2\operatorname{dist}(b,b')^2 . \tag{7}
+\]
+Here and below $c_j$ denotes an absolute positive constant. We include the proof.
+
+\topic{A fourth moment bound} The elementary cycle eigenvalues give $\sup_{x,b}\mathbb
+E_x\ell_b(T)\le c_2 M$. Indeed the constant mode contributes $T/M$ and the remaining terms
+are bounded by
+\[
+ \frac2M\sum_{j=1}^{\lfloor M/2\rfloor}\frac{M^2}{16j^2}
+\]
+using $2(1-\cos(2\pi j/M))\ge16j^2/M^2$. Put $d=\operatorname{dist}(b,b')>0$. Solve $-\Delta
+u=\mathrm{1}_b-\mathrm{1}_{b'}$ by linear interpolation on each complementary arc, with
+$u(b')=0$ and $u(b)=d(M-d)/M$. Its edge differences have modulus at most one, and the
+sum of their squares is at most $d$. The compensated process
+\[
+ Z_t=u(X_t)-u(X_0)-\int_0^t\Delta u(X_v)\,dv
+\]
+is a real martingale. If $a(x)=\sum_{y=x\pm1}(u(y)-u(x))^2$, then $J_T=\int_0^T a(X_v)\,dv$
+satisfies $\sup_x\mathbb E_x J_T\le 2c_2 Md$ and $\mathbb E_x J_T^2\le 2(\sup_y\mathbb
+E_y J_T)^2$, by the Markov property on the ordered time pairs.
+
+Expanding the fourth power across a jump and using the compensating drift for its linear term gives
+\[
+ \mathbb E Z_T^4\le c_3 \mathbb E[(1+\sup_{v\le T}|Z_v|^2)J_T].
+\]
+Indeed the remaining terms for a jump of size $w$ are $6Z^2w^2+4Zw^3+w^4$, bounded by
+$c_3(1+Z^2)w^2$. Cauchy--Schwarz and Doob's fourth moment inequality imply $\mathbb E
+Z_T^4\le c_4(1+(\mathbb E Z_T^4)^{1/2})Md$, whence $\mathbb E Z_T^4=O((Md)^2)$. Since
+$u$ has oscillation at most $d$, (7) follows.
+
+\topic{A spatial modulus} Let $\mathcal L$ be the periodic linear interpolation of $\ell_b(T)/M$
+at $b/M$. Its integral is $T/M^2$. Formula (7) implies
+\[
+ \mathbb E|\mathcal L(x)-\mathcal L(y)|^4\le c_5|x-y|^2.
+\]
+Within one mesh edge use linear interpolation and $M^2|x-y|^4\le |x-y|^2$. Split over
+two edges if the distance is shorter than a mesh length but crosses a grid point. For
+longer distances use the nearest grid points and (7).
+
+There exists a fixed $K$ such that, with probability at least $1-10^{-8}$, $\mathcal L$
+has H\"older seminorm at exponent $1/8$ at most $K$ on the unit circle. To see this, at
+dyadic level $j$ the probability that any neighboring increment exceeds $A2^{-j/8}$ is
+at most $c_5A^{-4}2^{-j/2}$. Sum over $j$ and approximate any two points by a chain of
+dyadic neighbors, summing the resulting geometric series. The estimate is uniform in $M$
+and the stated range of $T$. Denote this event by $\mathcal H$.
+
+
+The estimate for $\mathcal H$ is for each deterministic observation time
+$T$. We never require it to hold simultaneously at all times. In particular
+$K$ can be chosen before $C$ because the bounds use only the rate-one
+clocks of the cursor, the length of the cycle, and $T/M^2\le2$.
+
+\newpage
+\subsection*{From local times to the pattern weights}
+Fix $\varepsilon=10^{-5}$. From now on choose the integer $C$ from Section 2 large enough
+for Section 4 and the following property. On $\mathcal H$, when $1/2\le T/M^2\le2$, each
+of the discrete weights
+\[
+ w_s^{(r)}=\frac{W_s^{(r)}}{CT/M}
+\]
+satisfies
+\[
+ \min_s w_s^{(r)}\ge 1-\varepsilon,\quad
+ \frac1p\sum_s w_s^{(r)}=1+O_K(p^{-1/8}),\quad
+ |w_s^{(r)}-w_{s'}^{(r)}|\le 2K(\operatorname{dist}(s,s')/p)^{1/8}. \tag{8}
+\]
+The first bound follows by averaging $\mathcal L$ on the same evenly spaced grid as in
+Section 4, with error at most $2K(C^{-1/8}+p^{-1/8})$ after normalization. The second
+uses the whole grid of $p$ points in one residue class. The third follows by translation.
+Thus $C$ is fixed independently of $p$.
+
+We also need two occupation estimates which do not require the event $\mathcal H$.
+
+\topic{A visited site} If a site has been hit and at least $c M^2$ time remains, with
+$c>0$ fixed, the probability that the additional local time there is below $p^{5/6}$ is
+at most $O_c(p^{5/6}/M)$. Start at that site and stop at an independent exponential time
+of mean $M^2$. The local time then has an exponential law, since at the inverse of each
+attained local time the process is at that site and the exponential killing clock is memoryless.
+Its mean is $\int_0^\infty e^{-v/M^2}P_v(0,0)\,dv\ge M$ by the constant Fourier mode.
+Hence the claimed bound follows by restricting the exponential stopping time to $[0,cM^2]$
+and dividing by its probability $1-e^{-c}$. The strong Markov property gives the same
+statement after a first hit.
+\topic{Full coverage with substantial occupation} For any $T/M^2\to u>0$, there is probability
+bounded below, independently of $p$, that every site has local time at least $p^{5/6}$
+by $T$. Split the time into eight equal blocks. Require every site to be visited in the
+first half of each block. This has probability bounded below by a positive constant depending
+on $u$, since the lifted walk on $\mathbb Z$ has probability bounded below to end that
+half-block at least $M$ to the right of its initial point. The latter claim follows directly
+from the central limit theorem for the difference of two independent Poisson variables.
+Given any initial point of a block, the probability of that block's coverage requirement
+and insufficient local time at a fixed site during the block is $O_u(p^{5/6}/M)$ by the
+preceding estimate. By the Markov property the probability of all eight requirements and
+insufficient total local time at this site is at most $O_u((p^{5/6}/M)^8)$. Multiplying
+by $M$ still gives $o(1)$ since $M=pL$.
+In the last estimate one chooses a fixed site before multiplying the eight
+bounds. This uses the joint event of coverage and low occupation, without
+conditioning on the future success of any other block.
+
+\newpage
+\sect{The conditional lamp law after the transition}{Fourier bounds}
+Set $T=t/\lambda_p$ and use $B$ as in (6).
+Fix $t_*<t\le\tfrac32t_*$. Assume the following conditions on the cursor path.
+
+1. The event $\mathcal H$ of Section 5 holds.
+
+2. In each class $r$ there are at least $0.6p$ sites with local time at least $p^{5/6}$.
+
+We claim the conditional lamp law is $o(1)$ in total variation from uniform, uniformly
+on such paths for this fixed $t$.
+
+Consider one class and suppress $r$. The pattern part of the negative logarithm of $|A(h)|^2$
+in this class is
+\[
+ D(y)=4\frac{CT}{M}\sum_s w_s(1-\cos(2\pi y_s/p)).
+\]
+Let $\mathcal Y$ be the set of centered vectors in the image modulo $p$ of $H$. We will prove
+\[
+ \sum_{y\in\mathcal Y}e^{-D(y)}=1+o(1/L). \tag{9}
+\]
+Use the injection in (3), and write $\gamma=1/200$, $\theta=10^{-5}$. Since $B/\log p\to
+t/t_*>1$, we have $B\ge\log p$ eventually.
+
+\topic{Large frequencies} For all $y$, the elementary cosine bound of Section 2 gives
+\[
+ D(y)\ge \frac4{\pi^2}(1-\varepsilon) B E\ge B E/3.
+\]
+For $E\ge\theta p$ this makes the contribution at most
+\[
+ e^{-\theta p B/6}
+ \left(\sum_{j\in\mathbb Z}e^{-Bj^2/24}\right)^{p+1},
+\]
+using $Q\le4E$ and extending the sum to all integer pairs $(a,u)$. This bound is $o(1/L)$.
+
+\topic{Intermediate frequencies} If $E<\theta p$, then $|\operatorname{supp}(u)|\le Q\le4E$. Consequently
+\[
+ E=Q-(\textstyle\sum_i u_i)^2/p\ge(1-4\theta)Q,\qquad
+ \max_s|y_s|\le |a|+\textstyle\sum_i |u_i|\le Q.
+\]
+Using $1-\cos z\ge(z^2/2)(1-z^2/12)$ and (8),
+\[
+ D(y)\ge (1-\varepsilon)(1-4\theta)
+ \left(1-\frac{(8\pi\theta)^2}{12}\right)B Q
+ \ge (1-\gamma/4)B Q .
+\]
+Thus the contribution from $Q>p^\gamma$ in this range is at most
+\[
+ e^{-(\gamma/4)p^\gamma\log p}
+ \left(\sum_{j\in\mathbb Z}p^{-(1-\gamma/2)j^2}\right)^{p+1}
+ \le \exp[-(\gamma/4)p^\gamma\log p+O(p^{\gamma/2})].
+\]
+
+
+For clarity, the bounds in these two regimes follow by writing
+$\sum_{j\in\ZZ}a^{j^2}\le1+2a/(1-a)$ for $0<a<1$. In the first regime the
+logarithm of the lattice sum is $O(p^{1-1/24})$ because $B\ge\log p$.
+This is dominated by the negative term of order $p\log p$. In the second,
+$p^{\gamma/2}=o(p^\gamma\log p)$. Both remainders are $o(1/L)$.
+
+\newpage
+\subsection*{Sharp control of the remaining frequencies}
+\topic{Small frequencies} For $0<Q\le p^\gamma$ we need the leading constant. The weighted
+Gram matrix of the columns of $(\mathrm{1},H)$, with weights $w_s/p$, has diagonal $1+O_K(p^{-1/8})$
+by (8) and off-diagonal entries $O_K(p^{-1/80})$ by (4). Since $(|a|+\sum_i|u_i|)^2\le
+Q^2\le p^\gamma Q$, this gives
+\[
+ p^{-1}\sum_s w_s y_s^2\ge (1-O_K(p^{\gamma-1/80}))Q.
+\]
+Also $\max_s|y_s|\le Q\le p^\gamma$. The same cosine estimate gives $D(y)\ge(1-o(1))B
+Q$. For this fixed $t>t_*$ there is $\delta>0$ such that this is at least $(1+\delta)Q\log
+p$ for all large $p$. The sum of these nonzero contributions is at most
+\[
+ \left(\sum_{j\in\mathbb Z}p^{-(1+\delta)j^2}\right)^{p+1}-1=O(p^{-\delta}).
+\]
+This proves (9). In particular all three errors are uniform in $r$ on
+$\mathcal H$. The exponent $\delta$ may depend on the fixed observation
+time. This is why the bound just to the right of $t_*$ is pointwise.
+
+\topic{Counting the lamp frequencies} Let $A_r$ be the sites of class $r$ satisfying condition
+2. The map $h^{(r)}\mapsto(y^{(r)},h^{(r)}|_{A_r})$ is injective by Section 3(a), since
+the difference of two preimages would be in the kernel and supported on at most $0.4p$
+sites. The local switches in (2) give a factor at most $e^{-2c p^{1/6}}$ in the squared
+coefficient for each nonzero entry on $A_r$. Extending the sums to all choices of each
+restricted vector, (9) implies
+\[
+ \sum_h|A(h)|^2
+ \le(1+o(1/L))^L(1+(p-1)e^{-2c p^{1/6}})^M=1+o(1).
+\]
+The term at $h=0$ is one. Finite Fourier Parseval and Cauchy--Schwarz bound total variation
+by half the square root of the remaining sum, as claimed.
+
+\topic{Why the two switches are used together}
+The pattern controls vectors with nonzero image, including the smallest
+integer images where the leading constant in (9) matters. A frequency
+in the kernel of $H$ would evade this estimate. Its support has to occupy
+more than half of a residue class, so the sites with substantial local time
+detect it. Injectivity is what permits the product upper bound, even though
+the image and the restriction may be dependent.
+\newpage
+\sect{Separating the two sides of the transition}{A detectable bias}
+\topic{At the specified time} Take $t=t_*$ and $T=t_*/\lambda_p$. Consider a cursor path
+in $\mathcal H$ that leaves at least $0.08M$ sites unvisited. For a lamp configuration
+$f$ define
+\[
+ Z(f)=\sum_{j\in\mathbb Z_M} \exp(2\pi i f_j/p).
+\]
+Conditional means $A(e_j)$ are nonnegative by (2). At every unvisited site, the local
+term is zero and the pattern term gives
+\[
+ A(e_j)=\exp[-B/2+o(1)]
+\]
+uniformly. Indeed $\chi^2$ is one except at one position, so (8) and $1-\cos(2\pi/p)=2\pi^2/p^2+O(p^{-4})$
+give relative error $O_K(p^{-1/8})$ in the exponent, whose size is $O(\log p)$.
+
+For distinct $i,j$ the conditional two-point coefficient satisfies
+\[
+ A(e_i-e_j)=A(e_i)A(e_j)(1+o(1)) \tag{10}
+\]
+uniformly on $\mathcal H$. The local terms add exactly in the exponent, as do the pattern
+terms for different residue classes. For a common class, Taylor expansion of the
+cosines in (2) leaves a weighted off-diagonal correlation of two columns of $H$ with coefficient
+$O(B/p)$ and a total remainder $O_K(B/p^2)$. By (4) the logarithm of the ratio in (10)
+is $O_K(B p^{-1/80})=o(1)$.
+
+The conditional mean $\mu$ of $Z$ therefore obeys
+\[
+ \mu\ge0.08 M e^{-B/2+o(1)},\qquad
+ \mathbb E[|Z-\mu|^2\mid X]\le M+o(1)\mu^2.
+\]
+By (6), $\mu/(\sqrt M\exp(\sqrt{\log p}/4))\to\infty$ uniformly on the indicated paths.
+Chebyshev's inequality makes
+\[
+ \{\Re Z>\sqrt M\exp(\sqrt{\log p}/4)\}
+\]
+an event of conditional probability tending to one there. Under uniform lamps it has probability
+tending to zero, since $\mathbb E|Z|^2=M$.
+
+Lift the cursor to a walk on $\mathbb Z$ starting at zero. With $a=\lfloor0.45M\rfloor$,
+its probability of staying inside $(-a,a)$ through time $T$ is at least $\exp[-2(1-\cos(\pi/(2a)))T]$.
+Indeed the killed semigroup applied to the positive eigenfunction $\cos(\pi x/(2a))$ gives
+that value at zero, and the eigenfunction is at most one. On this event at least $0.08M$
+sites remain unvisited. Since $T/M^2\to1$, subtracting the probability of $\mathcal H^c$
+gives
+\[
+ \liminf_p d_p(t_*\tau_{2,p})\ge e^{-\pi^2/0.9^2}-10^{-8}>4\cdot10^{-6}. \tag{11}
+\]
+
+
+\topic{The size of the signal}
+For clarity, on the paths just used the ratio of the conditional mean
+to the uniform standard deviation is bounded below by
+\[
+ 0.08\sqrt M\,\exp(-B/2+o(1))
+ =0.08\sqrt L\,\exp\big(\tfrac12\sqrt{\log p}+O_C(1)\big).
+\]
+Thus the threshold for $\Re Z$ above is negligible relative to the signal.
+The test uses only the final lamps. No observation of the cursor trajectory
+is required to decide the event. Conditioning on the path serves only to
+bound its probability.
+
+The estimate on the next page uses a different confinement interval.
+At the critical time it was sufficient that a positive fraction of the cycle
+had never been visited. At a fixed larger time the conditional Fourier
+estimate only asks for substantial occupation of $60$ percent of each
+residue class.
+
+\newpage
+\subsection*{Partial coverage suffices after the transition}
+\topic{At each fixed time just to the right} Let $t\in(t_*,\tfrac32t_*]$, $T=t/\lambda_p$,
+$T'=0.98T$. If the lifted cursor range, meaning maximum minus minimum, is greater than
+$0.65 M$ by $T'$, then every residue class has at least $0.65p-O(1)$ distinct sites hit
+by $T'$. By the first occupation fact in Section 5, the expected number of sites hit by
+$T'$ but with less than $p^{5/6}$ total local time by $T$ is $O(p^{5/6})$. Markov's inequality
+shows that this count is less than $0.04p$ with probability $1-o(1)$. Thus condition 2
+of Section 6 holds except on the small-range event and a set of probability $o(1)$.
+
+The small-range event implies confinement through $T'$ to one of at most $100$ intervals
+of length at most $0.67M+O(1)$. To see this, round the lifted minimum down on a grid of
+mesh $0.01M$ and allow for integer endpoints. Only minima between $-0.65M$ and zero need
+be considered. For the killed walk on an interval of $d$ edges, the sine eigenfunction
+expansion bounds its survival probability from any starting point by
+\[
+ 2\sum_{j=1}^{d-1}\exp[-2(1-\cos(\pi j/d))T'].
+\]
+Each coefficient has modulus at most two by the normalization $2/d$ of the sine expansion.
+Since $\liminf T'/M^2\ge0.98$, the union bound gives an asymptotic upper bound of
+\[
+ 200\sum_{j\ge1} \exp(-0.98\pi^2 j^2/0.67^2)<10^{-7}. \tag{12}
+\]
+Passage to this sum follows by dominated convergence, or its upper-limit version, using
+$2(1-\cos(\pi j/d))\ge4j^2/d^2$.
+
+By Section 6, replacing the conditional lamp law by uniform lamps independent of the cursor
+costs in total variation at most the failure probability of the two conditions there plus
+$o(1)$. The cursor alone has limiting upper bound $\sum_{j\ge1}e^{-4\pi^2 j^2}<10^{-15}$
+on its total variation distance at $T$, by the cycle Fourier expansion and $\liminf T/M^2\ge1$.
+Combining (12) with $\mathbb P(\mathcal H^c)\le10^{-8}$ proves \eqref{after}. In particular
+$\bar d_p(t\tau_{2,p})\le2d_p(t\tau_{2,p})<e^{-1}$ eventually at $t=3t_*/2$, proving the
+uniform bound on the mixing-to-relaxation ratio.
+
+\topic{At every fixed positive time} Let $t>0$ be arbitrary. By (5), $T/M^2\to u=t/(4\pi^2)>0$.
+By Section 5, all sites have accumulated local time at least $p^{5/6}$ with probability
+bounded below by $c_u>0$. On this event the local-switch estimate alone gives $\sum_h|A(h)|^2\le(1+(p-1)e^{-2c
+p^{1/6}})^M=1+o(1)$. Thus the lamps can be replaced on this event by independent uniforms
+at cost $o(1)$.
+
+The marginal probability of any cursor endpoint is at most $K_u/M$ for a fixed $K_u\ge1$
+by the cycle heat kernel bound. Let $r_b$ denote the joint probability of the preceding
+event and endpoint $b$. Then $0\le r_b\le K_u/M$ and $\sum_b r_b\ge c_u$. The overlap
+of the replaced subprobability measure with stationarity is at least
+\[
+ \sum_b \min(r_b,1/M)\ge c_u/K_u.
+\]
+Adding the remaining paths can only increase overlap. This proves \eqref{under}, completing
+Theorem~\ref{fixed}. \hfill$\square$
+
+\newpage
+\sect{The contradiction and its scope}{The compactness obstruction}
+The only property of the proposed limiting profile that we require
+is right continuity at positive times. Let $\mu_t$ be the
+increment law of a reversible L\'evy process on a compact group, and let
+$\pi$ be Haar probability. We use the ordinary Radon convention.
+
+\topic{Right continuity}
+The operators $T_t f(x)=\int f(xg)\,\mu_t(\dd g)$ on $L^2(\pi)$ are
+commuting self-adjoint contractions. Since $T_t=T_{t/2}^2$ they are
+positive semidefinite. They decrease in operator order by
+\[
+ T_t-T_{t+h}=T_{t/2}(I-T_h)T_{t/2}\ge0 .
+\]
+Uniqueness of positive roots gives $T_q=T_1^q$ for positive rational $q$.
+Squeezing between rational times and using uniform convergence of
+$\lambda^q$ on $\lambda\in[0,1]$ as $q\to t>0$ gives
+$T_t=T_1^t$ and operator norm continuity. For continuous $f$, averages of
+$T_t f$ on small neighborhoods of the identity approximate $\int f\dd\mu_t$
+uniformly in $t$. Thus $\mu_t$ varies weakly continuously even if
+stochastic continuity at time zero was not assumed. Total variation from
+Haar is lower semicontinuous by the continuous test function formula and
+nonincreasing by convolution, hence right-continuous.
+
+\topic{Quantifiers}
+Under condition (iv) in \cite{AF}, a subsequence must converge to one at
+every positive time below a threshold and to the compact profile at every
+time above it. By \eqref{under} the threshold must be zero. At $\ts$ the
+purported limit must exceed $4\cdot10^{-6}$, but at every fixed time
+immediately to the right it is smaller than $10^{-6}$. This contradicts
+right continuity. The argument applies also if the conjecture retains its
+spectral condition. It leaves open formulations requesting convergence
+only at continuity points.
+
+\topic{Relation to the main paper}
+The main paper gives a short example with weighted jumps and a stronger
+prescription result with cospectral simple graphs of growing degree.
+Here the generators are independent of the choice of observation time,
+and their number is fixed independently of the prime. We do not assert
+cospectrality in this construction. The bound on the degree is existential.
+The large constant $C$ is chosen for a uniform occupation estimate.
+The rank and frequency checks in the repository use small primes only to
+illustrate the arithmetic. They do not instantiate a graph at the asymptotic
+scale of the proof.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{AF} D. Aldous and J. A. Fill.
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, 2002, recompiled 2014.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/book.pdf\#page=438}{Pages 438--439},
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch13.S2.html}{\S13.2.10, Conjecture 13.10}.
+The threshold version appears in the
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Chap13.pdf\#page=32}{2001 draft, page 32}.
+\bibitem{PR} Y. Peres and D. Revelle.
+Mixing times for random walks on finite lamplighter groups.
+\emph{Electron. J. Probab.} \textbf{9} (2004), 825--845.
+\href{https://arxiv.org/abs/math/0404190}{arXiv:math/0404190}.
+\end{thebibliography}
+\endgroup
+\end{document}
